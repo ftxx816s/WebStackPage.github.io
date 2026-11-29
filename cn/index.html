@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.26</title>
+<title>私人导航工具箱 · V21.27</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.26",build:"V21.26",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.27",build:"V21.27",schemaVersion:3,channel:"stable"});
 
 </script>
 <script  id="theme-boot-v1867"  data-module="script-02.js">
@@ -107,10 +107,10 @@ window.FXNAV_APP=Object.freeze({version:"21.26",build:"V21.26",schemaVersion:3,c
 /* V19.68: do not paint partial/default-theme DOM while the inline CSS is still streaming. */
 html.theme-booting,html.theme-booting body{margin:0;min-height:100%;transition:none!important}
 html.theme-booting body{visibility:hidden!important;opacity:0!important}
-/* V21.26: use the final light-theme canvas during parsing, including its grid.
+/* V21.27: use the final light-theme canvas during parsing, including its grid.
    The message appears only during real loading; no timer delays the reveal. */
 html.theme-booting[data-theme="light"]{background-color:#eff0f2!important;background-image:linear-gradient(#24283b07 1px,transparent 1px),linear-gradient(90deg,#24283b07 1px,transparent 1px)!important;background-size:32px 32px!important;scrollbar-color:#b9b9cb transparent}
-/* V21.26: matched, lightweight loading signature for every theme. */
+/* V21.27: matched, lightweight loading signature for every theme. */
 html.theme-booting::before{content:"";position:fixed;left:calc(50% - 24px);top:calc(50% - 44px);width:48px;height:48px;background:url('/assets/runtime/brand-mark-c8629aa2.png') center/contain no-repeat;pointer-events:none;z-index:2147483647;animation:fxNavBootHint2119 .18s ease-out .28s both}
 html.theme-booting::after{content:"正在打开私人导航…";position:fixed;left:0;right:0;top:calc(50% + 15px);text-align:center;pointer-events:none;z-index:2147483647;color:#d5d9e4;font:500 13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.05em;animation:fxNavBootHint2119 .18s ease-out .28s both}
 html.theme-booting[data-theme="light"]::after{color:#666a76}
@@ -3976,8 +3976,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.26-20261128">
-<meta name="x-app-version" content="21.26">
+<meta name="x-build" content="V21.27-20261128">
+<meta name="x-app-version" content="21.27">
 
 <style data-module="style-03.css">
 :root{
@@ -8864,7 +8864,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.26</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.27</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9024,7 +9024,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.26 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.27 版本</div>
   </main>
 </div>
 
@@ -9391,86 +9391,12 @@ const state={
   siteOrder:(parseStored(KEYS.siteOrder,{})&&typeof parseStored(KEYS.siteOrder,{})==="object")?parseStored(KEYS.siteOrder,{}):{},
   sortMode:false
 };
-function save(){
-  const entries=[
-    [KEYS.favorites,JSON.stringify([...state.favorites])],
-    [KEYS.recents,JSON.stringify(state.recents.slice(0,30))],
-    [KEYS.custom,JSON.stringify(state.custom)],
-    [KEYS.categoryOverrides,JSON.stringify(state.categoryOverrides)],
-    [KEYS.iconOverrides,JSON.stringify(state.iconOverrides)],
-    [KEYS.hiddenSites,JSON.stringify([...state.hiddenSites])]
-  ];
-  const previous=new Map(entries.map(([k])=>[k,STORE.get(k)]));
-  try{
-    for(const [k,v] of entries){
-      if(!STORE.set(k,v))throw new Error("storage");
-    }
-    updateStorageUsage();
-    return true;
-  }catch(err){
-    for(const [k,v] of previous){
-      if(v===null)STORE.remove(k);else STORE.set(k,v);
-    }
-    try{
-      state.favorites=new Set(previous.get(KEYS.favorites)?JSON.parse(previous.get(KEYS.favorites)):[]);
-      state.recents=previous.get(KEYS.recents)?JSON.parse(previous.get(KEYS.recents)):[];
-      state.custom=previous.get(KEYS.custom)?JSON.parse(previous.get(KEYS.custom)):[];
-      state.categoryOverrides=previous.get(KEYS.categoryOverrides)?JSON.parse(previous.get(KEYS.categoryOverrides)):{};
-      state.iconOverrides=previous.get(KEYS.iconOverrides)?JSON.parse(previous.get(KEYS.iconOverrides)):{};
-      state.hiddenSites=new Set(previous.get(KEYS.hiddenSites)?JSON.parse(previous.get(KEYS.hiddenSites)):[]);
-    }catch{}
-    toast("本地存储空间不足，修改未保存");
-    updateStorageUsage();
-    return false;
-  }
-}
-function rawSites(){return [...BUILTIN_SITES,...state.custom]}
-function allSites(){return rawSites().filter(site=>!state.hiddenSites.has(site.id))}
-function effectiveCategory(site){return state.categoryOverrides[site.id]||site.category}
 
-function sanitizeState(){
-  const builtinIds=new Set(BUILTIN_SITES.map(s=>s.id));
-  const used=new Set(builtinIds);
-  const cleanCustom=[];
-  for(const item of state.custom){
-    if(!item||typeof item!=="object")continue;
-    const u=validHttpUrl(item.url);
-    const name=String(item.name||"").trim();
-    if(!u||!name)continue;
-    let id=String(item.id||"");
-    if(!id||used.has(id))id="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-    used.add(id);
-    cleanCustom.push({
-      ...item,id,name,url:u.href,domain:u.hostname.replace(/^www\./,""),
-      category:String(item.category||CATEGORIES[0]?.name||"常用入口"),
-      icon:validIconValue(item.icon),
-      iconUrl:validIconValue(item.iconUrl)
-    });
-  }
-  state.custom=cleanCustom;
-  const ids=new Set([...BUILTIN_SITES.map(s=>s.id),...state.custom.map(s=>s.id)]);
-  state.hiddenSites=new Set([...state.hiddenSites].filter(id=>ids.has(id)));
-  state.favorites=new Set([...state.favorites].filter(id=>ids.has(id)&&!state.hiddenSites.has(id)));
-  state.recents=[...new Set(state.recents)].filter(id=>ids.has(id)&&!state.hiddenSites.has(id)).slice(0,30);
 
-  const catNames=new Set(CATEGORIES.map(c=>c.name));
-  const baseById=new Map([...BUILTIN_SITES,...state.custom].map(s=>[s.id,s]));
-  const cleanCats={};
-  for(const [id,cat] of Object.entries(state.categoryOverrides||{})){
-    const base=baseById.get(id);
-    if(base&&catNames.has(cat)&&cat!==base.category)cleanCats[id]=cat;
-  }
-  state.categoryOverrides=cleanCats;
 
-  const cleanIcons={};
-  for(const [id,val] of Object.entries(state.iconOverrides||{})){
-    if(ids.has(id)){
-      const safe=validIconValue(val);
-      if(safe)cleanIcons[id]=safe;
-    }
-  }
-  state.iconOverrides=cleanIcons;
-}
+
+
+
 function storageBytes(){
   let chars=0;
   Object.values(KEYS).forEach(k=>{const v=STORE.get(k);if(v)chars+=v.length});
@@ -9484,8 +9410,8 @@ function updateStorageUsage(){
   el.textContent=`本地配置占用约 ${kb<1024?kb.toFixed(0)+" KB":(kb/1024).toFixed(2)+" MB"}。图标上传过多时建议定期导出备份。`;
 }
 
-function categoryCount(name){return allSites().filter(site=>effectiveCategory(site)===name).length}
-function movedCount(){return Object.keys(state.categoryOverrides).filter(id=>rawSites().some(s=>s.id===id)).length}
+
+
 function safeDomain(url){try{return new URL(url).hostname.replace(/^www\./,"")}catch{return ""}}
 function hashCode(str){let h=0;for(let i=0;i<str.length;i++)h=str.charCodeAt(i)+((h<<5)-h);return Math.abs(h)}
 function gradientFor(str){
@@ -9967,133 +9893,27 @@ function filteredSites(){
   }
   return arr;
 }
-function sectionBlock(cat,items,icon){
-  const sec=document.createElement("section");sec.className="section";
-  const head=document.createElement("div");head.className="section-head";const title=document.createElement("div");title.className="section-title";
-  const badge=document.createElement("span");badge.className="section-badge";renderCategoryIcon(badge,icon||"•");const h=document.createElement("h2");h.textContent=cat;
-  const small=document.createElement("small");small.textContent="· "+items.length;h.append(small);title.append(badge,h);head.append(title);sec.append(head);
-  const grid=document.createElement("div");grid.className="grid";items.forEach(s=>grid.append(createCard(s)));sec.append(grid);return sec;
-}
+
 function emptyBlock(text){const e=document.createElement("div");e.className="empty glass";e.textContent=text;return e}
-function render(){
-  const content=$("#content");
-  const visible=filteredSites();
-  const frag=document.createDocumentFragment();
 
-  if(state.query.trim()){
-    frag.append(visible.length?sectionBlock("搜索结果",visible,"⌕"):emptyBlock("没有找到匹配的网站"));
-  }else if(state.filter==="favorite"){
-    frag.append(visible.length?sectionBlock("我的收藏",visible,"★"):emptyBlock("还没有收藏网站"));
-  }else if(state.filter==="recent"){
-    frag.append(visible.length?sectionBlock("最近访问",visible,"↺"):emptyBlock("还没有最近访问记录"));
-  }else if(state.filter!=="all"){
-    const c=CATEGORIES.find(x=>x.name===state.filter);
-    frag.append(visible.length?sectionBlock(state.filter,visible,c?.icon||"•"):emptyBlock("这个分类还没有网站"));
-  }else{
-    const groups=new Map();
-    for(const site of visible){
-      const cat=effectiveCategory(site);
-      if(!groups.has(cat))groups.set(cat,[]);
-      groups.get(cat).push(site);
-    }
 
-    for(const c of CATEGORIES){
-      const group=groups.get(c.name);
-      if(group?.length)frag.append(sectionBlock(c.name,group,c.icon));
-      groups.delete(c.name);
-    }
-
-    for(const [cat,group] of groups){
-      if(group.length)frag.append(sectionBlock(cat,group,"＋"));
-    }
-  }
-
-  content.replaceChildren(frag);
-  updateCounts();
-}
-function updateCounts(){
-  $("#allCount").textContent=allSites().length;
-  $("#favCount").textContent=state.favorites.size;
-  $("#recentCount").textContent=state.recents.length;
-  $("#siteCount").textContent=allSites().length;
-  $("#catCount").textContent=new Set(allSites().map(s=>effectiveCategory(s))).size;
-  $("#customCount").textContent=state.custom.filter(site=>!state.hiddenSites.has(site.id)).length+" 个";
-  if($("#deletedCount"))$("#deletedCount").textContent=state.hiddenSites.size+" 个";
-  if($("#movedCount"))$("#movedCount").textContent=movedCount()+" 个已调整";
-  updateNavCounts();
-}
 function updateNavCounts(){
   $$("#categoryNav .nav-btn").forEach(btn=>{
     const el=btn.querySelector(".nav-count");
     if(el)el.textContent=categoryCount(btn.dataset.filter);
   });
 }
-function buildNav(){
-  const box=$("#categoryNav");box.innerHTML="";
-  CATEGORIES.forEach(c=>{const b=document.createElement("button");b.className="nav-btn";b.dataset.filter=c.name;
-    const i=document.createElement("span");i.className="nav-icon";renderCategoryIcon(i,c.icon||"•");const n=document.createElement("span");n.className="nav-name";n.textContent=c.name;
-    const count=document.createElement("span");count.className="nav-count";count.textContent=categoryCount(c.name);b.append(i,n,count);box.append(b)});
-  $$(".nav-btn").forEach(btn=>btn.onclick=()=>{
-    state.filter=btn.dataset.filter;
-    state.query="";
-    $("#searchInput").value="";
-    $("#clearSearch").classList.remove("show");
-    document.body.classList.remove("searching");
-    syncNavActive();
-    render();
-    $("#sidebar").classList.remove("show");
-    window.scrollTo({top:0,behavior:"smooth"});
-  });
-  syncNavActive();
-}
-function buildCategorySelect(){const sel=$("#newCategory");sel.innerHTML="";CATEGORIES.forEach(c=>{const o=document.createElement("option");o.value=c.name;o.textContent=c.name;sel.append(o)})}
-function openDrawer(){updateStorageUsage();$("#drawer").classList.add("show");$("#backdrop").classList.add("show");renderCustomList();renderDeletedList();buildMoveCategorySelect();buildMoveSiteOptions();refreshIconPreview()}
+
+
+
 function closeDrawer(){$("#drawer").classList.remove("show");$("#backdrop").classList.remove("show")}
 function refreshIconPreview(){
   const box=$("#iconPreview");box.innerHTML="";const name=$("#newName").value.trim()||"新",url=$("#newUrl").value.trim(),iconUrl=$("#newIconUrl").value.trim();
   box.append(createSiteIcon({name,url,domain:safeDomain(url),icon:state.pendingIconData||"",iconUrl},"custom-mini-icon"));
 }
-function renderCustomList(){
-  const box=$("#customList");
-  box.innerHTML="";
-  const visibleCustom=state.custom.filter(site=>!state.hiddenSites.has(site.id));
-  $("#customCount").textContent=visibleCustom.length+" 个";
-  if(!visibleCustom.length){const p=document.createElement("p");p.style.color="var(--muted)";p.style.fontSize="12px";p.textContent="还没有手动新增的网站。";box.append(p);return}
-  visibleCustom.forEach(site=>{
-    const row=document.createElement("div");row.className="custom-item";row.append(createSiteIcon(site,"custom-mini-icon"));
-    const grow=document.createElement("div");grow.className="custom-grow";const b=document.createElement("b");b.textContent=site.name;const s=document.createElement("small");s.textContent=`${effectiveCategory(site)} · ${site.domain}`;grow.append(b,s);
-    const actions=document.createElement("div");actions.className="custom-buttons";
-    const edit=document.createElement("button");edit.className="mini-btn";edit.textContent="编辑";edit.onclick=async()=>{
-      const name=await uiPromptV1821("网站名称",site.name);if(name===null)return;const url=await uiPromptV1821("网址",site.url);if(url===null)return;const iconUrl=await uiPromptV1821("图标地址（可留空）",site.iconUrl||"");if(iconUrl===null)return;
-      try{
-        const u=validHttpUrl(url);if(!u)throw new Error("请输入有效的 http/https 网址");
-        const safeIcon=iconUrl.trim()?validIconValue(iconUrl.trim()):"";
-        if(iconUrl.trim()&&!safeIcon)throw new Error("图标地址只支持 http/https 图片地址");
-        const duplicate=rawSites().find(x=>x.id!==site.id&&!state.hiddenSites.has(x.id)&&canonicalUrl(x.url)===canonicalUrl(u.href));
-        if(duplicate)throw new Error(`这个网址已经存在：${duplicate.name}`);
-        site.name=name.trim()||site.name;site.url=u.href;site.domain=u.hostname.replace(/^www\./,"");site.iconUrl=safeIcon;
-        if(!save())return;
-        render();renderCustomList();toast("已更新")
-      }catch(err){alert(err?.message||"更新失败")}
-    };
-    const del=document.createElement("button");del.className="mini-btn danger";del.textContent="删除";del.onclick=async()=>{if(await uiConfirmV1821(`删除「${site.name}」？\n\n可在“已删除网站”中恢复。`)){state.hiddenSites.add(site.id);state.favorites.delete(site.id);state.recents=state.recents.filter(id=>id!==site.id);save();buildNav();render();renderCustomList();renderDeletedList();buildMoveSiteOptions()}};
-    actions.append(edit,del);row.append(grow,actions);box.append(row)
-  });
-}
 
-function buildMoveCategorySelect(){
-  const sel=$("#moveCategorySelect");
-  if(!sel)return;
-  const current=sel.value;
-  sel.innerHTML="";
-  CATEGORIES.forEach(c=>{
-    const o=document.createElement("option");
-    o.value=c.name;
-    o.textContent=c.name;
-    sel.append(o);
-  });
-  if(current&&CATEGORIES.some(c=>c.name===current))sel.value=current;
-}
+
+
 function buildMoveSiteOptions(){
   const sel=$("#moveSiteSelect");
   if(!sel)return;
@@ -10240,132 +10060,7 @@ function positionCategoryContext(menu,x,y){
   menu.style.visibility="";
 }
 
-function buildCategoryContext(site){
-  const menu=$("#categoryContext");
-  menu.innerHTML="";
 
-  const head=document.createElement("div");
-  head.className="context-head";
-
-  const iconWrap=createContextHeadIconV187(site);
-
-  const copy=document.createElement("div");
-  copy.className="context-head-copy";
-  const name=document.createElement("div");
-  name.className="context-head-name";
-  name.textContent=site.name;
-  const cat=document.createElement("div");
-  cat.className="context-head-category";
-  cat.textContent=`当前分类：${contextCategoryLabelV187(effectiveCategory(site))}`;
-  copy.append(name,cat);
-  head.append(iconWrap,copy);
-
-  const label=document.createElement("div");
-  label.className="context-label";
-  label.textContent="移动到分类";
-
-  const grid=document.createElement("div");
-  grid.className="context-grid";
-
-  const current=effectiveCategory(site);
-  CATEGORIES.forEach(c=>{
-    const btn=document.createElement("button");
-    btn.type="button";
-    btn.className="context-item"+(c.name===current?" current":"");
-    btn.setAttribute("role","menuitem");
-
-    const ci=document.createElement("span");
-    ci.className="context-cat-icon";
-    renderCategoryIcon(ci,c.icon||"•");
-
-    const cn=document.createElement("span");
-    cn.className="context-cat-name";
-    cn.textContent=contextCategoryLabelV187(c.name);
-
-    btn.append(ci,cn);
-
-    if(c.name===current){
-      const check=document.createElement("span");
-      check.className="context-check";
-      check.textContent="✓";
-      btn.append(check);
-    }
-
-    btn.onclick=e=>{
-      e.preventDefault();
-      e.stopPropagation();
-      applyContextCategory(site,c.name);
-    };
-    grid.append(btn);
-  });
-
-  const footer=document.createElement("div");
-  footer.className="context-footer";
-
-  const restore=document.createElement("button");
-  restore.type="button";
-  restore.className="context-restore";
-  restore.textContent=`恢复默认：${contextCategoryLabelV187(site.category)}`;
-  restore.hidden=!state.categoryOverrides[site.id];
-  restore.onclick=e=>{
-    e.preventDefault();
-    e.stopPropagation();
-    restoreContextCategory(site);
-  };
-
-  const tip=document.createElement("span");
-  tip.className="context-tip";
-  tip.textContent="右键图标快速管理";
-  footer.append(restore,tip);
-
-  const tools=document.createElement("div");
-  tools.className="context-tools";
-
-  const iconBtn=document.createElement("button");
-  iconBtn.type="button";
-  iconBtn.className="context-tool";
-  iconBtn.innerHTML='<span class="context-tool-icon">▧</span><span>自定义图标</span>';
-  iconBtn.onclick=e=>{
-    e.preventDefault();
-    e.stopPropagation();
-    chooseContextIcon(site);
-  };
-
-  const resetIcon=document.createElement("button");
-  resetIcon.type="button";
-  resetIcon.className="context-tool";
-  resetIcon.hidden=!(site._customIcon||state.iconOverrides[site.id]);
-  if(resetIcon.hidden)iconBtn.classList.add("full");
-  resetIcon.innerHTML='<span class="context-tool-icon">↺</span><span>恢复默认图标</span>';
-  resetIcon.onclick=e=>{
-    e.preventDefault();
-    e.stopPropagation();
-    resetContextIcon(site);
-  };
-
-  const copyBtn=document.createElement("button");
-  copyBtn.type="button";
-  copyBtn.className="context-tool copy-url";
-  copyBtn.innerHTML='<span class="context-tool-icon">⧉</span><span>复制网址</span>';
-  copyBtn.onclick=async e=>{
-    e.preventDefault();e.stopPropagation();
-    try{await navigator.clipboard.writeText(site.url);closeCategoryContext();toast("网址已复制")}
-    catch{await uiPromptV1821("复制网址",site.url)}
-  };
-
-  const deleteBtn=document.createElement("button");
-  deleteBtn.type="button";
-  deleteBtn.className="context-tool danger full";
-  deleteBtn.innerHTML='<span class="context-tool-icon">×</span><span>删除网站</span>';
-  deleteBtn.onclick=e=>{
-    e.preventDefault();
-    e.stopPropagation();
-    deleteContextSite(site);
-  };
-
-  tools.append(iconBtn,resetIcon,copyBtn,deleteBtn);
-  menu.append(head,label,grid,footer,tools);
-}
 
 function openCategoryContext(e,site){
   try{
@@ -12698,7 +12393,7 @@ function toggleThemeV153(next){
   const names={dark:"深色主题",light:"浅色主题",liquid:"液态玻璃主题",neon:"霓虹星球主题",frosted:"磨砂半透主题"};
   toast(`已切换${names[next]}`);
 }
-/* V21.26 — one shared, anchored theme picker for both toolbar variants. */
+/* V21.27 — one shared, anchored theme picker for both toolbar variants. */
 (function(){
   const triggers=[$("#themeBtn"),$("#compactThemeBtn")];
   const options=[["light","浅色主题"],["dark","深色主题"],["liquid","液态玻璃"],["neon","霓虹星球"],["frosted","磨砂半透"]];
@@ -19566,7 +19261,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
 
 
 <style id="v2107-light-studio-palette">
-/* V21.26: brand-aligned blue violet gradient and elliptical highlight; light only. */
+/* V21.27: brand-aligned blue violet gradient and elliptical highlight; light only. */
 html[data-theme="light"]{--studio-feature-gradient:linear-gradient(125deg,#4947a5,#5756c7 62%,#a3a3ff);--studio-feature-material:radial-gradient(ellipse 56% 180% at 96% 55%,#ffffff1b 0%,#ffffff09 97%,transparent 98%),var(--studio-feature-gradient);--bg:#eff0f2;--bg2:#f8f8fa;--text:#1b1c21;--muted:#666a76;--muted2:#767b88;--line:#dfe1e5;--line2:#d3d5dc;--glass:#f8f8fa;--glass-strong:#f9f9fa;--soft:#e9e9ef;--soft2:#e4e4eb;--sidebar-bg:#f8f8fa;--drawer-bg:#f9f9fa;--option-bg:#fff;--option-text:#1b1c21;--accent:#5756c7;--accent2:#a3a3ff;--accent-soft:#5756c712;--shadow:0 12px 34px #242c450d;--shadow-soft:0 4px 16px #242c450b;--fx-optical-line:#dfe1e5;--fx-optical-top:#ffffffa0;--fx-caption:#666a76;--nav18-name:#1b1c21;--nav18-count:#565b68;--nav18-icon:#3d4050;--nav18-tile:#e9e9ef;--nav18-line:#d8d9e0;--nav18-hover:#e7e7ed;--nav18-active:var(--studio-feature-material);--nav18-active-text:#fff;--nav18-active-tile:#ffffff20;--nav18-focus:#5756c7;--nav18-divider:#dedfe5;--nav18-section:#6c707d;--login-card-surface:#f9f9fa;--login-color:#1b1c21;--login-secondary:#666a76;--login-tertiary:#767b88;--login-input:#f0f0f3;--login-input-edge:#dfe1e5;--login-edge:#dfe1e5;--login-accent:#5756c7;--login-button:var(--studio-feature-material);--login-focus:#5756c750;--login-button-shadow:0 6px 18px #5756c71a}
 html[data-theme="light"] body,html.fx-glass-fallback[data-theme="light"] body,html.fx-qq-compat[data-theme="light"] body{background-color:#eff0f2!important;background-image:linear-gradient(#24283b07 1px,transparent 1px),linear-gradient(90deg,#24283b07 1px,transparent 1px)!important;background-size:32px 32px!important;background-attachment:scroll!important;color:#1b1c21!important}
 html[data-theme="light"] body::before{display:none!important}
@@ -19605,7 +19300,7 @@ html[data-theme="light"] body .system-console :is(.console-brand-copy small,.con
 html[data-theme="light"] body :is(#themeBtn,#compactThemeBtn){color:#5756c7!important}
 html[data-theme="light"] body :is(.drawer,.login-card,.site-editor,.category-icon-editor,.fx-icon-library,.fx-wallpaper-dialog,.fx-dialog,.command-panel){border-color:#dfe1e5!important}
 html[data-theme="light"]{scrollbar-color:#b9b9cb transparent}html[data-theme="light"] :is(body,.sidebar,.drawer){scrollbar-color:#b9b9cb transparent}
-/* V21.26 — editorial contrast, no extra decorative layers. */
+/* V21.27 — editorial contrast, no extra decorative layers. */
 html[data-theme="light"] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn .nav-name{font-weight:650!important}
 html[data-theme="light"] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn:is(.active,.scroll-active) .nav-name{font-weight:700!important}
 html[data-theme="light"] body #sidebar.sidebar .sidebar-categories::before{color:#565b68!important;font-weight:650!important}
