@@ -328,4 +328,3 @@ html[data-studio-theme=dark] .studio-home .entry:nth-child(4) strong::after{back
 html:has(dialog[open]) :is(.petbox,.baozi-home-show){visibility:hidden}
 
 /* V21.32: backup panel only; existing visual design untouched. */
-#dialog[data-variant=backup]{max-width:min(560px,calc(100% - 28px))} .full-backup{display:grid;gap:12px;min-width:0}.full-backup #fb-options{display:grid;gap:10px}.full-backup #fb-options[hidden]{display:none!important}#dialog .full-backup .fb-option{display:flex;align-items:center;gap:8px;flex-direction:row;min-width:0;font-size:13px}#dialog .full-backup .fb-option input{width:17px;min-height:17px;flex:0 0 17px;accent-color:var(--accent)}.full-backup .notice{overflow-wrap:anywhere;white-space:normal}.full-backup #fb-status{min-height:1.5em}
