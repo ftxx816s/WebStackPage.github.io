@@ -97,7 +97,7 @@ html[data-studio-theme=dark] .command-icon.time{color:#99b8e2}html[data-studio-t
 
 #dialog [hidden]{display:none!important}
 
-/* V21.15 — compact account layout and nonblocking entrance. */
+/* V21.16 — compact account layout and nonblocking entrance. */
 #dialog[data-variant=account] .dialog-inner{padding:21px;gap:13px}
 #dialog[data-variant=account] .dialog-head{min-height:36px}
 #dialog[data-variant=account] .dialog-head h2{font-size:21px}
@@ -121,7 +121,7 @@ html[data-studio-theme=dark] .command-icon.time{color:#99b8e2}html[data-studio-t
 @keyframes studio-backdrop-in{from{opacity:0}to{opacity:1}}
 #dialog[open]{animation:studio-dialog-in .22s cubic-bezier(.2,.75,.25,1) both}
 #dialog[open]::backdrop{animation:studio-backdrop-in .18s ease-out both}
-/* V21.15: kinetic typography and staged reveal; settled layout unchanged. */
+/* V21.16: kinetic typography and staged reveal; settled layout unchanged. */
 .hero h1 .headline-line,.hero h1 .headline-ink{display:inline-block;color:inherit;letter-spacing:inherit}
 .hero h1 .headline-line.first{color:var(--ink)}
 .hero h1 .headline-line.second{color:var(--accent);letter-spacing:-.07em}
@@ -159,3 +159,33 @@ html.studio-entering .petbox{animation:studio-pet-pop .68s 2.98s cubic-bezier(.2
 html.studio-entering .visual-card{animation:studio-card-sweep .82s 3.28s cubic-bezier(.19,1,.28,1) both}
 html.studio-entering :is(.visual-index,.slide-controls){animation:studio-rise .40s 3.85s both}
 @media(prefers-reduced-motion:reduce){html.studio-booting .wrap{visibility:visible}html.studio-booting .studio-intro,html.studio-entering .studio-intro{display:none}html.studio-entering .headline-line{clip-path:none}html.studio-entering :is(.header,.hero .eyebrow,.headline-ink,.hero .intro,.hero-links,.visual-card,.visual-index,.slide-controls,.petbox,.visual .orbit,.sectionline,.entry,.quickline,.footer),#dialog[open],#dialog[open]::backdrop{animation:none!important}}
+
+/* V21.16: fit the home composition to usable desktop height; retain natural scroll on small screens. */
+@media(min-width:1021px){
+ .studio-home>.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+ .studio-home .header,.studio-home .footer{flex-shrink:0}
+ .studio-home #main{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;min-width:0}
+ .studio-home .header{height:clamp(72px,9.3vh,92px)}
+ .studio-home .hero{min-height:0;padding:clamp(16px,calc(14vh - 85px),60px) 0 clamp(12px,calc(8vh - 43px),40px)}
+ .studio-home .hero h1{font-size:clamp(66px,min(8.15vw,13.1vh),122px);margin:clamp(16px,2.5vh,26px) 0 clamp(16px,2.4vh,25px)}
+ .studio-home .hero .intro{margin-bottom:clamp(16px,2.5vh,26px)}
+ .studio-home .visual{min-height:clamp(295px,39vh,350px)}
+ .studio-home .sectionline{margin:clamp(10px,1.8vh,20px) 0 clamp(10px,1.6vh,16px)}
+ .studio-home .entry{min-height:clamp(140px,19.1vh,180px);padding:clamp(17px,2.4vh,22px)}
+ .studio-home .entry-top{margin-bottom:clamp(16px,2.7vh,26px)}
+ .studio-home .quickline{margin:clamp(12px,2vh,22px) 0 clamp(13px,2vh,30px)}
+ .studio-home .footer{padding:clamp(10px,1.5vh,22px) 0 clamp(12px,1.7vh,28px)}
+}
+@media(min-width:1021px) and (max-height:800px){
+ .studio-home .visual-card{max-width:290px;top:18px}
+ .studio-home .visual-card h2{font-size:28px;margin-top:16px}
+ .studio-home .visual-index{bottom:18px}
+ .studio-home .petbox{gap:6px}
+ .studio-home .pet,.studio-home .pet svg{width:125px}
+ .studio-home .pet svg{height:108px}
+ .studio-home .visual .orbit{max-width:300px}
+}
+@media(min-width:1021px) and (max-height:740px){
+ .studio-home .hero{padding-top:12px}
+ .studio-home .quickline{margin-bottom:12px}
+}
