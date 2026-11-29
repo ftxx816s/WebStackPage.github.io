@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.27</title>
+<title>私人导航工具箱 · V21.29</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,9 +18,10 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.27",build:"V21.27",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.29",build:"V21.29",schemaVersion:3,channel:"stable"});
 
 </script>
+<script src="/assets/studio-v2100/appearance.js?v=2129"></script>
 <script  id="theme-boot-v1867"  data-module="script-02.js">
 
 /* V18.91 · Pre-paint theme bootstrap: apply this device's saved theme before first paint. */
@@ -34,6 +35,12 @@ window.FXNAV_APP=Object.freeze({version:"21.27",build:"V21.27",schemaVersion:3,c
       if(value&&allowed[value]){theme=value;break;}
     }
   }catch(e){}
+  // Studio entry theme is a view preference, not an implicit cloud write.
+  var entryMode=new URLSearchParams(location.search).get('studioTheme');
+  var entryTheme=window.FXAppearance?.effective()||(entryMode==='dark'?'frosted':entryMode==='light'?'light':'');
+  window.__FXNAV_STUDIO_ENTRY__=entryTheme;
+  window.__FXNAV_ACCOUNT_THEME__=allowed[theme]?theme:'';
+  if(entryTheme)theme=entryTheme;
   if(!allowed[theme]){
     try{theme=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}catch(e){theme="dark";}
   }
@@ -72,7 +79,7 @@ window.FXNAV_APP=Object.freeze({version:"21.27",build:"V21.27",schemaVersion:3,c
   }catch(e){if(theme==='liquid')root.classList.add('liquid-wallpaper-pending');}
   // V20.01: theme is applied before paint; cloud reconciliation never gates navigation.
   root.style.colorScheme=(theme==="light"||theme==="liquid")?"light":"dark";
-  var colors={dark:"#07101d",light:"#eff0f2",liquid:"#747678",neon:"#020713",frosted:"#1b1b1d"};
+  var colors={dark:"#07101d",light:"#eff0f2",liquid:"#747678",neon:"#020713",frosted:"#15161a"};
   root.style.backgroundColor=colors[theme]||colors.dark;
   // V20.00: wallpaper restoration is local-first and never gates the first paint.
   window.__FXNAV_WALLPAPER_NOTIFY__=function(){root.classList.remove("liquid-wallpaper-pending");};
@@ -87,7 +94,7 @@ window.FXNAV_APP=Object.freeze({version:"21.27",build:"V21.27",schemaVersion:3,c
        Keep content hidden through one stable layout frame, then reveal the actual theme. */
     try{
       var current=localStorage.getItem("fxnav_theme");
-      if(current&&allowed[current]&&root.dataset.theme!==current){root.dataset.theme=current;}
+      if(!window.__FXNAV_STUDIO_ENTRY__&&current&&allowed[current]&&root.dataset.theme!==current){root.dataset.theme=current;}
     }catch(e){}
     function reveal(){
       requestAnimationFrame(function(){
@@ -107,10 +114,10 @@ window.FXNAV_APP=Object.freeze({version:"21.27",build:"V21.27",schemaVersion:3,c
 /* V19.68: do not paint partial/default-theme DOM while the inline CSS is still streaming. */
 html.theme-booting,html.theme-booting body{margin:0;min-height:100%;transition:none!important}
 html.theme-booting body{visibility:hidden!important;opacity:0!important}
-/* V21.27: use the final light-theme canvas during parsing, including its grid.
+/* V21.29: use the final light-theme canvas during parsing, including its grid.
    The message appears only during real loading; no timer delays the reveal. */
 html.theme-booting[data-theme="light"]{background-color:#eff0f2!important;background-image:linear-gradient(#24283b07 1px,transparent 1px),linear-gradient(90deg,#24283b07 1px,transparent 1px)!important;background-size:32px 32px!important;scrollbar-color:#b9b9cb transparent}
-/* V21.27: matched, lightweight loading signature for every theme. */
+/* V21.29: matched, lightweight loading signature for every theme. */
 html.theme-booting::before{content:"";position:fixed;left:calc(50% - 24px);top:calc(50% - 44px);width:48px;height:48px;background:url('/assets/runtime/brand-mark-c8629aa2.png') center/contain no-repeat;pointer-events:none;z-index:2147483647;animation:fxNavBootHint2119 .18s ease-out .28s both}
 html.theme-booting::after{content:"正在打开私人导航…";position:fixed;left:0;right:0;top:calc(50% + 15px);text-align:center;pointer-events:none;z-index:2147483647;color:#d5d9e4;font:500 13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.05em;animation:fxNavBootHint2119 .18s ease-out .28s both}
 html.theme-booting[data-theme="light"]::after{color:#666a76}
@@ -3976,8 +3983,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.27-20261128">
-<meta name="x-app-version" content="21.27">
+<meta name="x-build" content="V21.29-20261128">
+<meta name="x-app-version" content="21.29">
 
 <style data-module="style-03.css">
 :root{
@@ -8822,6 +8829,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
   }
 }
 </style>
+<style>#fx-theme-picker-v2108 button[data-pick-theme="auto"]{margin-bottom:5px;border-bottom:1px solid var(--tp-edge);min-height:46px}#fx-theme-picker-v2108 button[data-pick-theme="auto"] .fx-tp-name{font-weight:650}</style>
 </head>
 <body><div class="ambient-scene" aria-hidden="true"><i class="glass-capsule"></i><i class="glass-capsule"></i><i class="glass-capsule"></i><i class="glass-capsule"></i></div>
 <div class="fx-responsive-wallpaper" aria-hidden="true"></div>
@@ -8864,7 +8872,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.27</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.29</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9024,7 +9032,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.27 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.29 版本</div>
   </main>
 </div>
 
@@ -10382,15 +10390,16 @@ function applyTheme(){
   const allowed=new Set(["dark","light","liquid","neon","frosted"]);
   const fallback=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
   const bootTheme=window.__FXNAV_BOOT_THEME__;
-  const theme=allowed.has(saved)?saved:(allowed.has(bootTheme)?bootTheme:fallback);
+  const theme=window.__FXNAV_STUDIO_ENTRY__||(allowed.has(saved)?saved:(allowed.has(bootTheme)?bootTheme:fallback));
   if(document.documentElement.dataset.theme!==theme)document.documentElement.dataset.theme=theme;
   updateThemeButton();
 }
 function themeSvgV1825(theme){
   const common='class="theme-svg-v1825" viewBox="0 0 24 24" aria-hidden="true" focusable="false"';
+  if(theme==="auto")return `<svg ${common}><path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5 M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   if(theme==="light")return `<svg ${common}><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="1.9"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2.4v2.2M12 19.4v2.2M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2.4 12h2.2M19.4 12h2.2M4.93 19.08l1.55-1.55M17.52 6.48l1.55-1.55"/></g></svg>`;
   if(theme==="liquid")return `<svg ${common}><path d="M12 4a8 8 0 0 0 0 16Z" fill="#8e99aa"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="#ffffff"/><circle cx="12" cy="12" r="8" fill="none" stroke="#8290a5" stroke-width="1.15" opacity=".86"/></svg>`;
-  if(theme==="frosted")return `<svg ${common}><rect x="4" y="6" width="11" height="11" rx="3" fill="currentColor" opacity=".42"/><rect x="9" y="4" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 8.2h6.2M10.2 11h4.7" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" opacity=".72"/></svg>`;
+  if(theme==="frosted")return `<svg ${common}><path d="M19.55 15.3A7.9 7.9 0 0 1 8.7 4.45 8.1 8.1 0 1 0 19.55 15.3Z" fill="currentColor"/><path d="m17 3 1.1 2.9L21 7l-2.9 1.1L17 11l-1.1-2.9L13 7l2.9-1.1Z" fill="currentColor"/></svg>`;
   if(theme==="neon")return `<svg ${common}><path d="M12 3.1 14.15 9.85 20.9 12l-6.75 2.15L12 20.9l-2.15-6.75L3.1 12l6.75-2.15L12 3.1Z" fill="currentColor"/><circle cx="18.2" cy="5.8" r="1.15" fill="currentColor" opacity=".58"/></svg>`;
   return `<svg ${common}><path d="M19.55 15.3A7.9 7.9 0 0 1 8.7 4.45 8.1 8.1 0 1 0 19.55 15.3Z" fill="currentColor"/></svg>`;
 }
@@ -10405,7 +10414,7 @@ function updateThemeButton(){
     light:{name:"浅色",color:"#eff0f2"},
     liquid:{name:"液态玻璃",color:"#eef4ff"},
     neon:{name:"霓虹星球",color:"#020713"},
-    frosted:{name:"磨砂半透",color:"#161719"}
+    frosted:{name:"夜间",color:"#15161a"}
   };
   const info=map[theme]||map.dark;
   const svg=themeSvgV1825(theme);
@@ -10418,7 +10427,7 @@ function updateThemeButton(){
     btn.dataset.themeIcon=theme;
   });
   const picker=document.getElementById("fx-theme-picker-v2108");
-  if(picker)picker.querySelectorAll("[data-pick-theme]").forEach(item=>item.setAttribute("aria-checked",String(item.dataset.pickTheme===theme)));
+  if(picker)picker.querySelectorAll("[data-pick-theme]").forEach(item=>item.setAttribute("aria-checked",String(item.dataset.pickTheme===(window.FXAppearance?.choice()||theme))));
   const meta=document.querySelector('meta[name="theme-color"]');
   if(meta)meta.content=info.color;
 }
@@ -11502,8 +11511,9 @@ function applyBootstrapV17(payload,{cache=true}={}){
     state.recents=Array.isArray(settings.recents)?settings.recents:[];
     // Admin theme is an account preference: read D1 before rendering. Guest themes remain device-local.
     if(payload.access!=="guest"&&payload.authenticated!==false&&["dark","light","neon","liquid","frosted"].includes(settings.theme)){
+      window.__FXNAV_ACCOUNT_THEME__=settings.theme;
       STORE.set(KEYS.theme,settings.theme);
-      document.documentElement.dataset.theme=settings.theme;
+      if(!window.__FXNAV_STUDIO_ENTRY__)document.documentElement.dataset.theme=settings.theme;
     }
     // Cloud is authoritative for any preference already saved in D1. A legacy
     // local glass profile migrates only if that cloud field has not been set.
@@ -11539,7 +11549,7 @@ function makeV17Snapshot(){
     const iconUrl=String(site.iconUrl||"");const sourceIconUrl=iconUrl.startsWith("/api/")?(site._sourceIconUrl||""):iconUrl;
     return {id:site.id,name:site.name,url:site.url,fullTitle:site.fullTitle||site.name,category:effectiveCategory(site),sortOrder:Number(rankByCat[site.id]||0),isFavorite:state.favorites.has(site.id),isDeleted:state.hiddenSites.has(site.id),isCustom:!isBuiltinSite(site.id),iconUrl:sourceIconUrl};
   });
-  return {baseRevision:V17.revision,deleteBuiltinCategories:[...pendingBuiltinCategoryDeletesV1932],categories:cats.map((c,i)=>({name:c.name,icon:c.icon||"•",sortOrder:i,isBuiltin:!!c.builtin})),sites:siteRows,settings:{recents:state.recents.slice(0,30),usageStats:typeof getUsageStatsV157==="function"?getUsageStatsV157():{},theme:document.documentElement.dataset.theme||"light"}};
+  return {baseRevision:V17.revision,deleteBuiltinCategories:[...pendingBuiltinCategoryDeletesV1932],categories:cats.map((c,i)=>({name:c.name,icon:c.icon||"•",sortOrder:i,isBuiltin:!!c.builtin})),sites:siteRows,settings:{recents:state.recents.slice(0,30),usageStats:typeof getUsageStatsV157==="function"?getUsageStatsV157():{},theme:(window.__FXNAV_STUDIO_ENTRY__&&(window.__FXNAV_ACCOUNT_THEME__||STORE.get(KEYS.theme)||"light"))||document.documentElement.dataset.theme||"light"}};
 }
 /* V19.81 · Distinguish a true stale D1 revision from unrelated HTTP 409 validation errors.
    Only rebase automatically when the complete remote navigation/settings match a known
@@ -12362,8 +12372,16 @@ document.addEventListener("keydown",e=>{
 function toggleThemeV153(next){
   const root=document.documentElement;
   const current=root.dataset.theme||"dark";
-  if(!["dark","light","neon","liquid","frosted"].includes(next)||next===current)return;
-
+  if(!["auto","dark","light","neon","liquid","frosted"].includes(next))return;
+  if(window.FXAppearance){
+    if(next==='light'||next==='frosted'){try{localStorage.setItem('fxstudio_theme',next==='light'?'light':'dark')}catch(e){}}
+    window.FXAppearance.select(next);
+    toast(next==='auto'?'已跟随创意工作台':'已固定'+({light:'浅色主题',dark:'深色主题',liquid:'液态玻璃',neon:'霓虹星球',frosted:'夜间主题'})[next]);
+    return;
+  }
+  if(next==='auto')next='light';
+  if(next===current&&!window.__FXNAV_STUDIO_ENTRY__)return;
+  window.__FXNAV_STUDIO_ENTRY__='';
   /* V18.34: suppress every inherited/card transition before changing data-theme.
      This prevents 200+ cards from animating borders/shadows during a theme swap. */
   const seq=(toggleThemeV153._seq=(toggleThemeV153._seq||0)+1);
@@ -12390,13 +12408,13 @@ function toggleThemeV153(next){
     }
   }));
 
-  const names={dark:"深色主题",light:"浅色主题",liquid:"液态玻璃主题",neon:"霓虹星球主题",frosted:"磨砂半透主题"};
+  const names={dark:"深色主题",light:"浅色主题",liquid:"液态玻璃主题",neon:"霓虹星球主题",frosted:"夜间主题"};
   toast(`已切换${names[next]}`);
 }
-/* V21.27 — one shared, anchored theme picker for both toolbar variants. */
+/* V21.29 — one shared, anchored theme picker for both toolbar variants. */
 (function(){
   const triggers=[$("#themeBtn"),$("#compactThemeBtn")];
-  const options=[["light","浅色主题"],["dark","深色主题"],["liquid","液态玻璃"],["neon","霓虹星球"],["frosted","磨砂半透"]];
+  const options=[["auto","跟随工作台"],["light","浅色主题"],["dark","深色主题"],["liquid","液态玻璃"],["neon","霓虹星球"],["frosted","夜间主题"]];
   let menu=null,anchor=null;
   const rows=()=>Array.from(menu.querySelectorAll('[data-pick-theme]'));
   function close(restore=false){
@@ -12434,7 +12452,7 @@ function toggleThemeV153(next){
   function open(btn){
     if(anchor===btn){close(true);return;}
     if(!menu)create();if(anchor)close();anchor=btn;
-    rows().forEach(item=>item.setAttribute('aria-checked',String(item.dataset.pickTheme===document.documentElement.dataset.theme)));
+    rows().forEach(item=>item.setAttribute('aria-checked',String(item.dataset.pickTheme===(window.FXAppearance?.choice()||document.documentElement.dataset.theme))));
     btn.setAttribute('aria-expanded','true');menu.hidden=false;position();
     if(anchor)(menu.querySelector('[aria-checked="true"]')||rows()[0]).focus({preventScroll:true});
   }
@@ -12444,6 +12462,10 @@ function toggleThemeV153(next){
   window.addEventListener('resize',()=>{if(anchor)position();},{passive:true});
   window.addEventListener('scroll',()=>{if(anchor)position();},{passive:true});
 })();
+if(window.FXAppearance){
+  const applyAppearance=()=>{const root=document.documentElement,next=FXAppearance.effective();window.__FXNAV_STUDIO_ENTRY__=next;if(root.dataset.theme!==next){root.classList.add('theme-switching');root.dataset.theme=next;requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('theme-switching')))}updateThemeButton();syncCompactControls()};
+  addEventListener('fxnav:appearance',applyAppearance);applyAppearance();FXAppearance.start();
+}
 $("#mobileMenuBtn").onclick=()=>$("#sidebar").classList.toggle("show");
 $("#manageBtn").onclick=openDrawer;
 $("#compactManageBtn").onclick=openDrawer;
@@ -12744,7 +12766,7 @@ async function restoreDisasterBackupFileV1971(file){
     const result=await v17Request("disaster-restore","POST",{...payload,baseRevision:savedRevision});
     if(!sameLocalV2009(savedBefore,makeV17Snapshot()))throw new Error("云端恢复已完成，本机另有新修改，请先核对并完成同步");
     const refreshed=await refreshV17FromServer({quiet:true,acceptRemote:true});if(!refreshed)throw new Error("服务端已完成恢复，但当前页面未能刷新；请重新加载页面核对 D1 数据");
-    const theme=payload.client?.theme;if(["dark","light","liquid","neon","frosted"].includes(theme)){STORE.set(KEYS.theme,theme);document.documentElement.dataset.theme=theme;applyTheme()}
+    const theme=payload.client?.theme;if(["dark","light","liquid","neon","frosted"].includes(theme)){window.__FXNAV_STUDIO_ENTRY__=window.FXAppearance?.effective()||"";STORE.set(KEYS.theme,theme);document.documentElement.dataset.theme=window.__FXNAV_STUDIO_ENTRY__||theme;applyTheme()}
     const density=payload.client?.density;if(density==="compact"||density==="comfortable"){STORE.set(V157_DENSITY_KEY,density);applyDensityV157()}
     const missing=Number(result.restored?.missingCustomIcons)||0;
     toast(`完整备份恢复完成 · ${Number(result.restored?.sites)||sites} 个网站 · ${Number(result.restored?.customIcons)||0} 个自定义图标${missing?` · ${missing} 个缺失图标使用默认图标`:""}`);
@@ -19261,7 +19283,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
 
 
 <style id="v2107-light-studio-palette">
-/* V21.27: brand-aligned blue violet gradient and elliptical highlight; light only. */
+/* V21.29: brand-aligned blue violet gradient and elliptical highlight; light only. */
 html[data-theme="light"]{--studio-feature-gradient:linear-gradient(125deg,#4947a5,#5756c7 62%,#a3a3ff);--studio-feature-material:radial-gradient(ellipse 56% 180% at 96% 55%,#ffffff1b 0%,#ffffff09 97%,transparent 98%),var(--studio-feature-gradient);--bg:#eff0f2;--bg2:#f8f8fa;--text:#1b1c21;--muted:#666a76;--muted2:#767b88;--line:#dfe1e5;--line2:#d3d5dc;--glass:#f8f8fa;--glass-strong:#f9f9fa;--soft:#e9e9ef;--soft2:#e4e4eb;--sidebar-bg:#f8f8fa;--drawer-bg:#f9f9fa;--option-bg:#fff;--option-text:#1b1c21;--accent:#5756c7;--accent2:#a3a3ff;--accent-soft:#5756c712;--shadow:0 12px 34px #242c450d;--shadow-soft:0 4px 16px #242c450b;--fx-optical-line:#dfe1e5;--fx-optical-top:#ffffffa0;--fx-caption:#666a76;--nav18-name:#1b1c21;--nav18-count:#565b68;--nav18-icon:#3d4050;--nav18-tile:#e9e9ef;--nav18-line:#d8d9e0;--nav18-hover:#e7e7ed;--nav18-active:var(--studio-feature-material);--nav18-active-text:#fff;--nav18-active-tile:#ffffff20;--nav18-focus:#5756c7;--nav18-divider:#dedfe5;--nav18-section:#6c707d;--login-card-surface:#f9f9fa;--login-color:#1b1c21;--login-secondary:#666a76;--login-tertiary:#767b88;--login-input:#f0f0f3;--login-input-edge:#dfe1e5;--login-edge:#dfe1e5;--login-accent:#5756c7;--login-button:var(--studio-feature-material);--login-focus:#5756c750;--login-button-shadow:0 6px 18px #5756c71a}
 html[data-theme="light"] body,html.fx-glass-fallback[data-theme="light"] body,html.fx-qq-compat[data-theme="light"] body{background-color:#eff0f2!important;background-image:linear-gradient(#24283b07 1px,transparent 1px),linear-gradient(90deg,#24283b07 1px,transparent 1px)!important;background-size:32px 32px!important;background-attachment:scroll!important;color:#1b1c21!important}
 html[data-theme="light"] body::before{display:none!important}
@@ -19300,7 +19322,7 @@ html[data-theme="light"] body .system-console :is(.console-brand-copy small,.con
 html[data-theme="light"] body :is(#themeBtn,#compactThemeBtn){color:#5756c7!important}
 html[data-theme="light"] body :is(.drawer,.login-card,.site-editor,.category-icon-editor,.fx-icon-library,.fx-wallpaper-dialog,.fx-dialog,.command-panel){border-color:#dfe1e5!important}
 html[data-theme="light"]{scrollbar-color:#b9b9cb transparent}html[data-theme="light"] :is(body,.sidebar,.drawer){scrollbar-color:#b9b9cb transparent}
-/* V21.27 — editorial contrast, no extra decorative layers. */
+/* V21.29 — editorial contrast, no extra decorative layers. */
 html[data-theme="light"] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn .nav-name{font-weight:650!important}
 html[data-theme="light"] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn:is(.active,.scroll-active) .nav-name{font-weight:700!important}
 html[data-theme="light"] body #sidebar.sidebar .sidebar-categories::before{color:#565b68!important;font-weight:650!important}
@@ -19334,6 +19356,84 @@ html[data-theme="frosted"] #fx-theme-picker-v2108{--tp-bg:#29292c;--tp-edge:#444
 #fx-theme-picker-v2108 .fx-tp-name{flex:1;white-space:nowrap}
 #fx-theme-picker-v2108 .fx-tp-check{width:16px;height:16px;flex:none;visibility:hidden}
 #fx-theme-picker-v2108 button[aria-checked="true"] .fx-tp-check{visibility:visible}
+</style>
+<style id="v2129-night-studio-palette">
+/* V21.29: brand-aligned blue violet gradient and elliptical highlight; light only. */
+html[data-theme="frosted"]{--studio-feature-gradient:linear-gradient(125deg,#b2afff,#a3a3ff 62%,#c0baff);--studio-feature-material:radial-gradient(ellipse 56% 180% at 96% 55%,#ffffff1b 0%,#ffffff09 97%,transparent 98%),var(--studio-feature-gradient);--bg:#15161a;--bg2:#1c1d22;--text:#f1f1f4;--muted:#a1a4ae;--muted2:#a1a4ae;--line:#33353d;--line2:#3c3e48;--glass:#1c1d22;--glass-strong:#1c1d22;--soft:#292b33;--soft2:#30323b;--sidebar-bg:#1c1d22;--drawer-bg:#1c1d22;--option-bg:#22242a;--option-text:#f1f1f4;--accent:#a3a3ff;--accent2:#c0baff;--accent-soft:#5756c712;--shadow:0 12px 34px #242c450d;--shadow-soft:0 4px 16px #242c450b;--fx-optical-line:#33353d;--fx-optical-top:#ffffffa0;--fx-caption:#a1a4ae;--nav18-name:#f1f1f4;--nav18-count:#a1a4ae;--nav18-icon:#c5c3e6;--nav18-tile:#292b33;--nav18-line:#383a44;--nav18-hover:#292b33;--nav18-active:var(--studio-feature-material);--nav18-active-text:#22242a;--nav18-active-tile:#ffffff20;--nav18-focus:#a3a3ff;--nav18-divider:#33353d;--nav18-section:#a1a4ae;--login-card-surface:#1c1d22;--login-color:#f1f1f4;--login-secondary:#a1a4ae;--login-tertiary:#a1a4ae;--login-input:#22242a;--login-input-edge:#33353d;--login-edge:#33353d;--login-accent:#a3a3ff;--login-button:var(--studio-feature-material);--login-focus:#5756c750;--login-button-shadow:0 6px 18px #5756c71a}
+html[data-theme="frosted"] body,html.fx-glass-fallback[data-theme="frosted"] body,html.fx-qq-compat[data-theme="frosted"] body{background-color:#15161a!important;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px)!important;background-size:32px 32px!important;background-attachment:scroll!important;color:#f1f1f4!important}
+html[data-theme="frosted"] body::before{display:none!important}
+html[data-theme="frosted"] body :is(#sidebar.sidebar,.system-console,.tool-cluster,.compact-bar){background:#1c1d22!important;border-color:#33353d!important;box-shadow:0 3px 15px #242c450a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme="frosted"] body .home-layout #hero{background:radial-gradient(ellipse 56% 86% at 100% 0%,rgba(132,128,230,.17) 0%,rgba(132,128,230,.07) 36%,transparent 76%),radial-gradient(ellipse 46% 67% at 0% 100%,rgba(127,137,223,.09) 0%,rgba(127,137,223,.035) 39%,transparent 78%),#1c1d22!important;border-color:#33353d!important;box-shadow:0 10px 30px #242c450d!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme="frosted"] body #hero .hero-art{display:none!important}
+html[data-theme="frosted"] body #hero::before,html[data-theme="frosted"] body #hero::after{content:none!important;display:none!important}
+html[data-theme="frosted"] body #hero h1{color:#f1f1f4!important;text-shadow:none!important}
+html[data-theme="frosted"] body #hero h1 .liquid-title-accent{color:#a3a3ff!important;-webkit-text-fill-color:#a3a3ff!important;background:none!important;text-shadow:none!important}
+html[data-theme="frosted"] body #hero p{color:#a1a4ae!important}
+html[data-theme="frosted"] body #hero .eyebrow-private-nav{color:#a3a3ff!important;-webkit-text-fill-color:#a3a3ff!important;background:none!important}
+html[data-theme="frosted"] body #hero :is(.eyebrow,.pill){background:#22242a!important;border-color:#33353d!important;color:#a1a4ae!important;box-shadow:none!important}
+html[data-theme="frosted"] body .home-layout #hero .hero-primary .search-wrap .search-panel .search-row{background:#22242a!important;border-color:#33353d!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme="frosted"] body #hero .search-row .search-symbol{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:#b5b5e0!important}
+html[data-theme="frosted"] body #hero #searchInput{color:#f1f1f4!important}html[data-theme="frosted"] body #hero #searchInput::placeholder{color:#a1a4ae!important}
+html[data-theme="frosted"] body #hero .liquid-search-btn{--fx-search-a:#4947a5;--fx-search-b:#6563c9;--fx-search-c:#9693e7;background:var(--studio-feature-material)!important;box-shadow:0 2px 6px #5756c71a!important;color:white!important}
+html[data-theme="frosted"] body .home-layout>.hero-datetime.calendar-ref-v1838{--cal-accent:#a3a3ff!important;--cal-accent2:#c0baff!important;--cal-shell:#1c1d22!important;--cal-panel:#22242a!important;--cal-panel-strong:#1c1d22!important;--cal-edge:#33353d!important;--holiday-accent:#a3a3ff;background:#1c1d22!important;border-color:#33353d!important;box-shadow:0 10px 30px #242c450d!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme="frosted"] body .calendar-ref-v1838 :is(.calendar-ref-monthbox,.calendar-ref-bottom,.calendar-ref-progress,.calendar-ref-selected){background:#22242a!important;border-color:#33353d!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme="frosted"] body .calendar-ref-v1838 .calendar-ref-day{background:none!important;color:#a3a3ff!important;-webkit-text-fill-color:#a3a3ff!important;filter:none!important;text-shadow:none!important}
+html[data-theme="frosted"] body .calendar-ref-v1838 :is(.calendar-ref-monthline b,.calendar-ref-progress-head b){color:#a3a3ff!important}
+html[data-theme="frosted"] body .calendar-ref-v1838 :is(.calendar-ref-digital,.calendar-ref-meta>strong,.calendar-ref-selected-copy strong,#calendarMonthTitle){color:#f1f1f4!important}
+html[data-theme="frosted"] body .calendar-ref-v1838 :is(.calendar-day,.calendar-nav,.calendar-weekdays span,.calendar-ref-progress-head,.calendar-ref-selected-copy span){color:#a1a4ae!important}
+html[data-theme="frosted"] body .calendar-ref-v1838 .calendar-day.today{background:var(--studio-feature-material)!important;color:#22242a!important;box-shadow:0 3px 8px #5756c720!important}
+html[data-theme="frosted"] body .calendar-ref-v1838 .calendar-day.selected:not(.today){background:#34334d!important;color:#b2afff!important;box-shadow:none!important}
+html[data-theme="frosted"] body .calendar-ref-v1838 .calendar-ref-progress-track i{background:var(--studio-feature-gradient)!important;box-shadow:none!important}
+html[data-theme="frosted"] body .calendar-ref-v1838 :is(.calendar-ref-selected-icon,.datetime-today){background:#292b3d!important;border-color:#3e3d55!important;color:#a3a3ff!important}
+html[data-theme="frosted"] body #content .card.glass{background:#1c1d22!important;border-color:#33353d!important;box-shadow:0 3px 10px #242c4509!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme="frosted"] body #content .card.glass :is(.card-title,.site-name){color:#f1f1f4!important;text-shadow:none!important}
+html[data-theme="frosted"] body #content .card.glass .site-icon{background:#22242a!important;border-color:#33353d!important;box-shadow:0 2px 6px #242c4509!important}
+html[data-theme="frosted"] body #content .section-title{color:#f1f1f4!important}
+html[data-theme="frosted"] body #content :is(.card-url,.section-desc,.section-sub){color:#a1a4ae!important}
+@media(hover:hover) and (pointer:fine){html[data-theme="frosted"] body #content .card.glass:hover{background:#22242a!important;border-color:#64628a!important;box-shadow:0 6px 16px #5756c713!important}}
+html[data-theme="frosted"] body .system-console{--wave-a:#a3a3ff;--wave-b:#c0baff}
+html[data-theme="frosted"] body .system-console :is(.console-brand-copy b,.console-item strong){color:#f1f1f4!important}
+html[data-theme="frosted"] body .system-console :is(.console-brand-copy small,.console-item .k,.console-activity .k){color:#a1a4ae!important}
+html[data-theme="frosted"] body :is(#themeBtn,#compactThemeBtn){color:#a3a3ff!important}
+html[data-theme="frosted"] body :is(.drawer,.login-card,.site-editor,.category-icon-editor,.fx-icon-library,.fx-wallpaper-dialog,.fx-dialog,.command-panel){border-color:#33353d!important}
+html[data-theme="frosted"]{scrollbar-color:#575968 transparent}html[data-theme="frosted"] :is(body,.sidebar,.drawer){scrollbar-color:#575968 transparent}
+/* V21.29 — editorial contrast, no extra decorative layers. */
+html[data-theme="frosted"] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn .nav-name{font-weight:650!important}
+html[data-theme="frosted"] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn:is(.active,.scroll-active) .nav-name{font-weight:700!important}
+html[data-theme="frosted"] body #sidebar.sidebar .sidebar-categories::before{color:#a1a4ae!important;font-weight:650!important}
+html[data-theme="frosted"] body .home-layout #hero,html[data-theme="frosted"] body .home-layout>.hero-datetime.calendar-ref-v1838{box-shadow:0 1px 2px #16172204!important}
+html[data-theme="frosted"] body #content .card.glass{box-shadow:0 1px 2px #16172204!important}
+html[data-theme="frosted"] body #hero .liquid-search-btn:hover{background:var(--studio-feature-material)!important}
+html[data-theme="frosted"] body .calendar-ref-v1838 :is(.calendar-ref-monthline span,.calendar-current-full){color:#a1a4ae!important}
+html[data-theme="frosted"] body #content .card.glass .site-icon{box-shadow:0 1px 2px #16172204!important}
+/* Original source gradient: all three stops, 125 degrees. The curved sheen is adapted to compact controls without extra DOM or filters. */
+html[data-theme="frosted"]:not([data-theme="liquid"]) body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn:is(.active,.scroll-active) .nav-count{color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:700!important;text-shadow:0 1px 2px #29294f90!important}
+html[data-theme="frosted"]:not([data-theme="liquid"]) body.scroll-spy-active #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn[data-filter="all"].active:not(.scroll-active) .nav-count{color:var(--nav18-count)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+html[data-theme="frosted"]:not([data-theme="liquid"]) body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn:is(.active,.scroll-active){box-shadow:none!important}
+html[data-theme="frosted"] body #hero .liquid-search-btn{box-shadow:0 2px 6px #30304e18!important}
+
+/* V21.29 night studio palette — legacy frosted key retained for existing D1 and backups. */
+html[data-theme="frosted"]{--studio-feature-gradient:linear-gradient(125deg,#4947a5,#6563c9 62%,#9693e7);--studio-feature-material:radial-gradient(ellipse 56% 180% at 96% 55%,#ffffff16 0%,#ffffff08 97%,transparent 98%),var(--studio-feature-gradient);--bg:#15161a;--bg2:#1c1d22;--text:#f1f1f4;--muted:#a1a4ae;--accent:#a3a3ff;--accent2:#c0baff;--nav18-active-text:#fff;--nav18-focus:#a3a3ff;--login-color:#f1f1f4;--login-accent:#a3a3ff;--login-card-surface:#1c1d22;--login-button:#f1f1f4;--login-focus:#a3a3ff66;--fx-optical-top:transparent;--fx-caption:#a1a4ae}
+html[data-theme="frosted"],html.theme-booting[data-theme="frosted"]{background:#15161a!important;color-scheme:dark!important}
+html[data-theme="frosted"] body,html.theme-booting[data-theme="frosted"],html.theme-booting[data-theme="frosted"] body,html.fx-glass-fallback[data-theme="frosted"] body,html.fx-qq-compat[data-theme="frosted"] body{background-color:#15161a!important;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px)!important;background-size:32px 32px!important;background-attachment:scroll!important;color:#f1f1f4!important}
+html[data-theme="frosted"] body::before,html[data-theme="frosted"] body .ambient-scene,html[data-theme="frosted"] body .hero-art{display:none!important}
+html[data-theme="frosted"] body :is(#sidebar.sidebar,.system-console,.tool-cluster,.compact-bar,.home-layout>.hero-datetime.calendar-ref-v1838){background:#1c1d22!important;border-color:#33353d!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme="frosted"] body #content .card.glass{background:#1c1d22!important;border-color:#33353d!important;box-shadow:none!important}
+html[data-theme="frosted"] body #content .card.glass:hover{background:#22242a!important;border-color:#64628a!important}
+html[data-theme="frosted"] body #content .card.glass::before{opacity:0!important}
+html[data-theme="frosted"] body #content .card.glass :is(.site-icon,.custom-mini-icon){background:#292b33!important;border-color:#383a44!important;box-shadow:none!important}
+html[data-theme="frosted"] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn:is(.active,.scroll-active) :is(.nav-name,.nav-icon,.nav-count){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-theme="frosted"] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn:is(.active,.scroll-active) .nav-count{background:transparent!important;border-color:transparent!important}
+html[data-theme="frosted"] body.scroll-spy-active #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn[data-filter="all"].active:not(.scroll-active) :is(.nav-name,.nav-count,.nav-icon){color:var(--nav18-name)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme="frosted"] body #hero h1 .liquid-title-accent{color:#a3a3ff!important;-webkit-text-fill-color:#a3a3ff!important}
+html[data-theme="frosted"] body #hero .liquid-search-btn,html[data-theme="frosted"] body .calendar-ref-v1838 .calendar-day.today{background:var(--studio-feature-material)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-theme="frosted"] body .calendar-ref-v1838 :is(.calendar-ref-monthbox,.calendar-ref-bottom,.calendar-ref-progress,.calendar-ref-selected){background:#22242a!important;border-color:#33353d!important;box-shadow:none!important}
+html[data-theme="frosted"] body .calendar-ref-v1838 .calendar-ref-day{color:#a3a3ff!important;-webkit-text-fill-color:#a3a3ff!important}
+html[data-theme="frosted"] body .calendar-ref-v1838 .calendar-day.selected:not(.today){color:#c0baff!important;-webkit-text-fill-color:#c0baff!important;background:#34334d!important}
+html[data-theme="frosted"] body :is(.drawer,.login-card,.site-editor,.category-icon-editor,.fx-icon-library,.fx-wallpaper-dialog,.fx-dialog,.command-panel){background:#1c1d22!important;border-color:#33353d!important;color:#f1f1f4!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme="frosted"] body :is(.drawer,.site-editor,.fx-dialog,.command-panel) :is(input,textarea,select){background:#22242a!important;border-color:#33353d!important;color:#f1f1f4!important}
+html[data-theme="frosted"] body :is(.btn.primary,.fx-dialog-btn.primary,.site-editor .btn.primary,#drawer .btn.primary,.cat-mini.primary,.login-submit){background:#f1f1f4!important;color:#15161a!important;border-color:#f1f1f4!important}
+html[data-theme="frosted"] #fx-theme-picker-v2108{--tp-bg:#1c1d22;--tp-edge:#33353d;--tp-text:#f1f1f4;--tp-muted:#a1a4ae;--tp-selected:#34334d;--tp-accent:#a3a3ff}
 </style>
 </body>
 </html>
