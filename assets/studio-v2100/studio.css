@@ -312,3 +312,6 @@ html[data-studio-theme=light] .studio-home .entry:nth-child(4) p span{color:#b9b
 .studio-home .entry strong::after{background:linear-gradient(90deg,#655be3aa,#9185f5b8);height:32%;opacity:.35}
 .studio-home .entry:nth-child(4) strong::after{background:linear-gradient(90deg,#8274efb3,#a4a0f5b3)}
 html[data-studio-theme=dark] .studio-home .entry:nth-child(4) strong::after{background:linear-gradient(90deg,#655be3aa,#9185f5b8)}
+
+/* V21.26: actual encoded preview remains draggable, no visual filter. */
+.crop-viewport .encoded-preview{cursor:grab;image-rendering:auto;filter:none}.crop-viewport:active .encoded-preview{cursor:grabbing}.crop-viewport canvas[hidden]{display:none}.cover img{image-rendering:auto;filter:none}
