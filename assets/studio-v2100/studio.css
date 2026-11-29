@@ -47,7 +47,7 @@ html[data-studio-theme=dark] #dialog::backdrop{background:#080b146e}
 #dialog .dialog-head{align-items:center;min-height:42px}
 #dialog .dialog-kicker{display:block;color:var(--muted);font-size:9px;letter-spacing:1.7px;font-weight:650;margin:0 0 6px}
 #dialog .dialog-head h2{font-size:23px;line-height:1.25;letter-spacing:-.65px;font-weight:720;overflow-wrap:anywhere}
-#dialog .dialog-head .iconbtn{border-radius:50%;height:34px;width:34px;flex-shrink:0;background:var(--soft);border:1px solid transparent}
+#dialog .dialog-head .iconbtn{box-sizing:border-box;border-radius:50%;width:34px;height:34px;min-width:34px;min-height:34px;max-width:34px;max-height:34px;flex:0 0 34px;padding:0;aspect-ratio:1;background:var(--soft);border:1px solid transparent}
 #dialog .dialog-inner form{padding:0!important;gap:14px}
 #dialog input:not([type=range]),#dialog textarea,#dialog select{width:100%;border-radius:11px;min-height:44px}
 #dialog input[type=file]{min-height:0;padding:10px;border:1px dashed var(--line);background:var(--card);font-size:12px}
@@ -78,7 +78,7 @@ html[data-studio-theme=dark] .command-icon.time{color:#99b8e2}html[data-studio-t
 .command-empty{padding:30px 12px;display:grid;justify-items:center;gap:9px;color:var(--muted);font-size:12px;text-align:center}.command-empty>.icon{width:28px;height:28px;opacity:.65}.command-empty b{color:var(--ink);font-size:14px}
 .command-footer{border-top:1px solid var(--line);padding-top:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--muted);flex-wrap:wrap}.command-footer span{display:flex;align-items:center;gap:5px}.command-footer a{display:flex;align-items:center;gap:5px;color:var(--accent);font-weight:600}.command-footer .icon{width:14px;height:14px}
 .recent-searches{display:flex;gap:6px;flex-wrap:wrap;padding:0 8px 3px}.recent-searches button{display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);padding:6px 9px;border-radius:20px;font-size:11px;max-width:100%;overflow-wrap:anywhere}.recent-searches .icon{width:13px;height:13px;color:var(--muted)}
-#dialog[data-variant=account]{max-width:min(610px,calc(100% - 28px))}
+#dialog[data-variant=account]{max-width:min(490px,calc(100% - 28px))}
 .admin-profile{display:flex;align-items:center;gap:13px;border:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 8%,var(--card)),var(--card) 75%);border-radius:16px;padding:15px;min-width:0}
 .admin-avatar{display:grid;place-items:center;width:52px;height:52px;flex-shrink:0;border-radius:15px;color:#fff;background:linear-gradient(135deg,#4947a5,#7776d6);box-shadow:0 5px 12px #5756c724,inset 0 1px 2px #ffffff22}.admin-avatar .icon{width:26px;height:26px}
 .admin-name{display:grid;gap:3px;min-width:0;flex:1}.admin-name small{font-size:9px;letter-spacing:1.35px;color:var(--muted)}.admin-name strong{font-size:20px;line-height:1.2;overflow-wrap:anywhere}.admin-name span,.login-intro span{font-size:11px;color:var(--muted)}
@@ -96,3 +96,49 @@ html[data-studio-theme=dark] .command-icon.time{color:#99b8e2}html[data-studio-t
 @media(prefers-reduced-motion:reduce){.command-row,.command-search,.admin-module{transition:none!important}}
 
 #dialog [hidden]{display:none!important}
+
+/* V21.13 — compact account layout and nonblocking entrance. */
+#dialog[data-variant=account] .dialog-inner{padding:21px;gap:13px}
+#dialog[data-variant=account] .dialog-head{min-height:36px}
+#dialog[data-variant=account] .dialog-head h2{font-size:21px}
+#dialog[data-variant=account] .admin-profile{padding:11px 12px;gap:10px;border-radius:14px}
+#dialog[data-variant=account] .admin-avatar{width:42px;height:42px;border-radius:12px}
+#dialog[data-variant=account] .admin-avatar .icon{width:22px;height:22px}
+#dialog[data-variant=account] .admin-name strong{font-size:18px}
+#dialog[data-variant=account] .admin-grid{gap:8px}
+#dialog[data-variant=account] .admin-module{padding:11px;gap:6px;border-radius:12px}
+#dialog[data-variant=account] .module-icon{width:29px;height:29px;border-radius:8px}
+#dialog[data-variant=account] .module-icon .icon{width:17px;height:17px}
+#dialog[data-variant=account] .admin-module strong{font-size:13px}
+#dialog[data-variant=account] .admin-module small{font-size:11px}
+#dialog[data-variant=account] .module-arrow{top:11px;right:10px}
+#dialog[data-variant=account] .admin-backup{padding:10px 11px;border-radius:11px}
+#dialog[data-variant=account] .admin-footer{padding-top:8px}
+#dialog .dialog-head .iconbtn .icon{width:18px;height:18px;flex:none}
+#dialog .dialog-head .iconbtn:hover{background:var(--card);border-color:var(--line)}
+@media(max-width:480px){#dialog[data-variant=account] .dialog-inner{padding:16px;gap:11px}#dialog[data-variant=account] .admin-profile{flex-wrap:wrap}#dialog[data-variant=account] .admin-cloud{font-size:10px}}
+@keyframes studio-dialog-in{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes studio-backdrop-in{from{opacity:0}to{opacity:1}}
+#dialog[open]{animation:studio-dialog-in .22s cubic-bezier(.2,.75,.25,1) both}
+#dialog[open]::backdrop{animation:studio-backdrop-in .18s ease-out both}
+.studio-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);pointer-events:none;animation:studio-intro-away .58s cubic-bezier(.3,0,.25,1) .32s both}
+.studio-intro-brand{display:grid;justify-items:center;gap:13px;animation:studio-mark-in .46s cubic-bezier(.18,.8,.22,1) both}
+.studio-intro-brand img{display:block;width:86px;height:86px;object-fit:contain}
+.studio-intro-brand strong{color:var(--ink);font-size:13px;letter-spacing:3px;font-weight:700}
+.studio-intro-brand small{color:var(--muted);font-size:10px;letter-spacing:1.7px}
+@keyframes studio-intro-away{0%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes studio-mark-in{from{opacity:0;transform:translateY(9px) scale(.86)}to{opacity:1;transform:none}}
+@keyframes studio-rise{from{opacity:0;translate:0 13px}to{opacity:1;translate:0 0}}
+@keyframes studio-headline-in{from{opacity:0;translate:0 16px;clip-path:inset(0 0 100% 0)}to{opacity:1;translate:0 0;clip-path:inset(0 0 0 0)}}
+@keyframes studio-feature-in{from{opacity:0;translate:0 12px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+html.studio-entering .header{animation:studio-rise .38s .28s both}
+html.studio-entering .hero .eyebrow{animation:studio-rise .38s .36s both}
+html.studio-entering .hero h1{animation:studio-headline-in .6s .38s cubic-bezier(.19,.8,.24,1) both}
+html.studio-entering .hero .intro,html.studio-entering .hero-links{animation:studio-rise .42s .64s both}
+html.studio-entering .visual-card{animation:studio-feature-in .58s .62s cubic-bezier(.19,.8,.24,1) both}
+html.studio-entering :is(.visual-index,.slide-controls,.petbox,.visual .orbit){animation:studio-rise .44s .77s both}
+html.studio-entering .sectionline{animation:studio-rise .38s .68s both}
+html.studio-entering .entry{animation:studio-rise .44s var(--entry-delay,.78s) cubic-bezier(.2,.8,.25,1) both}
+html.studio-entering .entry:nth-child(2){--entry-delay:.84s}html.studio-entering .entry:nth-child(3){--entry-delay:.90s}html.studio-entering .entry:nth-child(4){--entry-delay:.96s}
+html.studio-entering :is(.quickline,.footer){animation:studio-rise .38s .99s both}
+@media(prefers-reduced-motion:reduce){.studio-intro{display:none}html.studio-entering :is(.header,.hero .eyebrow,.hero h1,.hero .intro,.hero-links,.visual-card,.visual-index,.slide-controls,.petbox,.visual .orbit,.sectionline,.entry,.quickline,.footer),#dialog[open],#dialog[open]::backdrop{animation:none!important}}
