@@ -1,5 +1,5 @@
-/* Private Navigation Toolbox V21.31 · local-first application shell cache. */
-const SW_VERSION = 'fxnav-shell-v2131-baozi';
+/* Private Navigation Toolbox V21.32 · local-first application shell cache. */
+const SW_VERSION = 'fxnav-shell-v2132-stability';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const STATIC_CACHE = `${SW_VERSION}-static`;
 const CORE_STATIC_URLS = [
@@ -9,11 +9,12 @@ const CORE_STATIC_URLS = [
   '/assets/runtime/neon-reference-bg-1fb3c28a.webp',
   '/assets/runtime/manager-ui-v1998.css?v=2008-official-glass-controls',
   '/assets/runtime/manager-ui-v1998.js?v=1998',
-  '/assets/studio-v2100/studio.css?v=2131',
-  '/assets/studio-v2100/studio.js?v=2131',
-  '/assets/studio-v2100/baozi.js?v=2131',
-  '/assets/studio-v2100/appearance.js?v=2131',
-  '/assets/studio-v2100/catalog.js?v=2131',
+  '/assets/studio-v2100/studio.css?v=2132',
+  '/assets/studio-v2100/studio.js?v=2132',
+  '/assets/studio-v2100/backup.js?v=2132',
+  '/assets/studio-v2100/baozi.js?v=2132',
+  '/assets/studio-v2100/appearance.js?v=2132',
+  '/assets/studio-v2100/catalog.js?v=2132',
 ];
 
 async function boundedFetch(path, timeoutMs = 4000) {
@@ -36,11 +37,11 @@ async function cacheCoreResource(cache, path) {
 
 // Never activate a new worker with a missing or older application shell.
 // A partial response is not a safe offline fallback.
-const APP_SIGNATURE='version:"21.31",build:"V21.31"';
+const APP_SIGNATURE='version:"21.32",build:"V21.32"';
 async function validatedShell(response, key){
   if(!response||!response.ok||response.type!=='basic')return null;
   const html=await response.clone().text();
-  const valid=key==='/cn/'?html.includes(APP_SIGNATURE):html.includes('BUILD V21.31')&&html.includes('studio.js?v=2131');
+  const valid=key==='/cn/'?html.includes(APP_SIGNATURE):html.includes('BUILD V21.32')&&html.includes('studio.js?v=2132');
   return valid?response:null;
 }
 self.addEventListener('install', event => {
@@ -49,12 +50,12 @@ self.addEventListener('install', event => {
     // Both entry documents and the new workspace dependencies must exist before activation.
     for(const path of ['/cn/','/']){
       const response=await boundedFetch(path,20000);
-      if(!await validatedShell(response,path))throw new Error('V21.31 shell unavailable: '+path);
+      if(!await validatedShell(response,path))throw new Error('V21.32 shell unavailable: '+path);
       await shell.put(path,response);
     }
     const statics=await caches.open(STATIC_CACHE);
     const results=await Promise.all(CORE_STATIC_URLS.map(path=>cacheCoreResource(statics,path)));
-    if(results.some((ok,i)=>!ok&&CORE_STATIC_URLS[i].startsWith('/assets/studio-v2100/')))throw new Error('V21.31 studio assets not fully available');
+    if(results.some(ok=>!ok))throw new Error('V21.32 core assets not fully available');
     await self.skipWaiting();
   })());
 });
@@ -123,13 +124,12 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate' && ['/cn', '/cn/', '/cn/index.html'].includes(url.pathname)) {
     const key = canonicalNavigationKey(url);
     const currentCachePromise = caches.open(SHELL_CACHE);
-    const cachedPromise = currentCachePromise.then(cache => cache.match(key)).then(async current => current || await caches.match(key));
+    const cachedPromise = currentCachePromise.then(cache => cache.match(key)).then(async current => current);
     const updatePromise = cachedPromise.then(cached => cached ? updateNavigation(request, key).catch(() => null) : null);
     event.waitUntil(updatePromise.then(() => undefined));
     event.respondWith((async () => {
       const cache = await currentCachePromise;
-      let cached = await cache.match(key);
-      if (!cached) cached = await caches.match(key);
+      const cached = await cache.match(key);
       if (cached) return cached;
       // No cached shell yet: allow the browser's normal network request to finish without an artificial timeout.
       try {
@@ -137,7 +137,7 @@ self.addEventListener('fetch', event => {
         if (await validatedShell(fresh,'/cn/')) await cache.put(key, fresh.clone());
         return fresh;
       } catch (_) {
-        const appShell = await caches.match(new URL('/cn/', self.location.origin).href);
+        const appShell = await cache.match(new URL('/cn/', self.location.origin).href);
         if (appShell) return appShell;
         return new Response('私人导航工具箱暂时无法联网。首次成功打开页面后，浏览器会建立离线缓存。', {
           status: 503,
@@ -151,8 +151,7 @@ self.addEventListener('fetch', event => {
   if (url.pathname.startsWith('/assets/')) {
     event.respondWith((async () => {
       const cache = await caches.open(STATIC_CACHE);
-      let cached = await cache.match(request);
-      if (!cached) cached = await caches.match(request);
+      const cached = await cache.match(request);
       if (cached) return cached;
       const response = await fetch(request);
       if (response && response.ok && response.type === 'basic') await cache.put(request, response.clone());

@@ -256,3 +256,4 @@ export async function onRequestDelete({request,env}){
     return json({ok:true,active:active.id,version:active.version});
   }catch(err){return json({ok:false,error:String(err.message||err)},500)}
 }
+export {init,validImageV1968};

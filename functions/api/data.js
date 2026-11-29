@@ -828,6 +828,7 @@ async function restoreDisasterBackupV1971(env,owner,body){
   if(categoryJsonBytes>1800000||siteJsonBytes>1800000||settingsJsonBytes>1800000)return json({ok:false,error:"D1 restore data exceeds the safe 1.8MB per-table payload limit."},413);
   const backup=await buildBootstrap(env,owner,"pre-disaster-restore");
   if(new TextEncoder().encode(JSON.stringify(backup)).byteLength>1800000)return json({ok:false,error:"Current D1 state is too large for an automatic pre-restore snapshot; export a full backup and reduce the data size before retrying."},413);
+  if(body.validateOnly===true)return json({ok:true,validated:true,revision:current,restored:{sites:siteRows.length,categories:categoryRows.length,customIcons:iconMap.size}});
   const oldRows=(await env.DB.prepare(`SELECT icon_key FROM sites_v17 WHERE icon_key IS NOT NULL AND icon_key LIKE 'custom:%'`).all()).results||[];
   const oldKeys=oldRows.map(r=>String(r.icon_key||"")).filter(Boolean),newKeys=[],keyBySite=new Map();
   try{
