@@ -97,7 +97,7 @@ html[data-studio-theme=dark] .command-icon.time{color:#99b8e2}html[data-studio-t
 
 #dialog [hidden]{display:none!important}
 
-/* V21.16 — compact account layout and nonblocking entrance. */
+/* V21.17 — compact account layout and nonblocking entrance. */
 #dialog[data-variant=account] .dialog-inner{padding:21px;gap:13px}
 #dialog[data-variant=account] .dialog-head{min-height:36px}
 #dialog[data-variant=account] .dialog-head h2{font-size:21px}
@@ -121,7 +121,7 @@ html[data-studio-theme=dark] .command-icon.time{color:#99b8e2}html[data-studio-t
 @keyframes studio-backdrop-in{from{opacity:0}to{opacity:1}}
 #dialog[open]{animation:studio-dialog-in .22s cubic-bezier(.2,.75,.25,1) both}
 #dialog[open]::backdrop{animation:studio-backdrop-in .18s ease-out both}
-/* V21.16: kinetic typography and staged reveal; settled layout unchanged. */
+/* V21.17: kinetic typography and staged reveal; settled layout unchanged. */
 .hero h1 .headline-line,.hero h1 .headline-ink{display:inline-block;color:inherit;letter-spacing:inherit}
 .hero h1 .headline-line.first{color:var(--ink)}
 .hero h1 .headline-line.second{color:var(--accent);letter-spacing:-.07em}
@@ -160,7 +160,7 @@ html.studio-entering .visual-card{animation:studio-card-sweep .82s 3.28s cubic-b
 html.studio-entering :is(.visual-index,.slide-controls){animation:studio-rise .40s 3.85s both}
 @media(prefers-reduced-motion:reduce){html.studio-booting .wrap{visibility:visible}html.studio-booting .studio-intro,html.studio-entering .studio-intro{display:none}html.studio-entering .headline-line{clip-path:none}html.studio-entering :is(.header,.hero .eyebrow,.headline-ink,.hero .intro,.hero-links,.visual-card,.visual-index,.slide-controls,.petbox,.visual .orbit,.sectionline,.entry,.quickline,.footer),#dialog[open],#dialog[open]::backdrop{animation:none!important}}
 
-/* V21.16: fit the home composition to usable desktop height; retain natural scroll on small screens. */
+/* V21.17: fit the home composition to usable desktop height; retain natural scroll on small screens. */
 @media(min-width:1021px){
  .studio-home>.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
  .studio-home .header,.studio-home .footer{flex-shrink:0}
@@ -189,3 +189,19 @@ html.studio-entering :is(.visual-index,.slide-controls){animation:studio-rise .4
  .studio-home .hero{padding-top:12px}
  .studio-home .quickline{margin-bottom:12px}
 }
+
+
+/* V21.19: brand signature and two-line kinetic headline. */
+.brand{gap:10px}.brand strong{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:720;letter-spacing:.05px;white-space:nowrap}.brand-studio{font-size:12px;font-weight:500;color:var(--muted)}.brand-divider{width:1px;height:13px;background:var(--line);display:inline-block}.brand small{font-size:9px;font-weight:550;letter-spacing:1.35px;margin-top:5px}.brand img{width:48px;height:48px}
+.hero>div:first-child{min-width:0;container-type:inline-size}.studio-home .hero h1{font-size:clamp(36px,6.5vw,108px);font-size:clamp(30px,min(15.2cqi,12.2vh),108px);line-height:.94;letter-spacing:-.065em;font-weight:780}.hero h1 .headline-line{white-space:nowrap;max-width:100%}.hero h1 .headline-line.second{letter-spacing:-.062em}.hero h1 .headline-ink{background:linear-gradient(170deg,#363740,#17181c 85%);background-clip:text;-webkit-background-clip:text;color:transparent}.hero h1 .headline-line.second .headline-ink{background-image:linear-gradient(115deg,#4543aa 5%,#605dcc 55%,#9693e7 100%)}html[data-studio-theme=dark] .hero h1 .headline-ink{background-image:linear-gradient(170deg,#fff,#d3d4dd 95%)}html[data-studio-theme=dark] .hero h1 .headline-line.second .headline-ink{background-image:linear-gradient(115deg,#aaa8ff,#8581ef 60%,#c0bdfb)}
+.hero .intro{max-width:560px}.studio-intro-brand small{letter-spacing:1.5px}
+@media(max-width:1020px){.brand img{width:43px;height:43px}.brand strong{font-size:14px}.brand-studio{font-size:11px}}
+@media(max-width:760px){.studio-home .hero h1{font-size:clamp(30px,15.2cqi,96px)}.brand{gap:5px}.brand img{width:38px;height:38px}.brand strong{font-size:13px;gap:5px}.brand small{font-size:8px;letter-spacing:.8px}.brand-studio{font-size:10px}}
+@media(max-width:360px){.brand img{width:32px;height:32px}.brand-studio,.brand-divider{display:none}.studio-home .hero h1{font-size:clamp(30px,15.2cqi,96px)}}
+/* Compact command surface and administrator hub; same controls and state. */
+#dialog{border-radius:22px;box-shadow:0 24px 65px -22px #171a3038,0 5px 18px -8px #171a301a}html[data-studio-theme=dark] #dialog{box-shadow:0 25px 70px -20px #0009,0 5px 16px -8px #0006}
+#dialog[data-variant=search]{max-width:min(590px,calc(100% - 28px))}#dialog[data-variant=search] .dialog-inner{padding:19px;gap:11px}#dialog[data-variant=search] .dialog-head h2{font-size:20px}.command-search{border-radius:12px;background:var(--card)}#dialog .command-search input{min-height:43px}.command-results{min-height:156px}.command-row{min-height:49px;padding:7px 9px;gap:10px}.command-icon{width:32px;height:32px;border-radius:9px}.command-section{padding:9px 9px 5px}.command-row.chosen{background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 12%,var(--card)),color-mix(in srgb,var(--accent) 4%,var(--card)));border-color:color-mix(in srgb,var(--accent) 18%,var(--line))}
+#dialog[data-variant=account]{max-width:min(465px,calc(100% - 28px))}#dialog[data-variant=account] .dialog-inner{padding:19px;gap:12px}#dialog[data-variant=account] .admin-module{grid-template-columns:31px minmax(0,1fr);grid-template-rows:auto auto;column-gap:9px;row-gap:3px;align-items:center;padding:12px 10px;min-height:68px}#dialog[data-variant=account] .module-icon{grid-row:1 / 3}#dialog[data-variant=account] .admin-module strong,#dialog[data-variant=account] .admin-module small{grid-column:2;padding-right:12px}#dialog[data-variant=account] .admin-module .module-arrow{top:9px;right:7px}#dialog[data-variant=account] .module-arrow .icon{width:12px;height:12px}#dialog[data-variant=account] .admin-module small{font-size:10px}.admin-profile{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 6%,var(--card)),var(--card) 75%)}
+@media(max-width:480px){#dialog[data-variant=search] .dialog-inner,#dialog[data-variant=account] .dialog-inner{padding:14px;gap:10px}#dialog[data-variant=account] .admin-module{grid-template-columns:1fr;grid-template-rows:auto auto auto;min-height:78px;padding:9px}#dialog[data-variant=account] .module-icon,#dialog[data-variant=account] .admin-module strong,#dialog[data-variant=account] .admin-module small{grid-column:1;grid-row:auto}.command-row{gap:8px}}
+/* Pending feedback has no fixed delay on navigation itself. */
+html.studio-nav-pending::after{content:"";position:fixed;z-index:9999;left:0;top:0;width:32%;height:2px;background:linear-gradient(90deg,transparent,var(--accent));pointer-events:none;animation:studio-nav-feedback .9s ease-in-out infinite alternate}@keyframes studio-nav-feedback{from{transform:translateX(-100%)}to{transform:translateX(215%)}}@media(prefers-reduced-motion:reduce){html.studio-nav-pending::after{animation:none;width:100%}}
