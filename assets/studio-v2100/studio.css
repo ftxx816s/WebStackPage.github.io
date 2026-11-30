@@ -328,3 +328,14 @@ html[data-studio-theme=dark] .studio-home .entry:nth-child(4) strong::after{back
 html:has(dialog[open]) :is(.petbox,.baozi-home-show){visibility:hidden}
 
 /* V21.32: backup panel only; existing visual design untouched. */
+
+/* V21.37 · shared editorial management/login palette, no home changes. */
+html[data-studio-theme=light] #dialog{--admin-gradient:radial-gradient(ellipse 56% 180% at 96% 55%,#ffffff1b 0%,#ffffff09 97%,transparent 98%),linear-gradient(125deg,#4947a5,#5756c7 62%,#a3a3ff);--admin-on:#fff;--admin-input:#f0f0f3;--admin-error:#ad3449;color-scheme:light}
+html[data-studio-theme=dark] #dialog{--admin-gradient:radial-gradient(ellipse 56% 180% at 96% 55%,#ffffff16 0%,#ffffff08 97%,transparent 98%),linear-gradient(125deg,#4947a5,#6563c9 62%,#9693e7);--admin-on:#fff;--admin-input:#292b33;--admin-error:#ff9eaa;color-scheme:dark}
+html[data-studio-theme] #dialog{background:var(--paper);border-color:var(--line);color:var(--ink)}
+html[data-studio-theme] #dialog :is(.admin-profile,.admin-module,.admin-backup){background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:none}
+html[data-studio-theme] #dialog :is(.admin-module,.admin-backup):hover{background:var(--soft);border-color:var(--accent)}
+html[data-studio-theme] #dialog :is(.admin-avatar,.btn.primary){background:var(--admin-gradient);color:var(--admin-on);border-color:transparent;box-shadow:0 2px 6px #5756c71a}
+html[data-studio-theme] #dialog :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){background:var(--admin-input);border-color:var(--line);color:var(--ink)}
+html[data-studio-theme] #dialog :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+html[data-studio-theme] #dialog :is(#login-error,#edit-error,.logout-link){color:var(--admin-error)}
