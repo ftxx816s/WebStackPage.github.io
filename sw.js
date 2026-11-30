@@ -1,5 +1,5 @@
-/* Private Navigation Toolbox V21.51 · local-first application shell cache. */
-const SW_VERSION = 'fxnav-shell-v2151-incremental';
+/* Private Navigation Toolbox V21.52 · local-first application shell cache. */
+const SW_VERSION = 'fxnav-shell-v2152-fresh-navigation';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const STATIC_CACHE = `${SW_VERSION}-static`;
 const CORE_STATIC_URLS = [
@@ -38,11 +38,11 @@ async function cacheCoreResource(cache, path) {
 
 // Never activate a new worker with a missing or older application shell.
 // A partial response is not a safe offline fallback.
-const APP_SIGNATURE='version:"21.51",build:"V21.51"';
+const APP_SIGNATURE='version:"21.52",build:"V21.52"';
 async function validatedShell(response, key){
   if(!response||!response.ok||response.type!=='basic')return null;
   const html=await response.clone().text();
-  const valid=key==='/cn/'?html.includes(APP_SIGNATURE)&&html.includes('backup.js?v=2149')&&html.includes('backup.css?v=2149'):html.includes('BUILD V21.51')&&html.includes('studio.js?v=2149');
+  const valid=key==='/cn/'?html.includes(APP_SIGNATURE)&&html.includes('backup.js?v=2149')&&html.includes('backup.css?v=2149'):html.includes('BUILD V21.52')&&html.includes('studio.js?v=2149');
   return valid?response:null;
 }
 self.addEventListener('install', event => {
@@ -51,12 +51,12 @@ self.addEventListener('install', event => {
     // Both entry documents and the new workspace dependencies must exist before activation.
     for(const path of ['/cn/','/']){
       const response=await boundedFetch(path,20000);
-      if(!await validatedShell(response,path))throw new Error('V21.51 shell unavailable: '+path);
+      if(!await validatedShell(response,path))throw new Error('V21.52 shell unavailable: '+path);
       await shell.put(path,response);
     }
     const statics=await caches.open(STATIC_CACHE);
     const results=await Promise.all(CORE_STATIC_URLS.map(path=>cacheCoreResource(statics,path)));
-    if(results.some(ok=>!ok))throw new Error('V21.51 core assets not fully available');
+    if(results.some(ok=>!ok))throw new Error('V21.52 core assets not fully available');
     await self.skipWaiting();
   })());
 });
@@ -88,7 +88,7 @@ async function updateNavigation(request, key) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 5000);
   try {
-    const response = await fetch(request, { signal: controller.signal });
+    const response = await fetch(request, { signal: controller.signal, cache: 'no-cache' });
     if (await validatedShell(response, new URL(key).pathname)) {
       const cache = await caches.open(SHELL_CACHE);
       await cache.put(key, response.clone());
@@ -122,29 +122,22 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // V21.52: online navigation must not return an old shell before checking the server.
+  // Retain the current validated offline shell if the network is unavailable.
   if (request.mode === 'navigate' && ['/cn', '/cn/', '/cn/index.html'].includes(url.pathname)) {
-    const key = canonicalNavigationKey(url);
-    const currentCachePromise = caches.open(SHELL_CACHE);
-    const cachedPromise = currentCachePromise.then(cache => cache.match(key)).then(async current => current);
-    const updatePromise = cachedPromise.then(cached => cached ? updateNavigation(request, key).catch(() => null) : null);
-    event.waitUntil(updatePromise.then(() => undefined));
     event.respondWith((async () => {
-      const cache = await currentCachePromise;
-      const cached = await cache.match(key);
-      if (cached) return cached;
-      // No cached shell yet: allow the browser's normal network request to finish without an artificial timeout.
+      const key = canonicalNavigationKey(url);
       try {
-        const fresh = await fetch(request);
-        if (await validatedShell(fresh,'/cn/')) await cache.put(key, fresh.clone());
-        return fresh;
-      } catch (_) {
-        const appShell = await cache.match(new URL('/cn/', self.location.origin).href);
-        if (appShell) return appShell;
-        return new Response('私人导航工具箱暂时无法联网。首次成功打开页面后，浏览器会建立离线缓存。', {
-          status: 503,
-          headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
-        });
-      }
+        const fresh = await updateNavigation(request, key);
+        if (fresh.ok) return fresh;
+      } catch (_) {}
+      const cache = await caches.open(SHELL_CACHE);
+      const cached = await cache.match(key);
+      if (cached && await validatedShell(cached, '/cn/')) return cached;
+      return new Response('私人导航工具箱暂时无法联网。首次成功打开页面后，浏览器会建立离线缓存。', {
+        status: 503,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
+      });
     })());
     return;
   }
