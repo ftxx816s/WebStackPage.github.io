@@ -899,6 +899,26 @@ export async function onRequest(context){const {request,env}=context;try{const u
     if(!sameOrigin(request))return json({ok:false,error:"Invalid origin."},403);
     return json(await appendManagerActivityV1990(env,auth.owner,await readBoundedJsonV1972(request,32*1024)));
   }
+  // V21.41: merge one visit into the existing UI settings under the normal revision guard.
+  if(mode==="record-recent"&&request.method==="POST"){
+    if(!sameOrigin(request))return json({ok:false,error:"Invalid origin."},403);
+    const body=await readBoundedJsonV1972(request,4096),id=body?.id;
+    if(typeof id!=="string"||!id||id.length>200)return json({ok:false,error:"Invalid site ID."},400);
+    const committed=await commitRevisionMutationV1987(env,auth.owner,async()=>{
+      const site=await env.DB.prepare(`SELECT id FROM sites_v17 WHERE id=? AND is_deleted=0`).bind(id).first();
+      if(!site)throw Object.assign(new Error("网站已删除或不存在。"),{status:404});
+      const raw=await getSetting(env,auth.owner,"ui");
+      const ui=raw?JSON.parse(raw):{};
+      if(!ui||typeof ui!=="object"||Array.isArray(ui))throw new Error("Invalid UI settings; no changes saved.");
+      ui.recents=[...new Set([id,...(Array.isArray(ui.recents)?ui.recents.filter(x=>typeof x==="string"):[])])].slice(0,30);
+      const stats=ui.usageStats&&typeof ui.usageStats==="object"&&!Array.isArray(ui.usageStats)?{...ui.usageStats}:{};
+      const prev=Object.prototype.hasOwnProperty.call(stats,id)?stats[id]:null;
+      Object.defineProperty(stats,id,{value:{count:Math.min(99999,Math.max(0,Number(prev?.count)||0)+1),last:Date.now()},enumerable:true,configurable:true,writable:true});
+      ui.usageStats=stats;
+      return {statements:[env.DB.prepare(`INSERT INTO settings_v17(owner,key,value,updated_at) VALUES(?,'ui',?,CURRENT_TIMESTAMP) ON CONFLICT(owner,key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP`).bind(auth.owner,JSON.stringify(ui))]};
+    });
+    return json({ok:true,...committed});
+  }
   // V21.38: append one explicitly selected workspace URL without replacing the navigation snapshot.
   if(mode==="add-studio-link"&&request.method==="POST"){
     if(!sameOrigin(request))return json({ok:false,error:"Invalid origin."},403);

@@ -1,4 +1,4 @@
-/* V21.39: shared, scoped backup dialog; independent of navigation and studio CSS. */
+/* V21.41: shared, scoped backup dialog; independent of navigation and studio CSS. */
 #fx-unified-backup{--fb-bg:#fff;--fb-card:#f5f5f8;--fb-border:#dddfe6;--fb-text:#24252b;--fb-muted:#656773;--fb-accent:#6662c5;--fb-primary:#292a35;--fb-on-primary:#fff;--fb-danger:#963e49;box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 28px));max-width:520px;height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:1px solid var(--fb-border);border-radius:20px;background:var(--fb-bg);color:var(--fb-text);font:14px/1.55 system-ui,-apple-system,'Microsoft YaHei',sans-serif;text-align:left;box-shadow:0 24px 80px #0003;color-scheme:light;z-index:2147483000;overscroll-behavior:contain}
 #fx-unified-backup:not([open]){display:none}
 html[data-studio-theme=dark] #fx-unified-backup,html[data-theme]:not([data-theme=light]) #fx-unified-backup{--fb-bg:#1c1d22;--fb-card:#24252b;--fb-border:#363841;--fb-text:#f0f0f4;--fb-muted:#a9abb6;--fb-accent:#a3a3ff;--fb-primary:#eeeef3;--fb-on-primary:#17181d;--fb-danger:#e28c96;color-scheme:dark}
@@ -33,6 +33,6 @@ html[data-studio-theme=dark] #fx-unified-backup,html[data-theme]:not([data-theme
 #fx-unified-backup #fb-status[data-kind=success]{color:var(--fb-accent)}
 @media(max-width:480px){#fx-unified-backup .fb-inner{padding:17px;gap:12px}#fx-unified-backup .fb-card{padding:12px}#fx-unified-backup h2{font-size:21px}}
 
-/* V21.39: matching brand gradient in the two editorial themes only. */
+/* V21.41: matching brand gradient in the two editorial themes only. */
 html[data-theme=light] #fx-unified-backup,html:not([data-theme])[data-studio-theme=light] #fx-unified-backup{--fb-bg:#f8f8fa;--fb-card:#fff;--fb-border:#dfe1e5;--fb-text:#1b1c21;--fb-muted:#666a76;--fb-accent:#5756c7;--fb-primary:radial-gradient(ellipse 56% 180% at 96% 55%,#ffffff1b 0%,#ffffff09 97%,transparent 98%),linear-gradient(125deg,#4947a5,#5756c7 62%,#a3a3ff);--fb-on-primary:#fff;--fb-danger:#ad3449;color-scheme:light}
 html[data-theme=frosted] #fx-unified-backup,html:not([data-theme])[data-studio-theme=dark] #fx-unified-backup{--fb-bg:#1c1d22;--fb-card:#22242a;--fb-border:#33353d;--fb-text:#f1f1f4;--fb-muted:#a1a4ae;--fb-accent:#a3a3ff;--fb-primary:radial-gradient(ellipse 56% 180% at 96% 55%,#ffffff16 0%,#ffffff08 97%,transparent 98%),linear-gradient(125deg,#4947a5,#6563c9 62%,#9693e7);--fb-on-primary:#fff;--fb-danger:#ff9eaa;color-scheme:dark}
