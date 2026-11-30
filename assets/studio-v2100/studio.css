@@ -329,7 +329,7 @@ html:has(dialog[open]) :is(.petbox,.baozi-home-show){visibility:hidden}
 
 /* V21.32: backup panel only; existing visual design untouched. */
 
-/* V21.44 · shared editorial management/login palette, no home changes. */
+/* V21.46 · shared editorial management/login palette, no home changes. */
 html[data-studio-theme=light] #dialog{--admin-gradient:radial-gradient(ellipse 56% 180% at 96% 55%,#ffffff1b 0%,#ffffff09 97%,transparent 98%),linear-gradient(125deg,#4947a5,#5756c7 62%,#a3a3ff);--admin-on:#fff;--admin-input:#f0f0f3;--admin-error:#ad3449;color-scheme:light}
 html[data-studio-theme=dark] #dialog{--admin-gradient:radial-gradient(ellipse 56% 180% at 96% 55%,#ffffff16 0%,#ffffff08 97%,transparent 98%),linear-gradient(125deg,#4947a5,#6563c9 62%,#9693e7);--admin-on:#fff;--admin-input:#292b33;--admin-error:#ff9eaa;color-scheme:dark}
 html[data-studio-theme] #dialog{background:var(--paper);border-color:var(--line);color:var(--ink)}
@@ -354,7 +354,7 @@ html[data-studio-theme] #dialog :is(#login-error,#edit-error,.logout-link){color
 .page :is(.tool-grid,.palette-grid,.resource-grid) .compact-web-tile .tile-actions .right{justify-content:flex-end;flex-wrap:wrap;max-width:100%;gap:4px}
 .compact-web-tile .tile-actions .iconbtn{flex:none}
 
-/* V21.44: shared collection header, responsive search and native text caret. Scope: workbench collection pages only. */
+/* V21.46: shared collection header, responsive search and native text caret. Scope: workbench collection pages only. */
 .page .page-head{display:block;text-align:left;margin-bottom:20px}
 .page .page-head>div{width:100%;min-width:0}
 .page .page-head .eyebrow{justify-content:flex-start;text-align:left}
@@ -368,7 +368,7 @@ html[data-studio-theme] #dialog :is(#login-error,#edit-error,.logout-link){color
 .page .page-search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)}
 @media(max-width:760px){.page{padding-top:20px}.page .page-head{margin-bottom:14px}.page .page-head h1{font-size:30px}.page .page-filterbar{grid-template-columns:minmax(0,1fr);grid-template-areas:"search" "tabs";gap:12px;margin-bottom:12px}.page .page-filterbar>.tabs{grid-area:tabs;min-height:0}.page .page-search-box{grid-area:search;height:44px}.page .page-search-box>#page-search{font-size:16px}}
 
-/* V21.44 · home-only recent access panel, no changes to navigation cards */
+/* V21.46 · home-only recent access panel, no changes to navigation cards */
 #dialog[data-variant="recent"]{position:fixed;inset:auto;margin:0;left:var(--recent-left, max(10px,calc(50% - 214px)));top:var(--recent-top,10px);width:min(428px,calc(100% - 20px));max-width:none;max-height:var(--recent-height,calc(100dvh - 20px));border-radius:20px;overscroll-behavior:contain;overflow:auto;box-shadow:0 16px 48px #171a3033}
 #dialog[data-variant="recent"]::backdrop{background:transparent}
 #dialog[data-variant="recent"] .dialog-inner{padding:18px;gap:12px}
@@ -387,7 +387,7 @@ html[data-studio-theme] #dialog :is(#login-error,#edit-error,.logout-link){color
 .recent-more{background:transparent;border-top:1px solid var(--line);color:var(--accent);padding:12px 4px 2px;font-size:12px;font-weight:600;text-align:center;width:100%}.recent-more[hidden]{display:none}
 @media(max-width:600px){#dialog[data-variant="recent"]{inset:auto 0 0;left:0;top:auto;width:100%;max-height:85vh;max-height:85dvh;border-radius:22px 22px 0 0;border-bottom:0; padding-bottom:env(safe-area-inset-bottom,0px)}#dialog[data-variant="recent"]::backdrop{background:#10121b55}#dialog[data-variant="recent"] .dialog-inner{padding:18px 14px;gap:12px}.recent-grid{gap:6px}.recent-site{padding:10px 3px}.recent-meta span:last-child{letter-spacing:.4px}}
 
-/* V21.44 · Workbench design refinement. Shared light/dark tokens; no private-nav CSS. */
+/* V21.46 · Workbench design refinement. Shared light/dark tokens; no private-nav CSS. */
 html[data-studio-theme=light] .page,html[data-studio-theme=light] #dialog{--muted:#616572}
 html[data-studio-theme=dark] .page,html[data-studio-theme=dark] #dialog{--muted:#b2b5c0}
 .page .page-head{margin-bottom:16px}
@@ -432,7 +432,7 @@ html[data-studio-theme] #dialog[data-variant=search] .command-search #global-inp
 #dialog[data-variant=account] .admin-module small{font-size:11px}
 #dialog[data-variant=account] .admin-backup-module{font:inherit;color:var(--ink)}
 #dialog[data-variant=account] .admin-backup-module:disabled{cursor:not-allowed;opacity:.5}
-/* V21.44: consistent card controls and a lightweight, non-modal menu. */
+/* V21.46: consistent card controls and a lightweight, non-modal menu. */
 .page .tile .tile-actions .iconbtn{color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:9px}
 .page .tile .tile-actions .iconbtn .icon{width:16px;height:16px;stroke-width:1.7}
 .page .tile .tile-actions .iconbtn:hover,.page .tile .tile-actions .iconbtn[aria-expanded=true]{color:var(--accent);background:var(--soft);border-color:var(--accent)}

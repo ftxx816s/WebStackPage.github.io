@@ -140,7 +140,7 @@ async function verifySession(env, token) {
 
     const payload = JSON.parse(dec.decode(base64UrlDecode(payloadPart)));
     const now = Math.floor(Date.now() / 1000);
-    if (!payload || payload.exp < now || payload.iat > now + 60) return null;
+    if (!payload || !Number.isSafeInteger(payload.exp) || !Number.isSafeInteger(payload.iat) || payload.exp < now || payload.iat > now + 60) return null;
 
     const configuredUser = normalizeUsername(env.NAV_USERNAME);
     if (normalizeUsername(payload.u) !== configuredUser) return null;
@@ -270,6 +270,7 @@ async function handleLogin(request, env) {
     return json({ ok: false, error: "Username and password are required." }, 400);
   }
 
+  await ensureSchema(env);
   const rateKey = await loginRateKey(request, username);
   const rate = await checkLoginRate(env, rateKey);
   if (!rate.allowed) {
@@ -318,8 +319,6 @@ async function route(context) {
       error: "Server login is not configured. Required: DB, NAV_USERNAME, NAV_PASSWORD, SESSION_SECRET."
     }, 500);
   }
-
-  await ensureSchema(env);
 
   const url = new URL(request.url);
   const mode = String(url.searchParams.get("mode") || "").toLowerCase();

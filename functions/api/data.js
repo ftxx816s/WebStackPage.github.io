@@ -58,7 +58,7 @@ async function commitRevisionMutationV1987(env,owner,build,{retries=3}={}){
   }
   throw lastConflict||new Error("D1 revision changed repeatedly; retry the operation.");
 }
-async function seedIfNeeded(env){const row=await env.DB.prepare(`SELECT COUNT(*) AS c FROM sites_v17`).first();if(Number(row?.c)||0)return false;
+async function seedIfNeeded(env){const row=await env.DB.prepare(`SELECT 1 AS present FROM sites_v17 LIMIT 1`).first();if(row)return false;
   // A previously initialized empty database is intentional: never resurrect purged seed sites.
   if(await getSetting(env,normalizeUsername(env.NAV_USERNAME||"admin"),"revision")!==null)return false;const catStatements=V17_CATEGORIES.map(c=>env.DB.prepare(`INSERT OR IGNORE INTO categories_v17(name,icon,sort_order,is_builtin) VALUES(?,?,?,1)`).bind(c.name,c.icon,c.sort));await env.DB.batch(catStatements);const siteStatements=V17_SITES.map(s=>{const n=normalizeUrl(s.url),d=domainOf(s.url);return env.DB.prepare(`INSERT OR IGNORE INTO sites_v17(id,name,url,normalized_url,domain,root_domain,full_title,category_name,sort_order,is_custom) VALUES(?,?,?,?,?,?,?,?,?,0)`).bind(s.id,s.name,s.url,n,d,rootDomain(d),s.fullTitle,s.category,s.sort)});for(let i=0;i<siteStatements.length;i+=70)await env.DB.batch(siteStatements.slice(i,i+70));return true}
 function dataUrlParts(v){const m=String(v||"").match(/^data:(image\/(?:png|jpeg|jpg|webp|gif|x-icon|vnd\.microsoft\.icon));base64,(.+)$/i);if(!m)return null;try{const raw=atob(m[2]),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));return {type:m[1].replace("image/jpg","image/jpeg"),bytes}}catch{return null}}
