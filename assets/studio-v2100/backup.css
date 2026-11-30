@@ -1,4 +1,4 @@
-/* V21.33: shared, scoped backup dialog; independent of navigation and studio CSS. */
+/* V21.36: shared, scoped backup dialog; independent of navigation and studio CSS. */
 #fx-unified-backup{--fb-bg:#fff;--fb-card:#f5f5f8;--fb-border:#dddfe6;--fb-text:#24252b;--fb-muted:#656773;--fb-accent:#6662c5;--fb-primary:#292a35;--fb-on-primary:#fff;--fb-danger:#963e49;box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 28px));max-width:520px;height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:1px solid var(--fb-border);border-radius:20px;background:var(--fb-bg);color:var(--fb-text);font:14px/1.55 system-ui,-apple-system,'Microsoft YaHei',sans-serif;text-align:left;box-shadow:0 24px 80px #0003;color-scheme:light;z-index:2147483000;overscroll-behavior:contain}
 #fx-unified-backup:not([open]){display:none}
 html[data-studio-theme=dark] #fx-unified-backup,html[data-theme]:not([data-theme=light]) #fx-unified-backup{--fb-bg:#1c1d22;--fb-card:#24252b;--fb-border:#363841;--fb-text:#f0f0f4;--fb-muted:#a9abb6;--fb-accent:#a3a3ff;--fb-primary:#eeeef3;--fb-on-primary:#17181d;--fb-danger:#e28c96;color-scheme:dark}
