@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.49</title>
+<title>私人导航工具箱 · V21.51</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.49",build:"V21.49",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.51",build:"V21.51",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -3983,8 +3983,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.49-20261130">
-<meta name="x-app-version" content="21.49">
+<meta name="x-build" content="V21.51-20261130">
+<meta name="x-app-version" content="21.51">
 
 <style data-module="style-03.css">
 :root{
@@ -8872,7 +8872,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.49</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.51</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9032,7 +9032,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.49 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.51 版本</div>
   </main>
 </div>
 
@@ -9115,6 +9115,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
     <div class="admin-note" hidden><span id="storageUsage" aria-hidden="true"></span></div>
 
     <form id="addForm">
+      <div class="mgr2150-form-head"><h3>新增网站</h3><span>名称、网址与分类</span></div>
       <div class="form-grid">
         <div class="field"><label>网站名称</label><input id="newName" required placeholder="例如：ChatGPT"></div>
         <div class="field"><label>分类</label><select id="newCategory"></select></div>
@@ -9122,13 +9123,13 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <div class="field full">
           <label>图标地址（可选）</label>
           <div class="icon-control">
+            <div class="icon-preview" id="iconPreview" aria-label="图标预览" title="图标预览"></div>
             <input id="newIconUrl" placeholder="https://example.com/favicon.ico">
-            <label class="icon-upload-label">上传图标（自动高清圆角）<input type="file" id="newIconFile" accept="image/*" hidden></label>
+            <label class="icon-upload-label" title="自动高清圆角">上传图标<input type="file" id="newIconFile" accept="image/*" hidden></label>
           </div>
         </div>
-        <div class="field full"><label>图标预览</label><div class="icon-preview" id="iconPreview"></div></div>
       </div>
-      <div class="admin-actions"><button class="btn primary" type="submit">＋ 添加网站</button></div>
+      <div class="admin-actions mgr2150-form-actions"><button class="btn" type="button" id="managerCancelAdd">收起表单</button><button class="btn primary" type="submit">＋ 添加网站</button></div>
       <input type="file" id="importBookmarksFile" accept=".html,.htm,text/html" hidden>
     </form>
 
@@ -14055,6 +14056,7 @@ updateAccessUIV178();
         <button class="btn primary" type="button" id="managerToggleAdd" aria-expanded="false" aria-controls="managerAddWrap">＋ 新增网站</button>
       </div>
       <div class="manager-add-wrap" id="managerAddWrap"></div>
+      <div class="mgr2150-list-head">网站列表</div>
       <div class="manager-site-list" id="managerSiteList"></div>
       <button class="btn manager-load-more" type="button" id="managerLoadMore" hidden>显示更多</button>
       <div class="manager-batch-bar" id="managerBatchBar">
@@ -14163,7 +14165,7 @@ updateAccessUIV178();
             <div class="mgr86-card-icon" aria-hidden="true">▣</div>
             <div><h4>全站备份与恢复</h4><p>导航、工作台、封面、壁纸 · 全站统一管理</p></div>
           </div>
-          <div class="mgr86-action-pair">
+          <div class="mgr86-action-pair mgr2150-backup-action">
             <button class="btn primary" type="button" id="managerDisasterBackup">打开备份与恢复</button>
           </div>
         </section>
@@ -14220,6 +14222,7 @@ updateAccessUIV178();
       if(button){button.setAttribute("aria-expanded",String(open));button.textContent=open?"收起新增":"＋ 新增网站"}
       if(open)document.getElementById("newName")?.focus();
     });
+    document.getElementById("managerCancelAdd")?.addEventListener("click",()=>{if(document.getElementById("managerAddWrap")?.classList.contains("show")){document.getElementById("managerToggleAdd")?.click();document.getElementById("managerToggleAdd")?.focus()}});
     document.getElementById("managerSiteSearch")?.addEventListener("input",()=>{managerPageSize=Number(document.getElementById("managerPageSize")?.value)||PAGE_SIZE;renderManagerSites()});
     document.getElementById("managerCategoryFilter")?.addEventListener("change",()=>{managerPageSize=Number(document.getElementById("managerPageSize")?.value)||PAGE_SIZE;renderManagerSites()});
     document.getElementById("managerSiteSort")?.addEventListener("change",e=>{managerSiteSort=e.target.value;managerPageSize=Number(document.getElementById("managerPageSize")?.value)||PAGE_SIZE;renderManagerSites()});
@@ -19249,6 +19252,42 @@ html[data-theme] body #drawer .manager-quick-grid .manager-quick b{font-size:13p
   html[data-theme] body #drawer #addForm .icon-control{grid-template-columns:minmax(0,1fr)!important;}
   html[data-theme] body #drawer #addForm .icon-upload-label{min-width:0;white-space:normal;text-align:center;}
 }
+
+/* V21.50: scoped management layout, all theme variants. No homepage styles. */
+html[data-theme] body #drawer #addForm{padding:14px 16px!important;}
+html[data-theme] body #drawer #addForm .mgr2150-form-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;}
+html[data-theme] body #drawer #addForm .mgr2150-form-head h3{font-size:15px;line-height:1.4;margin:0;font-weight:750;color:var(--mgr-text,var(--text));}
+html[data-theme] body #drawer #addForm .mgr2150-form-head span,html[data-theme] body #drawer .mgr2150-list-head{font-size:11px;color:var(--mgr-muted,var(--muted));}
+html[data-theme] body #drawer .mgr2150-list-head{margin:4px 2px 9px;font-weight:650;}
+html[data-theme] body #drawer #addForm .form-grid{gap:10px 12px;}
+html[data-theme] body #drawer #addForm .field{gap:5px;min-width:0;}
+html[data-theme] body #drawer #addForm .field>label{font-size:12px;line-height:1.4;margin:0;}
+html[data-theme] body #drawer #addForm .field :is(input:not([type=file]),select){min-height:38px;height:38px;padding-block:8px;min-width:0;font-size:13px;}
+html[data-theme] body #drawer #addForm .icon-control{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;}
+html[data-theme] body #drawer #addForm .icon-preview{width:44px;height:44px;box-sizing:border-box;}
+html[data-theme] body #drawer #addForm .icon-upload-label{min-height:38px;display:flex;align-items:center;justify-content:center;padding:7px 12px;font-size:12px;box-sizing:border-box;}
+html[data-theme] body #drawer #addForm .mgr2150-form-actions{display:flex;justify-content:flex-end;gap:8px;margin:12px 0 0!important;padding-top:11px;border-top:1px solid var(--mgr-line,var(--line));}
+html[data-theme] body #drawer :is(#addForm .mgr2150-form-actions,.mgr91-sync-actions,.mgr86-action-pair) .btn{font-size:12px!important;font-weight:700;min-height:38px!important;height:auto;line-height:1.35;padding:8px 10px;white-space:normal;}
+html[data-theme] body #drawer .mgr91-sync-card{grid-template-columns:41px minmax(0,1fr);gap:10px 12px;padding:15px!important;align-items:start;}
+html[data-theme] body #drawer .mgr91-sync-stats{gap:8px;margin-top:10px;padding-top:10px;border-color:var(--mgr-line,var(--line));}
+html[data-theme] body #drawer .mgr91-sync-stat{background:var(--mgr-card,var(--soft));border:1px solid var(--mgr-line,var(--line));border-radius:9px;padding:9px 10px;gap:4px;}
+html[data-theme] body #drawer .mgr91-sync-stat span{font-size:10px;line-height:1.3;}
+html[data-theme] body #drawer .mgr91-sync-stat b{font-size:13px;line-height:1.35;}
+html[data-theme] body #drawer .mgr91-sync-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0;}
+html[data-theme] body #drawer .mgr91-sync-actions .btn{width:100%;min-width:0;}
+html[data-theme] body #drawer .mgr91-sync-actions #managerGoSites{grid-column:auto;min-width:0;}
+html[data-theme] body #drawer .mgr86-action-card{min-height:132px;gap:13px;padding:15px!important;}
+html[data-theme] body #drawer .mgr2150-backup-action{grid-template-columns:minmax(0,1fr);}
+@media(max-width:760px){
+ html[data-theme] body #drawer #addForm .icon-control{grid-template-columns:44px minmax(0,1fr)!important;}
+ html[data-theme] body #drawer #addForm .icon-control .icon-upload-label{grid-column:2;}
+ html[data-theme] body #drawer #addForm .field :is(input:not([type=file]),select){font-size:16px;}
+ html[data-theme] body #drawer .mgr91-sync-card{grid-template-columns:36px minmax(0,1fr);gap:9px;}
+ html[data-theme] body #drawer .mgr91-sync-actions{grid-template-columns:repeat(2,minmax(0,1fr));}
+ html[data-theme] body #drawer .mgr91-sync-actions #managerGoSites{grid-column:1/-1;}
+ html[data-theme] body #drawer .mgr86-action-card{min-height:0;}
+}
+@media(max-width:380px){html[data-theme] body #drawer #addForm{padding:12px!important;}html[data-theme] body #drawer .mgr91-sync-stat{padding:7px 6px;}}
 </style>
 </body>
 </html>
