@@ -329,7 +329,7 @@ html:has(dialog[open]) :is(.petbox,.baozi-home-show){visibility:hidden}
 
 /* V21.32: backup panel only; existing visual design untouched. */
 
-/* V21.37 · shared editorial management/login palette, no home changes. */
+/* V21.39 · shared editorial management/login palette, no home changes. */
 html[data-studio-theme=light] #dialog{--admin-gradient:radial-gradient(ellipse 56% 180% at 96% 55%,#ffffff1b 0%,#ffffff09 97%,transparent 98%),linear-gradient(125deg,#4947a5,#5756c7 62%,#a3a3ff);--admin-on:#fff;--admin-input:#f0f0f3;--admin-error:#ad3449;color-scheme:light}
 html[data-studio-theme=dark] #dialog{--admin-gradient:radial-gradient(ellipse 56% 180% at 96% 55%,#ffffff16 0%,#ffffff08 97%,transparent 98%),linear-gradient(125deg,#4947a5,#6563c9 62%,#9693e7);--admin-on:#fff;--admin-input:#292b33;--admin-error:#ff9eaa;color-scheme:dark}
 html[data-studio-theme] #dialog{background:var(--paper);border-color:var(--line);color:var(--ink)}
@@ -339,3 +339,17 @@ html[data-studio-theme] #dialog :is(.admin-avatar,.btn.primary){background:var(-
 html[data-studio-theme] #dialog :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){background:var(--admin-input);border-color:var(--line);color:var(--ink)}
 html[data-studio-theme] #dialog :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 html[data-studio-theme] #dialog :is(#login-error,#edit-error,.logout-link){color:var(--admin-error)}
+
+/* V21.39: compact workbench web-link details only; preserve cover, swatches, archive and navigation glass. */
+.page :is(.tool-grid,.palette-grid,.resource-grid) .compact-web-tile .tile-body{padding:10px 12px 11px;gap:4px;min-height:0;min-width:0}
+.page :is(.tool-grid,.palette-grid,.resource-grid) .compact-web-tile .tile-title{line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.compact-web-tile .tile-title .link-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.compact-web-tile .compact-link-meta{display:flex;align-items:center;gap:6px;min-width:0;line-height:1.45;color:var(--muted)}
+.compact-web-tile .compact-link-meta .tile-sub,.compact-web-tile .compact-link-meta .link-domain{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.45;margin:0}
+.compact-web-tile .compact-link-meta .tile-sub{flex:0 1 auto;max-width:65%}
+.compact-web-tile .compact-link-meta .link-domain{flex:1 1 auto}
+.compact-web-tile .compact-link-dot{flex:none;font-size:11px;line-height:1}
+.compact-web-tile .link-note{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45;font-size:12px;margin:0}
+.page :is(.tool-grid,.palette-grid,.resource-grid) .compact-web-tile .tile-actions{padding-top:3px;gap:0;min-width:0}
+.page :is(.tool-grid,.palette-grid,.resource-grid) .compact-web-tile .tile-actions .right{justify-content:flex-end;flex-wrap:wrap;max-width:100%;gap:4px}
+.compact-web-tile .tile-actions .iconbtn{flex:none}

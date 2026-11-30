@@ -899,6 +899,29 @@ export async function onRequest(context){const {request,env}=context;try{const u
     if(!sameOrigin(request))return json({ok:false,error:"Invalid origin."},403);
     return json(await appendManagerActivityV1990(env,auth.owner,await readBoundedJsonV1972(request,32*1024)));
   }
+  // V21.38: append one explicitly selected workspace URL without replacing the navigation snapshot.
+  if(mode==="add-studio-link"&&request.method==="POST"){
+    if(!sameOrigin(request))return json({ok:false,error:"Invalid origin."},403);
+    const body=await readBoundedJsonV1972(request,16*1024);
+    const raw=typeof body?.url==="string"?body.url.trim():"",name=typeof body?.name==="string"?body.name.trim():"",category=typeof body?.category==="string"?body.category.trim():"",n=normalizeUrl(raw);
+    if(!n||raw.length>2000||!name||name.length>120||!category||category.length>64)return json({ok:false,error:"网站名称、网址或分类无效。"},400);
+    const committed=await commitRevisionMutationV1987(env,auth.owner,async()=>{
+      const existing=await env.DB.prepare(`SELECT id,name,category_name FROM sites_v17 WHERE normalized_url=? AND is_deleted=0`).bind(n).first();
+      if(existing)return {unchanged:true,result:{status:"exists",site:existing}};
+      const deleted=(await env.DB.prepare(`SELECT id,name,url,category_name FROM sites_v17 WHERE is_deleted=1`).all()).results||[];
+      const recycled=deleted.find(row=>normalizeUrl(row.url)===n);
+      if(recycled)return {unchanged:true,result:{status:"recycled",site:{id:recycled.id,name:recycled.name,category_name:recycled.category_name}}};
+      if(!await env.DB.prepare(`SELECT name FROM categories_v17 WHERE name=?`).bind(category).first())throw Object.assign(new Error("分类已不存在，请刷新后重新选择。"),{status:409});
+      const count=await env.DB.prepare(`SELECT COUNT(*) AS n FROM sites_v17`).first();
+      if(Number(count?.n)>=5000)throw Object.assign(new Error("私人导航已达到5000条上限。"),{status:409});
+      const row=await env.DB.prepare(`SELECT COALESCE(MAX(sort_order),-1) AS last FROM sites_v17 WHERE category_name=? AND is_deleted=0`).bind(category).first();
+      const sort=Number(row?.last??-1)+1;
+      if(!Number.isFinite(sort)||sort>1000000)throw Object.assign(new Error("分类排序已达上限，请先整理分类。"),{status:409});
+      const id="custom_"+crypto.randomUUID(),domain=domainOf(n);
+      return {statements:[env.DB.prepare(`INSERT INTO sites_v17(id,name,url,normalized_url,domain,root_domain,full_title,category_name,sort_order,is_custom) VALUES(?,?,?,?,?,?,?,?,?,1)`).bind(id,name,n,n,domain,rootDomain(domain),name,category,sort)],result:{status:"added",site:{id,name,category_name:category}}};
+    });
+    return json({ok:true,...committed});
+  }
   if(mode==="sync"&&request.method==="POST"){if(!sameOrigin(request))return json({ok:false,error:"Invalid origin."},403);return await syncSnapshot(env,auth.owner,await readBoundedJsonV1972(request,2*1024*1024))}
   if(mode==="purge-sites"&&request.method==="POST"){if(!sameOrigin(request))return json({ok:false,error:"Invalid origin."},403);return await purgeDeletedSitesV1964(env,auth.owner,await readBoundedJsonV1972(request,512*1024))}
   if(mode==="backups"&&request.method==="GET"){return await listBackups(env,auth.owner)}
