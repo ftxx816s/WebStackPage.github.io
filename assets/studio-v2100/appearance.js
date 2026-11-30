@@ -1,4 +1,4 @@
-/* V21.46: shared navigation appearance preference; no navigation data writes. */
+/* V21.49: shared navigation appearance preference; no navigation data writes. */
 (()=>{'use strict';
  const KEY='fxnav_appearance_v2129', ID='nav_appearance', END='/api/studio', choices=['auto','light','dark','liquid','neon','frosted'];
  const valid=v=>choices.includes(v); let memory={choice:'auto',pending:''}, running=null, again=false, started=false,lastRead=0;
