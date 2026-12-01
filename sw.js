@@ -1,5 +1,5 @@
-/* Private Navigation Toolbox V21.54 · local-first application shell cache. */
-const SW_VERSION = 'fxnav-shell-v2154-admin-console';
+/* Private Navigation Toolbox V21.55 · local-first application shell cache. */
+const SW_VERSION = 'fxnav-shell-v2155-admin-console';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const STATIC_CACHE = `${SW_VERSION}-static`;
 const CORE_STATIC_URLS = [
@@ -39,11 +39,11 @@ async function cacheCoreResource(cache, path) {
 
 // Never activate a new worker with a missing or older application shell.
 // A partial response is not a safe offline fallback.
-const APP_SIGNATURE='version:"21.54",build:"V21.54"';
+const APP_SIGNATURE='version:"21.55",build:"V21.55"';
 async function validatedShell(response, key){
   if(!response||!response.ok||response.type!=='basic')return null;
   const html=await response.clone().text();
-  const valid=key==='/cn/'?html.includes(APP_SIGNATURE)&&html.includes('backup.js?v=2149')&&html.includes('backup.css?v=2149'):html.includes('BUILD V21.54')&&html.includes('studio.js?v=2149')&&html.includes('studio.css?v=2153');
+  const valid=key==='/cn/'?html.includes(APP_SIGNATURE)&&html.includes('backup.js?v=2149')&&html.includes('backup.css?v=2149'):html.includes('BUILD V21.55')&&html.includes('studio.js?v=2149')&&html.includes('studio.css?v=2153');
   return valid?response:null;
 }
 self.addEventListener('install', event => {
@@ -52,12 +52,12 @@ self.addEventListener('install', event => {
     // Both entry documents and the new workspace dependencies must exist before activation.
     for(const path of ['/cn/','/']){
       const response=await boundedFetch(path,20000);
-      if(!await validatedShell(response,path))throw new Error('V21.54 shell unavailable: '+path);
+      if(!await validatedShell(response,path))throw new Error('V21.55 shell unavailable: '+path);
       await shell.put(path,response);
     }
     const statics=await caches.open(STATIC_CACHE);
     const results=await Promise.all(CORE_STATIC_URLS.map(path=>cacheCoreResource(statics,path)));
-    if(results.some(ok=>!ok))throw new Error('V21.54 core assets not fully available');
+    if(results.some(ok=>!ok))throw new Error('V21.55 core assets not fully available');
     await self.skipWaiting();
   })());
 });
@@ -123,7 +123,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // V21.54: online navigation must not return an old shell before checking the server.
+  // V21.55: online navigation must not return an old shell before checking the server.
   // Retain the current validated offline shell if the network is unavailable.
   if (request.mode === 'navigate' && ['/cn', '/cn/', '/cn/index.html'].includes(url.pathname)) {
     event.respondWith((async () => {

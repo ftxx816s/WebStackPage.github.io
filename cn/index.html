@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.54</title>
+<title>私人导航工具箱 · V21.55</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.54",build:"V21.54",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.55",build:"V21.55",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -3983,8 +3983,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.54-20261130">
-<meta name="x-app-version" content="21.54">
+<meta name="x-build" content="V21.55-20261130">
+<meta name="x-app-version" content="21.55">
 
 <style data-module="style-03.css">
 :root{
@@ -8872,7 +8872,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.54</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.55</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9032,7 +9032,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.54 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.55 版本</div>
   </main>
 </div>
 
@@ -10827,8 +10827,17 @@ function syncCompactControls(){
 /* ===================== V19.33 左右分类联动（取代旧 IntersectionObserver） ===================== */
 let __sectionSpyTimer=0, __sectionSpyRAF=0, __sectionSpyBound=false;
 let __lastSidebarAutoCategory="", __lastSidebarAutoButton=null;
-let __spySectionsV2136=null;
-function invalidateSpySectionsV2136(){__spySectionsV2136=null}
+let __spySectionsV2136=null, __spyOffsetsV2155=null;
+function invalidateSpySectionsV2136(){__spySectionsV2136=null;__spyOffsetsV2155=null}
+function invalidateSpyGeometryV2155(){__spyOffsetsV2155=null}
+if(typeof ResizeObserver==='function'){
+ const ro=new ResizeObserver(invalidateSpyGeometryV2155);
+ for(const el of [document.getElementById('content'),document.getElementById('hero'),document.querySelector('.home-layout'),document.body])if(el)ro.observe(el);
+}
+window.addEventListener('resize',invalidateSpyGeometryV2155,{passive:true});
+new MutationObserver(invalidateSpyGeometryV2155).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+document.fonts?.ready?.then(invalidateSpyGeometryV2155).catch(()=>{});
+document.getElementById('content')?.addEventListener('animationend',invalidateSpyGeometryV2155);
 function clearSectionSpy(){
   const wasFollowing=document.body.classList.contains("scroll-spy-active");
   if(!wasFollowing&&!__lastSidebarAutoCategory&&!__lastSidebarAutoButton)return;
@@ -10885,13 +10894,16 @@ function updateSectionSpyByScroll(){
   // Track the section under a stable viewport marker in BOTH scroll directions.
   // The three pinned shortcuts are never moved; only the category pane scrolls.
   const marker=Math.min(window.innerHeight*.34,290);
+  const liquid=document.documentElement.dataset.theme==='liquid';
+  const scrollY=window.scrollY;
+  if(liquid&&!__spyOffsetsV2155)__spyOffsetsV2155=sections.map(s=>s.getBoundingClientRect().top+scrollY);
   const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
   // Sections are in document order. Binary search preserves the same marker
   // rule while avoiding up to one layout query per category on every frame.
   let low=0,high=sections.length-1;
   while(low<high){
     const mid=Math.ceil((low+high)/2);
-    if(sections[mid].getBoundingClientRect().top<=marker)low=mid;
+    if((liquid?__spyOffsetsV2155[mid]-scrollY:sections[mid].getBoundingClientRect().top)<=marker)low=mid;
     else high=mid-1;
   }
   let selected=sections[low];
@@ -14152,43 +14164,22 @@ updateAccessUIV178();
 
     // Data
     data.innerHTML=`
-      <header class="mgr86-section-header">
-        <div>
-          <span class="mgr86-kicker">DATA CENTER</span>
-          <h3>云端数据与备份</h3>
-          <p>多设备自动同步云端数据。统一备份与恢复，浏览器书签可独立导入导出。</p>
-        </div>
+      <header class="mgr86-section-header mgr55-data-head">
+        <div><span class="mgr86-kicker">DATA CENTER</span><h3>云端数据</h3><p>多设备自动同步与数据管理</p></div>
         <span class="mgr86-state-chip"><i aria-hidden="true"></i>云端优先</span>
       </header>
-
-      <section class="manager-data-card mgr86-cloud-card mgr91-sync-card" aria-label="云端同步中心">
-        <div class="mgr86-cloud-symbol" aria-hidden="true">☁</div>
-        <div class="mgr86-cloud-copy">
-          <h4>云端同步中心</h4>
-          <p id="managerD1Info">正在读取当前数据状态…</p>
-          <div class="mgr91-sync-stats" aria-live="polite">
-            <div class="mgr91-sync-stat"><span>连接状态</span><b id="mgr91SyncState">等待验证</b></div>
-            <div class="mgr91-sync-stat"><span>D1 版本</span><b id="mgr91SyncRevision">—</b></div>
-            <div class="mgr91-sync-stat"><span>本机待同步</span><b id="mgr91SyncPending">检查中</b></div>
-            <div class="mgr91-sync-stat"><span>最近确认同步</span><b id="mgr91SyncLast">尚无记录</b></div>
-          </div>
-          <p class="mgr91-sync-detail" id="mgr91SyncDetail">状态以实际 D1 请求结果为准；本地缓存不等于云端已连接。</p>
+      <section class="manager-data-card mgr55-cloud" aria-label="云端同步中心">
+        <div class="mgr55-cloud-head"><span class="mgr55-action-icon"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .8-9.9A6 6 0 0 1 19 11a3.5 3.5 0 0 1-.5 7H7Z"/><path d="m10 13 2 2 4-4"/></svg></span><div class="mgr55-cloud-title"><span>云端同步中心</span><b id="mgr91SyncState" aria-live="polite">等待验证</b></div><button class="btn mgr55-sync-button" type="button" id="mgr91SyncPush"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-5v5h5M4 13a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/></svg> 立即同步</button></div>
+        <p id="managerD1Info">正在读取当前数据状态…</p>
+        <div class="mgr55-stats" aria-live="polite">
+          <div><span>D1 版本</span><b id="mgr91SyncRevision">—</b></div>
+          <div><span>本机待同步</span><b id="mgr91SyncPending">检查中</b></div>
+          <div><span>最近确认同步</span><b id="mgr91SyncLast">尚无记录</b></div>
         </div>
-        <div class="mgr91-sync-actions">
-          <button class="btn" type="button" id="mgr91SyncCheck">检查连接</button>
-          <button class="btn mgr86-outline-action" type="button" id="managerGoSites">管理网站图标</button>
-          <button class="btn primary" type="button" id="mgr91SyncPush">立即同步</button>
-        </div>
+        <div class="mgr55-cloud-foot"><p id="mgr91SyncDetail">状态以实际 D1 请求结果为准；本地缓存不等于云端已连接。</p><button class="btn" type="button" id="mgr91SyncCheck">检查连接</button></div>
       </section>
-
-      <section class="manager-data-card mgr86-action-card mgr54-backup-card" aria-label="备份与书签">
-        <div class="mgr86-card-heading"><div class="mgr86-card-icon" aria-hidden="true"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg></div><div><h4>备份与书签</h4><p>本机私人导航书签支持离线导出；全站书签及完整备份请打开备份与恢复。</p></div></div>
-        <div class="mgr91-sync-actions mgr54-backup-actions">
-          <button class="btn" type="button" id="managerExportBookmarks" title="导出本机私人导航书签（HTML），支持离线数据">导出书签</button>
-          <button class="btn" type="button" id="managerImportBookmarks">导入书签</button>
-          <button class="btn primary" type="button" id="managerDisasterBackup">备份与恢复</button>
-        </div>
-      </section>
+      <h4 class="mgr55-section-label">数据管理 <span>MANAGEMENT</span></h4>
+      <section class="manager-data-card mgr55-data-actions" aria-label="数据管理"><button type="button" class="btn mgr55-data-action" id="managerDisasterBackup"><span class="mgr55-action-icon"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg></span><span class="mgr55-action-copy"><b>全站备份与恢复</b><small>导航、工作台、封面及壁纸 · 全站书签</small></span><span class="mgr55-action-arrow"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button><button type="button" class="btn mgr55-data-action" id="managerExportBookmarks"><span class="mgr55-action-icon"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span><span class="mgr55-action-copy"><b>导出浏览器书签</b><small>本机私人导航 · HTML 格式 · 支持离线</small></span><span class="mgr55-action-arrow"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button><button type="button" class="btn mgr55-data-action" id="managerImportBookmarks"><span class="mgr55-action-icon"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg></span><span class="mgr55-action-copy"><b>导入浏览器书签</b><small>从浏览器导入收藏网址</small></span><span class="mgr55-action-arrow"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button><button type="button" class="btn mgr55-data-action" id="managerGoSites"><span class="mgr55-action-icon"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg></span><span class="mgr55-action-copy"><b>管理网站图标</b><small>进入网站管理，编辑或批量刷新图标</small></span><span class="mgr55-action-arrow"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button></section>
 
     `;
 
@@ -14354,13 +14345,13 @@ updateAccessUIV178();
       const sm=document.createElement("small");
       sm.textContent=site.domain||safeDomain(site.url);sm.title=site.url;
       const category=document.createElement("span");category.className="mgr54-site-category";category.textContent=displayCategory(effectiveCategory(site));
-      b.title=site.name;copy.append(b,sm);
+      b.title=site.name;const info=document.createElement("div");info.className="mgr55-site-info";info.append(sm,category);copy.append(b,info);
       const kind=document.createElement("span");kind.className="manager-site-kind";kind.textContent=isBuiltinSite(site.id)?"内置":"自建";
       const actions=document.createElement("div");actions.className="manager-site-actions";
       const edit=document.createElement("button");edit.type="button";edit.className="mini-btn manager-site-edit";edit.innerHTML='<svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1L20 8l-4-4L5 15z"/></svg>';edit.title="编辑网站";edit.setAttribute("aria-label",`编辑网站：${site.name}`);edit.onclick=()=>openSiteEditor(site);
       const del=document.createElement("button");del.type="button";del.className="mini-btn manager-site-recycle";del.innerHTML='<svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></svg>';del.title="移入回收站";del.setAttribute("aria-label",`移入回收站：${site.name}`);del.onclick=()=>deleteOneV18(site);
       actions.append(edit,del);
-      const meta=document.createElement("div");meta.className="mgr54-site-meta";meta.append(category,kind);row.append(check,icon,copy,actions,meta);
+      const meta=document.createElement("div");meta.className="mgr55-site-title";b.before(meta);meta.append(b,kind);row.append(check,icon,copy,actions);
       frag.append(row);
     });
     box.replaceChildren(frag);
@@ -18825,7 +18816,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
   const enabled=()=>root.dataset.theme==='liquid'&&!root.classList.contains('fx-glass-fallback')&&desktop();
   let source='',image=null,blurred=null,ready=false,loadVersion=0;
   let width=0,height=0,ratio=1,usedBlur=-1,redrawPending=false,rebuildPending=false;
-  let geometry=[],geometryDirty=true,hovered=null,hoverUntil=0,hoverRunning=false;
+  let geometry=[],geometryBottoms=[],geometryDirty=true,hovered=null,hoverUntil=0;
   let lastX=NaN,lastY=NaN,lastHover=null;
   let paintedBounds=null;
 
@@ -18845,7 +18836,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
   function disable(){
     if(!ready&&!root.classList.contains('fx-card-frost-canvas-v2026')&&!canvas.width)return;
     ready=false;root.classList.remove('fx-card-frost-canvas-v2026');
-    geometry=[];markGeometry();
+    geometry=[];geometryBottoms=[];markGeometry();
     if(canvas.width&&canvas.height)ctx.clearRect(0,0,canvas.width,canvas.height);
     canvas.style.display='none';canvas.width=0;canvas.height=0;blurred=null;paintedBounds=null;
   }
@@ -18857,6 +18848,8 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
       const r=card.getBoundingClientRect();
       return {card,x:r.left+sx,y:r.top+sy,w:r.width,h:r.height};
     }).filter(item=>item.w>0&&item.h>0).sort((a,b)=>a.y-b.y);
+    let maxBottom=-Infinity;
+    geometryBottoms=geometry.map(item=>maxBottom=Math.max(maxBottom,item.y+item.h));
     geometryDirty=false;
   }
   function draw(){
@@ -18868,8 +18861,8 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
     const x=window.scrollX,y=window.scrollY;
     // Render hover displacement from the *one* moving card; all other card
     // rectangles use cached document positions without forced layout reads.
-    const animating=!!(hovered&&performance.now()<=hoverUntil);
-    if(x===lastX&&y===lastY&&hovered===lastHover&&!animating)return;
+    const animating=performance.now()<=hoverUntil;
+    if(x===lastX&&y===lastY&&hovered===lastHover&&!animating&&!hoverUntil)return;
     lastX=x;lastY=y;lastHover=hovered;
     if(paintedBounds){
       // Clear the previous painted device-pixel bounds, not the entire screen.
@@ -18882,7 +18875,10 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
     if(!geometry.length)return;
     ctx.save();ctx.beginPath();
     let painted=0,minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
-    for(const item of geometry){
+    let lo=0,hi=geometryBottoms.length;
+    while(lo<hi){const mid=(lo+hi)>>>1;if(geometryBottoms[mid]<y)lo=mid+1;else hi=mid;}
+    for(let i=lo;i<geometry.length;i++){
+      const item=geometry[i];
       if(item.y+item.h<y)continue;
       if(item.y>y+vh)break;
       let left=item.x-x,top=item.y-y,w=item.w,h=item.h;
@@ -18909,6 +18905,8 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
       canvas.style.display='block';
       root.classList.add('fx-card-frost-canvas-v2026');
     }
+    if(animating)scheduleDraw();
+    else if(hoverUntil){hoverUntil=0;markGeometry();scheduleDraw();}
   }
   function scheduleDraw(){
     if(!ready||!enabled()||document.hidden)return;
@@ -18957,7 +18955,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
     if(!image)return;
     const radius=blurValue();
     if(!ready||!blurred||Math.abs(radius-usedBlur)>.05||window.innerWidth!==width||window.innerHeight!==height)blurWallpaper();
-    else{markGeometry();scheduleDraw();}
+    else scheduleDraw();
   }
   finePointer.addEventListener?.('change',scheduleRebuild);
   window.addEventListener('scroll',scheduleDraw,{passive:true});
@@ -18967,6 +18965,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
   if(typeof ResizeObserver==='function'){
     const observer=new ResizeObserver(()=>{markGeometry();scheduleDraw();});
     observer.observe(area);
+    const home=document.querySelector('.home-layout');if(home)observer.observe(home);
   }
   document.fonts?.ready?.then(()=>{markGeometry();scheduleDraw();}).catch(()=>{});
 
@@ -18974,13 +18973,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
   function followHover(){
     if(!enabled()||!ready)return;
     hoverUntil=performance.now()+240;
-    if(hoverRunning)return;
-    hoverRunning=true;
-    const step=()=>{
-      if(document.hidden||!enabled()||!ready||performance.now()>hoverUntil){hoverRunning=false;markGeometry();scheduleDraw();return;}
-      scheduleDraw();requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    scheduleDraw();
   }
   area.addEventListener('pointerover',e=>{
     const card=e.target.closest?.('.card.glass');
@@ -18996,7 +18989,9 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
     followHover();
   },{passive:true});
   let lastMode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.dataset.liquidClear;
-  new MutationObserver(records=>{const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.dataset.liquidClear;const changed=mode!==lastMode;lastMode=mode;if(changed||(enabled()&&records.some(r=>r.attributeName==='style')))scheduleRebuild();}).observe(root,{attributes:true,attributeFilter:['data-theme','class','style','data-liquid-clear']});
+  const opticalKey=()=>['--liquid-bg-image','--lg-card-blur'].map(k=>root.style.getPropertyValue(k)).join('|');
+  let lastOptical=opticalKey();
+  new MutationObserver(records=>{const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.dataset.liquidClear;const changed=mode!==lastMode;lastMode=mode;const optical=opticalKey(),opticalChanged=optical!==lastOptical;lastOptical=optical;if(changed){markGeometry();scheduleRebuild();}else if(enabled()&&opticalChanged)scheduleRebuild();}).observe(root,{attributes:true,attributeFilter:['data-theme','class','style','data-liquid-clear']});
   const affectsCards=node=>node.nodeType===1&&(
     node.matches('.card.glass,.section')||!!node.querySelector('.card.glass,.section')
   );
@@ -19302,7 +19297,7 @@ html[data-theme] body #drawer .mgr2150-backup-action{grid-template-columns:minma
 @media(max-width:380px){html[data-theme] body #drawer #addForm{padding:12px!important;}html[data-theme] body #drawer .mgr91-sync-stat{padding:7px 6px;}}
 </style>
 <style id="mgr-v2154-console">
-/* V21.54 — management only. Scope excludes every home card. */
+/* V21.55 — management only. Scope excludes every home card. */
 html[data-theme] body #drawer#drawer#drawer{
   --m54-panel:var(--mgr-bg,var(--drawer-bg,#1c1d22));
   --m54-card:var(--mgr-surface,var(--soft,#24262c));
@@ -19431,6 +19426,89 @@ html[data-theme] body #drawer#drawer#drawer :is(button,summary):focus-visible{ou
  html[data-theme] body #drawer#drawer#drawer .manager-live-card{padding:13px!important;}
 }
 @media(prefers-reduced-motion:reduce){html[data-theme] body #drawer#drawer#drawer{transition:none!important;}}
+
+</style>
+<style id="mgr-v2155-refinement">
+/* V21.55 management shell only: anchored panel, compact density, consistent alignment. */
+html[data-theme] body #drawer#drawer#drawer#drawer{
+ inset:0 0 0 auto!important;width:min(880px,100vw)!important;height:100dvh!important;max-height:100dvh!important;
+ border-radius:16px 0 0 16px!important;border-width:0 0 0 1px!important;
+ box-shadow:-10px 0 36px rgba(0,0,0,.16)!important;
+ transition:transform .22s cubic-bezier(.2,.75,.25,1),opacity .18s ease,visibility .22s!important;
+}
+html[data-theme] body #drawer#drawer#drawer#drawer .drawer-head{padding:12px 16px 8px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .drawer-title h2{font-size:20px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-tabs{margin:8px 0 0!important;padding:0!important;border:0!important;background:none!important;gap:4px!important;border-radius:0!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-tab{height:32px!important;min-height:32px!important;flex:1 0 auto!important;border-radius:7px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .drawer-body{padding:12px 16px 12px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-site-toolbar{padding:6px!important;gap:6px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr54-list-head{margin:8px 0 7px!important;gap:8px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr54-view-toggle{padding:2px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr54-view-toggle button{height:25px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer #managerSiteList{gap:5px 8px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer #managerSiteList .manager-site-row{grid-template-columns:16px 30px minmax(0,1fr) auto!important;grid-template-rows:auto!important;align-items:center!important;min-height:49px!important;padding:6px 8px!important;gap:7px!important;border-radius:9px!important;box-sizing:border-box!important;contain-intrinsic-size:auto 35px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-site-row>*{align-self:center!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-site-row .manager-check{position:static!important;transform:none!important;align-self:center!important;justify-self:center!important;margin:0!important;width:15px!important;height:15px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-site-row .custom-mini-icon{width:30px!important;height:30px!important;border-radius:8px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-site-copy{gap:2px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-site-title,html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-site-info{display:flex;align-items:baseline;min-width:0;gap:6px;overflow:hidden;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-site-title b{min-width:0;flex:0 1 auto;line-height:1.25!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-site-title .manager-site-kind{color:var(--m54-muted)!important;font-size:10px!important;line-height:1.3!important;flex:none;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-site-info small{min-width:0;flex:0 1 auto;line-height:1.25!important;margin:0!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-site-info .mgr54-site-category{min-width:0;flex:0 1 auto;color:var(--m54-muted);font-size:10.5px;line-height:1.3;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-site-info .mgr54-site-category:before{content:'·';margin-right:5px;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-site-actions .mini-btn{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-load-more{margin-top:8px!important;min-height:32px!important;height:32px!important;}
+/* One clean data surface, state-driven text, no invented metrics. */
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-data-head{margin:2px 0 12px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-cloud{display:flex!important;flex-direction:column!important;gap:12px!important;padding:16px!important;min-height:0!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-cloud-head{display:flex;align-items:center;gap:12px;min-width:0;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-cloud-title{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-cloud-title span{font-size:11px;color:var(--m54-muted);}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-cloud-title b{font-size:19px;line-height:1.25;overflow-wrap:anywhere;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-action-icon{width:40px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--m54-accent) 11%,transparent);color:var(--m54-accent);display:grid;place-items:center;flex:none;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-action-icon svg{width:19px;height:19px;}
+html[data-theme] body #drawer#drawer#drawer#drawer #mgr91SyncPush{display:flex;align-items:center;gap:6px;justify-content:center;font-size:12px!important;min-width:0!important;white-space:nowrap;padding:0 12px!important;color:var(--m54-accent)!important;border:1px solid color-mix(in srgb,var(--m54-accent) 34%,transparent)!important;background:color-mix(in srgb,var(--m54-accent) 10%,transparent)!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer #managerD1Info{margin:0!important;color:var(--m54-muted);font-size:11px;line-height:1.5;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0;border-block:1px solid var(--m54-border);gap:12px;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-stats>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding-left:12px;border-left:1px solid var(--m54-border);}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-stats>div:first-child{border:0;padding-left:0;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-stats span{font-size:11px;color:var(--m54-muted);}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-stats b{font-size:19px;font-variant-numeric:tabular-nums;line-height:1.25;overflow-wrap:anywhere;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-cloud-foot{display:flex;align-items:center;gap:12px;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-cloud-foot p{flex:1;min-width:0;margin:0;color:var(--m54-muted);font-size:11px;line-height:1.55;overflow-wrap:anywhere;}
+html[data-theme] body #drawer#drawer#drawer#drawer #mgr91SyncCheck{font-size:12px!important;flex:none;padding:0 12px!important;min-height:32px!important;height:32px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-section-label{font-size:13px;margin:18px 2px 8px!important;font-weight:650;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-section-label span{font-size:10px;color:var(--m54-muted);margin-left:8px;font-weight:500;letter-spacing:1px;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-data-actions{display:flex!important;flex-direction:column!important;padding:4px 12px!important;gap:0!important;min-height:0!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-data-actions .mgr55-data-action{display:flex!important;align-items:center;justify-content:flex-start!important;text-align:left!important;gap:12px;width:100%!important;height:auto!important;min-height:62px!important;padding:9px 4px!important;border:0!important;border-bottom:1px solid var(--m54-border)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--m54-text)!important;white-space:normal!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-data-action:last-child{border-bottom:0!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-data-action:hover{background:color-mix(in srgb,var(--m54-accent) 6%,transparent)!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-action-copy{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-action-copy b{font-size:13px;font-weight:650;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-action-copy small{font-size:11px;line-height:1.4;color:var(--m54-muted);font-weight:400;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-action-arrow{color:var(--m54-muted);flex:none;}
+@media(max-width:760px){
+ html[data-theme] body #drawer#drawer#drawer#drawer{inset:0!important;width:100vw!important;border:0!important;border-radius:0!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .drawer-head{padding:12px 12px 8px!important;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .drawer-body{padding:10px 12px 16px!important;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .manager-tabs{justify-content:flex-start!important;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .manager-tab{min-height:38px!important;height:38px!important;}
+ html[data-theme] body #drawer#drawer#drawer#drawer #managerSiteList .manager-site-row{min-height:55px!important;contain-intrinsic-size:auto 41px!important;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .manager-site-actions .mini-btn{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-cloud{padding:12px!important;gap:10px!important;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-stats{gap:6px;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-stats>div{padding-left:6px;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-stats b{font-size:14px;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-cloud-title b{font-size:16px;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-cloud-head{gap:8px;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-cloud-foot{flex-wrap:wrap;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-cloud-foot p{flex-basis:100%;}
+ html[data-theme] body #drawer#drawer#drawer#drawer #mgr91SyncCheck{margin-left:auto;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-data-actions{padding:4px 8px!important;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-data-actions .mgr55-data-action{gap:8px;}
+}
+@media(prefers-reduced-motion:reduce){html[data-theme] body #drawer#drawer#drawer#drawer{transition:none!important;}}
 
 </style>
 </body>
