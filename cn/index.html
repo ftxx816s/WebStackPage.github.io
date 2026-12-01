@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.71</title>
+<title>私人导航工具箱 · V21.72</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.71",build:"V21.71",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.72",build:"V21.72",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -4021,8 +4021,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.71-20261201">
-<meta name="x-app-version" content="21.71">
+<meta name="x-build" content="V21.72-20261201">
+<meta name="x-app-version" content="21.72">
 
 <style data-module="style-03.css">
 :root{
@@ -5198,7 +5198,7 @@ html[data-theme="neon"] .manager-activity-chart{background:linear-gradient(145de
 .manager-activity-chart{min-height:146px}}
 </style>
 <style data-module="style-07.css">
-@supports (content-visibility:auto){#content .section{content-visibility:auto;contain-intrinsic-size:auto 260px}}
+/* Website sections retain their full document geometry. */
 html.theme-switching{scroll-behavior:auto!important}
 @media (max-width:820px){.calendar-ref-v1838.home-layout>.hero-datetime,
   .home-layout>.calendar-ref-v1838{padding:18px!important}
@@ -8911,7 +8911,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.71</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.72</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9071,7 +9071,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.71 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.72 版本</div>
   </main>
 </div>
 
@@ -10902,13 +10902,12 @@ let __spyIO2168=null,__spyBottomIO2168=null,__spyIOEntries2168=new Map(),__spyIO
 function disposeLiquidSpy2168(){__spyIO2168?.disconnect();__spyBottomIO2168?.disconnect();__spyIO2168=null;__spyBottomIO2168=null;__spyIOEntries2168.clear();__spyIOSections2168=[];__spyAtBottom2168=false;}
 function selectLiquidSpy2168(){
  if(state.filter!=="all"||state.query.trim())return;
- const sections=__spyIOSections2168;if(!sections.length)return;
+ const sections=__spyIOSections2168;if(!sections.length||!__spyIOEntries2168.size)return;
  let selected=sections[0];
  // Entries are delivered after browser layout; no synchronous geometry read.
  for(const section of sections){const entry=__spyIOEntries2168.get(section);if(entry?.isIntersecting)selected=section;}
  if(__spyAtBottom2168)selected=sections[sections.length-1];
- // The observation band is 290px high; normal category gaps are smaller.
- // No intersecting category means the hero is in view (or the list is empty).
+ // The cumulative band covers gaps; no intersecting category means hero/top.
  setScrollSpyCategory(selected.dataset.category);
 }
 function bindLiquidSpy2168(){
@@ -10916,7 +10915,7 @@ function bindLiquidSpy2168(){
  const sections=$$("#content .section[data-category]").filter(s=>s.dataset.category);if(!sections.length)return;
  __spyIOSections2168=sections;
  const height=window.innerHeight,marker=Math.min(height*.34,290);
- __spyIO2168=new IntersectionObserver(entries=>{for(const entry of entries)__spyIOEntries2168.set(entry.target,entry);selectLiquidSpy2168()},{rootMargin:`0px 0px -${Math.max(0,height-marker)}px 0px`,threshold:0});
+ __spyIO2168=new IntersectionObserver(entries=>{for(const entry of entries)__spyIOEntries2168.set(entry.target,entry);selectLiquidSpy2168()},{rootMargin:`100000px 0px -${Math.max(0,height-marker)}px 0px`,threshold:0});
  sections.forEach(s=>__spyIO2168.observe(s));
  const footer=document.querySelector('.footer');if(footer){__spyBottomIO2168=new IntersectionObserver(entries=>{const e=entries[entries.length-1];__spyAtBottom2168=!!e?.isIntersecting&&e.intersectionRatio>=.99;selectLiquidSpy2168()},{threshold:[0,.99,1]});__spyBottomIO2168.observe(footer);}
 }
@@ -10968,7 +10967,7 @@ function setScrollSpyCategory(cat){
     __lastSidebarAutoButton=selected;__lastSidebarAutoCategory=selected?cat:"";
     __sidebarFollowDirtyV2166=false;
     // Reveal on a later frame, after browser has applied the class changes.
-    if(selected){const target=selected;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(target===__lastSidebarAutoButton&&target.isConnected)revealSidebarCategory(target)}));}
+    if(selected){const target=selected;requestAnimationFrame(()=>{if(target===__lastSidebarAutoButton&&target.isConnected)revealSidebarCategory(target)});}
     return;
   }
   $$(".nav-btn").forEach(btn=>{
@@ -11018,8 +11017,10 @@ function updateSectionSpyByScroll(verify=false){
 }
 function scheduleSectionSpy(){
   invalidateSpySectionsV2136();
-  clearTimeout(__sectionSpyTimer);
-  __sectionSpyTimer=setTimeout(()=>{
+  disposeLiquidSpy2168();
+  if(state.filter!=="all"||state.query.trim())clearSectionSpy();
+  cancelAnimationFrame(__sectionSpyTimer);
+  __sectionSpyTimer=requestAnimationFrame(()=>{
     if(!__sectionSpyBound){
       __sectionSpyBound=true;
       window.addEventListener('scroll',()=>{
@@ -11031,7 +11032,7 @@ function scheduleSectionSpy(){
     }
     if(typeof IntersectionObserver==="function")bindLiquidSpy2168();
     updateSectionSpyByScroll();
-  },50);
+  });
 }
 const V157_DENSITY_KEY="fxnav_density_v157";
 function applyDensityV157(){
@@ -13044,8 +13045,8 @@ function setLiquidScrolling2168(on){
  else clearLiquidQuiet2168();
  if(spyLiquidV2167())document.dispatchEvent(new Event('fxnav-liquid-scroll-state'));
 }
-document.addEventListener('pointerover',e=>{const node=e.target.closest?.('.card,.nav-btn');if(node){__liquidHover2168=node;if(pageScrollActive2171())quietLiquidNode2168(node);}}, {passive:true});
-document.addEventListener('pointerout',e=>{const node=e.target.closest?.('.card,.nav-btn');if(!node||node.contains(e.relatedTarget))return;if(__liquidHover2168===node)__liquidHover2168=null;if(__liquidQuiet2168.delete(node))node.classList.remove('fx-liquid-scroll-quiet');},{passive:true});
+document.addEventListener('pointerover',e=>{const node=e.target.closest?.('.card');if(node){__liquidHover2168=node;if(pageScrollActive2171())quietLiquidNode2168(node);}}, {passive:true});
+document.addEventListener('pointerout',e=>{const node=e.target.closest?.('.card');if(!node||node.contains(e.relatedTarget))return;if(__liquidHover2168===node)__liquidHover2168=null;if(__liquidQuiet2168.delete(node))node.classList.remove('fx-liquid-scroll-quiet');},{passive:true});
 new MutationObserver(()=>{setLiquidScrolling2168(false);document.documentElement.classList.remove('is-scrolling');}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 let __fxScrollIdleTimer=0;
 let __fxScrollIdleDeadlineV2136=0;
@@ -13053,8 +13054,7 @@ function settleWindowScrollV2136(){
   const remaining=__fxScrollIdleDeadlineV2136-performance.now();
   if(remaining>0){__fxScrollIdleTimer=setTimeout(settleWindowScrollV2136,remaining);return}
   __fxScrollIdleTimer=0;if(__liquidScrolling2168)setLiquidScrolling2168(false);document.documentElement.classList.remove("is-scrolling");
-  // One settled geometry verification for ordinary themes, never in the scroll hot path.
-  if(!spyLiquidV2167()&&__spyIO2168)requestAnimationFrame(()=>{if(!pageScrollActive2171())updateSectionSpyByScroll(true)});
+  // Observer owns selection; no redundant correction at scroll end.
 }
 let __fxToTopVisible=false;
 let __liquidControlsIO2168=null;
@@ -16142,23 +16142,7 @@ updateAccessUIV178();
 
 
 
-<script id="v1940-sidebar-scroll-feedback" data-module="script-13.js">
-(function(){
-  let settle=0;
-  const list=document.getElementById("sidebarCategories");
-  if(!list)return;
-  function mark(){
-    if(document.documentElement.dataset.theme==='liquid')return; // liquid sidebar uses normal native hover; no body-wide invalidation
-    const sidebar=document.getElementById("sidebar");
-    if(!sidebar?.classList.contains("sidebar-is-scrolling"))sidebar?.classList.add("sidebar-is-scrolling");
-    clearTimeout(settle);
-    settle=setTimeout(()=>sidebar?.classList.remove("sidebar-is-scrolling"),150);
-  }
-  list.addEventListener("scroll",mark,{passive:true});
-  list.addEventListener("wheel",mark,{passive:true});
-  list.addEventListener("touchmove",mark,{passive:true});
-})();
-</script>
+
 
 
 
@@ -19004,7 +18988,7 @@ html[data-theme="liquid"] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav
  border:1px solid transparent!important;border-radius:14px!important;
  clip-path:none!important;overflow:hidden!important;box-shadow:none!important;
  transform:none!important;filter:none!important;
- transition:background-color .14s ease,color .14s ease!important;
+ transition:none!important;
 }
 html[data-theme="liquid"] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn:is(.active,.scroll-active){
  background:linear-gradient(105deg,#397fbe 0%,#605bbc 52%,#8547a7 100%) border-box!important;
@@ -19083,7 +19067,7 @@ html[data-theme]:not([data-theme="liquid"]) body #sidebar.sidebar :is(.sidebar-p
  border:1px solid transparent!important;border-radius:14px!important;
  clip-path:none!important;overflow:hidden!important;box-shadow:none!important;
  transform:none!important;filter:none!important;
- transition:background-color .14s ease,color .14s ease!important;
+ transition:none!important;
 }
 html[data-theme]:not([data-theme="liquid"]) body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn:is(.active,.scroll-active){background:var(--nav18-active) border-box!important;border-color:transparent!important;box-shadow:inset 0 1px 0 #ffffff14!important;}
 html[data-theme]:not([data-theme="liquid"]) body.scroll-spy-active #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn[data-filter="all"].active:not(.scroll-active){background:transparent!important;border-color:transparent!important;box-shadow:none!important;}
@@ -19195,7 +19179,7 @@ html[data-theme] body .home-layout #hero .hero-primary .search-wrap .search-pane
 #fx-frost-document-mask{display:none;position:absolute;left:0;top:0;width:100%;height:0;z-index:0;pointer-events:none;overflow:visible;}
 html[data-theme="liquid"].fx-card-frost-canvas-v2026 #fx-frost-document-mask,html[data-theme="liquid"].fx-card-frost-canvas-v2026 #fx-card-frost-plane-v2026{display:block;}
 html[data-theme="liquid"].fx-card-frost-canvas-v2026 #content .section{content-visibility:visible!important;contain-intrinsic-size:none!important;}
-html[data-theme="liquid"].fx-card-frost-canvas-v2026 #content.fx-frost-cull-v2164 .section{content-visibility:auto!important;contain-intrinsic-size:auto var(--fx-section-height,260px)!important;overflow-clip-margin:24px;}
+
 html[data-theme="liquid"].fx-card-frost-canvas-v2026.is-scrolling #content .card.glass:hover,
 html[data-theme="liquid"].fx-card-frost-canvas-v2026 #content .card.glass.fx-liquid-scroll-quiet:hover{transition-property:box-shadow,background!important;}
 
@@ -19283,14 +19267,12 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
     const origin=mask.getBoundingClientRect();
     if(sectionDirty){
       area.classList.remove('fx-frost-cull-v2164');
-      const sections=Array.from(area.querySelectorAll('.section'));
-      const sizes=sections.map(el=>{const c=getComputedStyle(el);return Math.max(0,el.getBoundingClientRect().height-['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((n,k)=>n+(parseFloat(c[k])||0),0));});
       const sorting=document.body.classList.contains('sort-drag-active');
       slots=Array.from(area.querySelectorAll(sorting?'.card.glass,.sort-placeholder':'.card.glass'),card=>{
         const r=card.getBoundingClientRect();let dx=0,dy=0;
         try{const t=getComputedStyle(card).transform;if(t!=='none'){const m=new DOMMatrixReadOnly(t);dx=m.m41;dy=m.m42;}}catch{}
         return {card,p:r.width&&r.height?rectPath(r.left-origin.left-dx,r.top-origin.top-dy,r.width,r.height):''};
-      });for(let i=0;i<sections.length;i++)sections[i].style.setProperty('--fx-section-height',sizes[i]+'px');if(!sorting&&!document.body.classList.contains('sort-mode'))area.classList.add('fx-frost-cull-v2164');sectionDirty=false;movingCards=new Set([...movingCards].filter(c=>area.contains(c)));
+      });sectionDirty=false;movingCards=new Set([...movingCards].filter(c=>area.contains(c)));
     }
     const motion=!liquidScrollActive2168()&&!document.body.classList.contains('sort-mode');
     writeMask(slots.map(s=>{if(!motion||!movingCards.has(s.card))return s.p;const r=s.card.getBoundingClientRect();return rectPath(r.left-origin.left,r.top-origin.top,r.width,r.height)}).join(' '));
@@ -19842,7 +19824,7 @@ html[data-theme] body #drawer#drawer#drawer#drawer{
  box-shadow:-10px 0 36px rgba(0,0,0,.16)!important;
  transition:transform .22s cubic-bezier(.2,.75,.25,1),opacity .18s ease,visibility .22s!important;
 }
-/* V21.71: compact header, six equal text-only destinations. */
+/* V21.72: compact header, six equal text-only destinations. */
 html[data-theme] body #drawer#drawer#drawer#drawer .drawer-head{padding:12px 16px 8px!important;}
 html[data-theme] body #drawer#drawer#drawer#drawer .drawer-head-row{padding:0!important;gap:12px;}
 html[data-theme] body #drawer#drawer#drawer#drawer .mgr69-heading{display:flex;align-items:center;gap:10px;min-width:0;}
@@ -20070,6 +20052,13 @@ html:not([data-theme="liquid"]) .card.glass.fx-liquid-scroll-quiet:hover::before
 html:not([data-theme="liquid"]) .card.fx-liquid-scroll-quiet:hover::after,
 html:not([data-theme="liquid"]) .card.fx-liquid-scroll-quiet:hover .site-icon::after,
 html:not([data-theme="liquid"]) .card.fx-liquid-scroll-quiet:hover .star:not(.on){opacity:0!important;}
+</style>
+<style id="v2172-stable-scroll-selection">
+html[data-theme] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn,
+html[data-theme] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn :is(.nav-name,.nav-count,.nav-icon),
+html[data-theme] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn::before,
+html[data-theme] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn::after{transition:none!important;animation:none!important;}
+html[data-theme] body #content .section{content-visibility:visible!important;contain-intrinsic-size:none!important;}
 </style>
 </body>
 </html>
