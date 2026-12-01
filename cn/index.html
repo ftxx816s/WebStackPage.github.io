@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.60</title>
+<title>私人导航工具箱 · V21.61</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.60",build:"V21.60",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.61",build:"V21.61",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -3983,8 +3983,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.60-20261201">
-<meta name="x-app-version" content="21.60">
+<meta name="x-build" content="V21.61-20261201">
+<meta name="x-app-version" content="21.61">
 
 <style data-module="style-03.css">
 :root{
@@ -8872,7 +8872,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.60</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.61</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9032,7 +9032,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.60 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.61 版本</div>
   </main>
 </div>
 
@@ -11120,7 +11120,7 @@ function updateCounts(){
   requestAnimationFrame(updateNavIndicator);
 }
 
-/* V21.60 · Shared manager pagination helpers */
+/* V21.61 · Shared manager pagination helpers */
 function managerPaginationMarkup(id,includeSize=false){
   const sizeOptions=includeSize?'<select class="manager-page-size" data-page-size aria-label="分类每页显示数量"><option value="auto" selected>自动适配</option><option value="8">每页 8 条</option><option value="12">每页 12 条</option><option value="16">每页 16 条</option><option value="20">每页 20 条</option></select>':'';
   return `<nav class="manager-pagination" id="${id}" aria-label="分页导航">
@@ -19512,7 +19512,7 @@ html[data-theme] body #drawer .mgr2150-backup-action{grid-template-columns:minma
 @media(max-width:380px){html[data-theme] body #drawer #addForm{padding:12px!important;}html[data-theme] body #drawer .mgr91-sync-stat{padding:7px 6px;}}
 </style>
 <style id="mgr-v2154-console">
-/* V21.60 — viewport-fitted management list density. */
+/* V21.61 — viewport-fitted management list density. */
 html[data-theme] body #drawer#drawer#drawer{
   --m54-panel:var(--mgr-bg,var(--drawer-bg,#1c1d22));
   --m54-card:var(--mgr-surface,var(--soft,#24262c));
@@ -19777,13 +19777,17 @@ body.sort-drag-active #content .card{transition:none!important;}
 
 
 <style id="mgr-v2160-sort-category">
-/* Explicit active palette: old frosted theme rules set the control to grey. */
+/* V21.61: reuse each effective theme's own selected-navigation palette. */
+html[data-theme="light"],html[data-theme="frosted"]{--sort-active-fill:var(--studio-feature-gradient);--sort-active-ink:#fff;}
+html[data-theme="dark"],html[data-theme="neon"]{--sort-active-fill:var(--nav18-active);--sort-active-ink:var(--nav18-active-text);}
+html[data-theme="liquid"]{--sort-active-fill:linear-gradient(105deg,#397fbe 0%,#605bbc 52%,#8547a7 100%);--sort-active-ink:#fff;}
 html[data-theme] body :is(#sortModeBtn#sortModeBtn,#compactSortBtn#compactSortBtn).active,
+html[data-theme] body :is(#sortModeBtn#sortModeBtn,#compactSortBtn#compactSortBtn).active:is(:hover,:focus-visible,:active),
 html[data-theme] body .tool-cluster #sortModeBtn#sortModeBtn.active:is(:hover,:focus-visible,:active){
- background:linear-gradient(112deg,#4947a5,#7771d1 72%,#9693e7)!important;background-repeat:no-repeat!important;background-origin:border-box!important;background-clip:border-box!important;border:1px solid transparent!important;color:#fff!important;box-shadow:none!important;
+ background:var(--sort-active-fill) border-box!important;background-repeat:no-repeat!important;background-origin:border-box!important;background-clip:border-box!important;border:1px solid transparent!important;color:var(--sort-active-ink)!important;box-shadow:none!important;text-shadow:0 1px 2px #24233c80!important;
 }
-html[data-theme="neon"] body :is(#sortModeBtn#sortModeBtn,#compactSortBtn#compactSortBtn).active{background:linear-gradient(112deg,#155a92,#5147ab)!important;}
-html[data-theme] body :is(#sortModeBtn#sortModeBtn,#compactSortBtn#compactSortBtn).active :is(.tool-glyph,.sort-control-icon,.sort-label){color:#fff!important;}
+html[data-theme] body :is(#sortModeBtn#sortModeBtn,#compactSortBtn#compactSortBtn).active :is(.tool-glyph,.sort-control-icon,.sort-label){color:var(--sort-active-ink)!important;-webkit-text-fill-color:currentColor!important;}
+html[data-theme] body :is(#sortModeBtn#sortModeBtn,#compactSortBtn#compactSortBtn).active:focus-visible{outline:2px solid var(--nav18-focus,var(--accent))!important;outline-offset:2px!important;}
 html[data-theme] body #drawer#drawer#drawer .manager-category-toolbar{grid-template-columns:minmax(100px,1fr) auto 108px auto auto 36px!important;gap:7px!important;overflow:visible!important;}
 html[data-theme] body #drawer#drawer#drawer .manager-category-toolbar :is(.liquid-select:has(#managerCategoryPageSize),#managerCategoryPageSize){min-width:0!important;max-width:108px!important;width:100%!important;}
 html[data-theme] body #drawer#drawer#drawer .manager-category-toolbar .liquid-select:has(#managerCategoryPageSize) .liquid-select-trigger{width:100%!important;min-width:0!important;font-size:11px!important;padding:0 8px!important;}
