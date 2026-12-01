@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.66</title>
+<title>私人导航工具箱 · V21.67</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.66",build:"V21.66",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.67",build:"V21.67",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -844,12 +844,12 @@ body::before{display:none!important;}
     transform:translateY(-1px);
     box-shadow:0 7px 18px rgba(0,0,0,.10)!important;
   }}
-html.is-scrolling:not([data-theme="liquid"]) .card,
-html.is-scrolling:not([data-theme="liquid"]) .nav-btn,
-html.is-scrolling:not([data-theme="liquid"]) .star,
-html.is-scrolling .card:hover,
-html.is-scrolling .nav-btn:hover,
-html.is-scrolling .card:hover .star{
+html.is-scrolling:where(:not([data-theme="liquid"])) .card,
+html.is-scrolling:where(:not([data-theme="liquid"])) .nav-btn,
+html.is-scrolling:where(:not([data-theme="liquid"])) .star,
+html.is-scrolling:where([data-theme="liquid"]) .card:hover,
+html.is-scrolling:where([data-theme="liquid"]) .nav-btn:hover,
+html.is-scrolling:where([data-theme="liquid"]) .card:hover .star{
   transition:none!important;
 }
 html.is-scrolling .card:hover{
@@ -1066,7 +1066,7 @@ html[data-theme="light"] .card:hover .site-name{
 html[data-theme="light"] .card:hover .site-domain{
     color:#6d7c96;
   }}
-html.is-scrolling:not([data-theme="liquid"]) .card::before,html.is-scrolling .card:hover::before{opacity:0!important;}
+html.is-scrolling:where(:not([data-theme="liquid"])) .card::before,html.is-scrolling:where([data-theme="liquid"]) .card:hover::before{opacity:0!important;}
 html.is-scrolling .card:hover .site-icon,
 html.is-scrolling .card:hover .site-name,
 html.is-scrolling .card:hover .site-domain{
@@ -2342,14 +2342,14 @@ body.auth-locked > .to-top{
 }
 html{scrollbar-gutter:stable;}
 body.ui-overlay-open{overflow:hidden;}
-html.is-scrolling:not([data-theme="liquid"]) .card,
-html.is-scrolling:not([data-theme="liquid"]) .card *,
-html.is-scrolling:not([data-theme="liquid"]) .nav-btn,
-html.is-scrolling:not([data-theme="liquid"]) .nav-btn *,
-html.is-scrolling .card:hover,
-html.is-scrolling .card:hover *,
-html.is-scrolling .nav-btn:hover,
-html.is-scrolling .nav-btn:hover *{
+html.is-scrolling:where(:not([data-theme="liquid"])) .card,
+html.is-scrolling:where(:not([data-theme="liquid"])) .card *,
+html.is-scrolling:where(:not([data-theme="liquid"])) .nav-btn,
+html.is-scrolling:where(:not([data-theme="liquid"])) .nav-btn *,
+html.is-scrolling:where([data-theme="liquid"]) .card:hover,
+html.is-scrolling:where([data-theme="liquid"]) .card:hover *,
+html.is-scrolling:where([data-theme="liquid"]) .nav-btn:hover,
+html.is-scrolling:where([data-theme="liquid"]) .nav-btn:hover *{
   transition:none!important;
   animation:none!important;
 }
@@ -2361,7 +2361,7 @@ html.is-scrolling .card:hover .star{
   transform:none!important;
   box-shadow:none!important;
 }
-html.is-scrolling:not([data-theme="liquid"]) .site-icon::after,html.is-scrolling .card:hover .site-icon::after{opacity:0!important;}
+html.is-scrolling:where(:not([data-theme="liquid"])) .site-icon::after,html.is-scrolling:where([data-theme="liquid"]) .card:hover .site-icon::after{opacity:0!important;}
 .backdrop{
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
@@ -3990,8 +3990,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.66-20261201">
-<meta name="x-app-version" content="21.66">
+<meta name="x-build" content="V21.67-20261201">
+<meta name="x-app-version" content="21.67">
 
 <style data-module="style-03.css">
 :root{
@@ -8075,7 +8075,7 @@ html[data-theme="light"] .custom-mini-icon{
 }
 @media  (hover:hover) and (pointer:fine){.card:hover::after{opacity:.62;}
 .card:hover{background-color:color-mix(in srgb,var(--glass) 96%,#8b5cf6 4%)!important;}}
-html.is-scrolling:not([data-theme="liquid"]) .card::after,html.is-scrolling .card:hover::after{opacity:0!important;}
+html.is-scrolling:where(:not([data-theme="liquid"])) .card::after,html.is-scrolling:where([data-theme="liquid"]) .card:hover::after{opacity:0!important;}
 
 
 
@@ -8879,7 +8879,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.66</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.67</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9039,7 +9039,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.66 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.67 版本</div>
   </main>
 </div>
 
@@ -10848,8 +10848,20 @@ let __sidebarFollowDirtyV2166=true;
 document.getElementById("sidebarCategories")?.addEventListener("scroll",()=>{__sidebarFollowDirtyV2166=true},{passive:true});
 let __spySectionsV2136=null, __spyOffsetsV2155=null, __spyMaxV2166=0;
 let __spySectionResizeV2166=null, __spyObservedV2166=new Set();
+const spyLiquidV2167=()=>document.documentElement.dataset.theme==='liquid';
+function releaseSpyObserversV2167(){__spySectionResizeV2166?.disconnect();__spyObservedV2166.clear();}
+let spyRootResizeV2167=null;
+function syncSpyObserversV2167(){
+ invalidateSpyGeometryV2155();
+ if(!spyLiquidV2167()){releaseSpyObserversV2167();spyRootResizeV2167?.disconnect();return;}
+ if(typeof ResizeObserver==='function'){
+   if(!spyRootResizeV2167)spyRootResizeV2167=new ResizeObserver(invalidateSpyGeometryV2155);
+   for(const el of [document.getElementById('content'),document.getElementById('hero'),document.querySelector('.home-layout'),document.body])if(el)spyRootResizeV2167.observe(el);
+ }
+ if(__spySectionsV2136)observeSpySectionsV2166(__spySectionsV2136);
+}
 function observeSpySectionsV2166(sections){
- if(typeof ResizeObserver!=='function')return;
+ if(!spyLiquidV2167()||typeof ResizeObserver!=='function')return;
  if(!__spySectionResizeV2166)__spySectionResizeV2166=new ResizeObserver(invalidateSpyGeometryV2155);
  const next=new Set(sections);for(const s of __spyObservedV2166)if(!next.has(s))__spySectionResizeV2166.unobserve(s);
  for(const s of next)if(!__spyObservedV2166.has(s))__spySectionResizeV2166.observe(s);
@@ -10857,12 +10869,9 @@ function observeSpySectionsV2166(sections){
 }
 function invalidateSpySectionsV2136(){__spySectionsV2136=null;__spyOffsetsV2155=null}
 function invalidateSpyGeometryV2155(){__spyOffsetsV2155=null}
-if(typeof ResizeObserver==='function'){
- const ro=new ResizeObserver(invalidateSpyGeometryV2155);
- for(const el of [document.getElementById('content'),document.getElementById('hero'),document.querySelector('.home-layout'),document.body])if(el)ro.observe(el);
-}
-window.addEventListener('resize',invalidateSpyGeometryV2155,{passive:true});
-new MutationObserver(invalidateSpyGeometryV2155).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+syncSpyObserversV2167();
+window.addEventListener('resize',()=>{if(spyLiquidV2167())invalidateSpyGeometryV2155()},{passive:true});
+new MutationObserver(syncSpyObserversV2167).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 document.fonts?.ready?.then(invalidateSpyGeometryV2155).catch(()=>{});
 document.getElementById('content')?.addEventListener('animationend',invalidateSpyGeometryV2155);
 function clearSectionSpy(){
@@ -10895,7 +10904,7 @@ function setScrollSpyCategory(cat){
   // Repeated scrolling within one category needs no class writes or nav scan.
   const previous=__lastSidebarAutoButton;
   if(cat===__lastSidebarAutoCategory&&previous?.isConnected&&previous.classList.contains("scroll-active")&&document.body.classList.contains("scroll-spy-active")){
-    if(__sidebarFollowDirtyV2166){__sidebarFollowDirtyV2166=false;revealSidebarCategory(previous);}return;
+    if(!spyLiquidV2167()||__sidebarFollowDirtyV2166){__sidebarFollowDirtyV2166=false;revealSidebarCategory(previous);}return;
   }
   let selected=null;
   $$(".nav-btn").forEach(btn=>{
@@ -10924,14 +10933,15 @@ function updateSectionSpyByScroll(){
   // The three pinned shortcuts are never moved; only the category pane scrolls.
   const marker=Math.min(window.innerHeight*.34,290);
   const scrollY=window.scrollY;
-  if(!__spyOffsetsV2155){__spyOffsetsV2155=sections.map(s=>s.getBoundingClientRect().top+scrollY);__spyMaxV2166=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);}
-  const maxScroll=__spyMaxV2166;
+  const liquid=spyLiquidV2167();
+  if(liquid&&!__spyOffsetsV2155){__spyOffsetsV2155=sections.map(s=>s.getBoundingClientRect().top+scrollY);__spyMaxV2166=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);}
+  const maxScroll=liquid?__spyMaxV2166:Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
   // Sections are in document order. Binary search preserves the same marker
   // rule while avoiding up to one layout query per category on every frame.
   let low=0,high=sections.length-1;
   while(low<high){
     const mid=Math.ceil((low+high)/2);
-    if((__spyOffsetsV2155[mid]-scrollY)<=marker)low=mid;
+    if((liquid?__spyOffsetsV2155[mid]-scrollY:sections[mid].getBoundingClientRect().top)<=marker)low=mid;
     else high=mid-1;
   }
   let selected=sections[low];
@@ -13026,13 +13036,13 @@ document.addEventListener("keydown",e=>{
 let __cardGlowRAF=0,__cardGlowTarget=null,__cardGlowClientX=0,__cardGlowClientY=0;
 if(window.matchMedia?.("(hover:hover) and (pointer:fine)").matches){
   $("#content").addEventListener("pointermove",e=>{
-    if(state.sortMode||document.body.classList.contains("sort-drag-active")||document.documentElement.classList.contains("is-scrolling"))return;
+    if(state.sortMode||document.body.classList.contains("sort-drag-active")||(spyLiquidV2167()&&document.documentElement.classList.contains("is-scrolling")))return;
     const card=e.target.closest(".card");if(!card)return;
     __cardGlowTarget=card;__cardGlowClientX=e.clientX;__cardGlowClientY=e.clientY;
     if(__cardGlowRAF)return;
     __cardGlowRAF=requestAnimationFrame(()=>{
       __cardGlowRAF=0;
-      const target=__cardGlowTarget;if(!target||state.sortMode||!target.isConnected||document.documentElement.classList.contains("is-scrolling"))return;
+      const target=__cardGlowTarget;if(!target||state.sortMode||!target.isConnected||(spyLiquidV2167()&&document.documentElement.classList.contains("is-scrolling")))return;
       const r=target.getBoundingClientRect();
       const x=((__cardGlowClientX-r.left)/r.width*100).toFixed(1)+"%";
       const y=((__cardGlowClientY-r.top)/r.height*100).toFixed(1)+"%";
@@ -19269,11 +19279,12 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
   let lastMode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;
   const opticalKey=()=>['--liquid-bg-image','--lg-card-blur'].map(k=>root.style.getPropertyValue(k)).join('|');
   let lastOptical=opticalKey(),lastScroll=root.classList.contains('is-scrolling');
-  new MutationObserver(records=>{const scrolling=root.classList.contains('is-scrolling');if(scrolling!==lastScroll){lastScroll=scrolling;if(scrolling){if(movingCards.size||hoverUntil){movingCards.clear();hoverUntil=0;lastPath="";scheduleDraw();}}else{const c=area.querySelector('.card.glass:hover');if(c){movingCards.add(c);followHover();}}}const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;const changed=mode!==lastMode;lastMode=mode;const optical=opticalKey(),opticalChanged=optical!==lastOptical;lastOptical=optical;if(changed){markGeometry();scheduleRebuild();}else if(enabled()&&opticalChanged)scheduleRebuild();}).observe(root,{attributes:true,attributeFilter:['data-theme','class','style','data-liquid-clear']});
+  new MutationObserver(records=>{const scrolling=root.classList.contains('is-scrolling');if(root.dataset.theme!=='liquid'){lastScroll=scrolling;const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;lastMode=mode;if(ready||root.classList.contains('fx-card-frost-canvas-v2026'))disable();return;}if(scrolling!==lastScroll){lastScroll=scrolling;if(scrolling){if(movingCards.size||hoverUntil){movingCards.clear();hoverUntil=0;lastPath="";scheduleDraw();}}else{const c=area.querySelector('.card.glass:hover');if(c){movingCards.add(c);followHover();}}}const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;const changed=mode!==lastMode;lastMode=mode;const optical=opticalKey(),opticalChanged=optical!==lastOptical;lastOptical=optical;if(changed){markGeometry();scheduleRebuild();}else if(enabled()&&opticalChanged)scheduleRebuild();}).observe(root,{attributes:true,attributeFilter:['data-theme','class','style','data-liquid-clear']});
   const affectsCards=node=>node.nodeType===1&&(
     node.matches('.card.glass,.section,.sort-placeholder')||!!node.querySelector('.card.glass,.section,.sort-placeholder')
   );
   new MutationObserver(records=>{
+    if(root.dataset.theme!=='liquid')return;
     let changed=false;
     for(const record of records){
       if(record.type!=='childList')continue;
