@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.57</title>
+<title>私人导航工具箱 · V21.58</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.57",build:"V21.57",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.58",build:"V21.58",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -3983,8 +3983,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.57-20261201">
-<meta name="x-app-version" content="21.57">
+<meta name="x-build" content="V21.58-20261201">
+<meta name="x-app-version" content="21.58">
 
 <style data-module="style-03.css">
 :root{
@@ -8872,7 +8872,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.57</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.58</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9032,7 +9032,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.57 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.58 版本</div>
   </main>
 </div>
 
@@ -11110,31 +11110,127 @@ function updateCounts(){
   requestAnimationFrame(updateNavIndicator);
 }
 
-/* V13 categories */
-function renderCategoryManager(){
-  const box=$("#categoryManagerList");if(!box)return;
-  box.innerHTML="";
-  const q=String($("#managerCategorySearch")?.value||"").trim().toLowerCase();
-  const cats=allCategories().filter(cat=>!q||String(cat.name).toLowerCase().includes(q)||String(state.categoryTitleOverrides?.[cat.name]||"").toLowerCase().includes(q));
-  const count=$("#categoryManageCount");if(count)count.textContent=allCategories().length+" 个分类";
-  const total=$("#managerCategoryTotal");if(total)total.textContent=`${cats.length} / ${allCategories().length} 个分类`;
-  cats.forEach((cat,index)=>{
-    const row=document.createElement("div");row.className="category-manager-item";row.draggable=true;row.dataset.category=cat.name;
-    const drag=document.createElement("span");drag.className="category-drag";drag.textContent="⠿";drag.title="拖动调整分类顺序";drag.setAttribute("aria-label","拖动排序");
-    const icon=document.createElement("span");icon.className="category-manager-icon";renderCategoryIcon(icon,cat.icon);
-    const copy=document.createElement("div");copy.className="category-manager-copy";
-    const b=document.createElement("b");b.textContent=cat.name;
-    const sm=document.createElement("small");sm.textContent=`${categoryCount(cat.name)} 个网站`;
-    copy.append(b,sm);
-    const actions=document.createElement("div");actions.className="category-manager-actions";
-    const iconBtn=document.createElement("button");iconBtn.type="button";iconBtn.className="cat-mini";iconBtn.innerHTML='<svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 4 4 4-5 5 6"/></svg>';iconBtn.setAttribute("aria-label","修改分类图标");iconBtn.title="修改分类图标";iconBtn.onclick=()=>editCategoryIcon(cat);
-    actions.append(iconBtn);
-    const del=document.createElement("button");del.type="button";del.className="cat-mini danger";del.innerHTML='<svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></svg>';del.setAttribute("aria-label","删除分类");del.title="先迁移该分类下的网站，不会删除网站";del.onclick=()=>deleteCategorySafelyV1932(cat.name);
-    actions.append(del);
-    row.append(drag,icon,copy,actions);bindCategoryDrag(row);box.append(row);
+/* V21.58 · Shared manager pagination helpers */
+function managerPaginationMarkup(id,includeSize=false){
+  const sizeOptions=includeSize?'<select class="manager-page-size" data-page-size aria-label="分类每页显示数量"><option value="auto" selected>自动适配</option><option value="8">每页 8 条</option><option value="12">每页 12 条</option><option value="16">每页 16 条</option><option value="20">每页 20 条</option></select>':'';
+  return `<nav class="manager-pagination" id="${id}" aria-label="分页导航">
+    <span class="manager-pagination-summary" data-page-summary aria-live="polite">显示 0 / 0</span>
+    <div class="manager-pagination-controls">
+      ${sizeOptions}
+      <button type="button" class="btn manager-page-btn" data-page-action="first" aria-label="首页" title="首页">«</button>
+      <button type="button" class="btn manager-page-btn manager-page-prev" data-page-action="prev">‹ 上一页</button>
+      <label class="manager-page-jump"><input type="number" min="1" max="1" value="1" inputmode="numeric" data-page-input aria-label="跳转到第几页"><span>/ <b data-page-total>1</b> 页</span></label>
+      <button type="button" class="btn manager-page-btn" data-page-go>跳转</button>
+      <button type="button" class="btn manager-page-btn manager-page-next" data-page-action="next">下一页 ›</button>
+      <button type="button" class="btn manager-page-btn" data-page-action="last" aria-label="末页" title="末页">»</button>
+    </div>
+  </nav>`;
+}
+function updateManagerPagination(pager,page,totalPages,startIndex,endIndex,total,noun){
+  if(!pager)return;
+  const summary=pager.querySelector('[data-page-summary]');
+  if(summary)summary.textContent=total?`显示 ${startIndex+1}–${endIndex} / ${total} ${noun}`:`显示 0 / 0 ${noun}`;
+  const input=pager.querySelector('[data-page-input]');
+  if(input){input.value=String(page);input.max=String(totalPages);input.disabled=totalPages<=1;}
+  const totalNode=pager.querySelector('[data-page-total]');if(totalNode)totalNode.textContent=String(totalPages);
+  const disabled={first:page<=1,prev:page<=1,next:page>=totalPages,last:page>=totalPages};
+  Object.entries(disabled).forEach(([key,value])=>{const button=pager.querySelector(`[data-page-action="${key}"]`);if(button)button.disabled=value});
+  const go=pager.querySelector('[data-page-go]');if(go)go.disabled=totalPages<=1;
+  pager.dataset.totalPages=String(totalPages);
+}
+function bindManagerPagination(pager,handlers={}){
+  if(!pager||pager.dataset.paginationBound)return;
+  pager.dataset.paginationBound='1';
+  pager.addEventListener('click',event=>{
+    const action=event.target.closest('[data-page-action]');
+    if(action){handlers.action?.(action.dataset.pageAction);return;}
+    if(event.target.closest('[data-page-go]'))handlers.go?.(pager.querySelector('[data-page-input]')?.value);
+  });
+  pager.addEventListener('keydown',event=>{
+    if(event.target.matches('[data-page-input]')&&event.key==='Enter'){event.preventDefault();handlers.go?.(event.target.value);}
+  });
+  pager.addEventListener('change',event=>{
+    if(event.target.matches('[data-page-size]'))handlers.size?.(event.target.value);
   });
 }
-function addCustomCategory(){const name=$("#newCategoryName").value.trim().slice(0,24),iconResult=normalizeCategoryIconInput($("#newCategoryGlyph").value);if(!name)return alert("请输入分类名称");if(categoryByName(name))return alert("这个分类已经存在");if(!iconResult.ok)return alert(iconResult.error);const icon=iconResult.value;state.customCategories.push({name,icon});state.categoryOrder.push(name);if(!save()){state.customCategories=state.customCategories.filter(c=>c.name!==name);state.categoryOrder=state.categoryOrder.filter(n=>n!==name);return}$("#newCategoryName").value="";$("#newCategoryGlyph").value="";updateNewCategoryGlyphPreview();const panel=$("#managerCategoryCreatePanel"),trigger=$("#managerCategoryAdd");if(panel)panel.hidden=true;if(trigger){trigger.setAttribute("aria-expanded","false");trigger.textContent="＋ 新增分类"}refreshCategoryUI();toast(`已新增分类「${name}」`)}
+function managerVisiblePageCapacity(list,itemSelector,fallback=20,reserve=48,maxCount=32){
+  const body=document.querySelector('#drawer .drawer-body'),drawer=document.getElementById('drawer');
+  if(!body||!drawer||!list||!body.contains(list))return fallback;
+  const item=list.querySelector(itemSelector);if(!item)return fallback;
+  const bodyRect=body.getBoundingClientRect(),drawerRect=drawer.getBoundingClientRect(),listRect=list.getBoundingClientRect();
+  const visibleBottom=Math.min(bodyRect.bottom,drawerRect.bottom-6);
+  const visibleHeight=Math.max(0,visibleBottom-bodyRect.top);
+  if(visibleHeight<120)return fallback;
+  const listTopContent=(listRect.top-bodyRect.top)+(body.scrollTop||0);
+  const bodyStyle=getComputedStyle(body),bottomPadding=Math.max(8,parseFloat(bodyStyle.paddingBottom)||12);
+  const listStyle=getComputedStyle(list),tracks=String(listStyle.gridTemplateColumns||'').trim();
+  const columns=Math.max(1,tracks&&tracks!=='none'?tracks.split(/\s+/).length:1);
+  const rowHeight=Math.max(1,item.getBoundingClientRect().height||fallback);
+  const gap=Math.max(0,parseFloat(listStyle.rowGap)||parseFloat(listStyle.gap)||7);
+  const mobileReserve=window.matchMedia('(max-width:560px)').matches?22:0;
+  const batch=document.getElementById('managerBatchBar');
+  const batchReserve=batch?.classList.contains('show')?(batch.getBoundingClientRect().height||48)+8:0;
+  const remaining=Math.max(0,visibleHeight-listTopContent-bottomPadding-reserve-mobileReserve-batchReserve-8);
+  const rows=Math.max(1,Math.floor((remaining+gap)/(rowHeight+gap)));
+  return Math.max(columns,Math.min(maxCount,rows*columns));
+}
+
+/* V13 categories · paginated, with full-order drag preservation */
+function renderCategoryManager(){
+  const box=$('#categoryManagerList');if(!box)return;
+  const pagerState=window.__fxnavCategoryPager||(window.__fxnavCategoryPager={page:1,mode:'auto',pageSize:12,totalPages:1,fitQueued:false});
+  const q=String($('#managerCategorySearch')?.value||'').trim().toLowerCase();
+  const cats=allCategories().filter(cat=>!q||String(cat.name).toLowerCase().includes(q)||String(state.categoryTitleOverrides?.[cat.name]||'').toLowerCase().includes(q));
+  const count=$('#categoryManageCount');if(count)count.textContent=allCategories().length+' 个分类';
+  const total=$('#managerCategoryTotal');if(total)total.textContent=`${cats.length} / ${allCategories().length} 个分类`;
+
+  const existingSize=$('#managerCategoryPagination [data-page-size]');
+  const mode=existingSize?.value||pagerState.mode||'auto';pagerState.mode=mode;
+  const pageSize=mode==='auto'?managerVisiblePageCapacity(box,'.category-manager-item',12,54,20):Math.max(1,Math.min(20,Number(mode)||12));
+  pagerState.pageSize=pageSize;
+  const totalPages=Math.max(1,Math.ceil(cats.length/pageSize));pagerState.totalPages=totalPages;
+  pagerState.page=Math.max(1,Math.min(totalPages,Number(pagerState.page)||1));
+  const start=(pagerState.page-1)*pageSize,end=Math.min(cats.length,start+pageSize);
+
+  box.replaceChildren();
+  cats.slice(start,end).forEach(cat=>{
+    const row=document.createElement('div');row.className='category-manager-item';row.draggable=true;row.dataset.category=cat.name;
+    const drag=document.createElement('span');drag.className='category-drag';drag.textContent='⠿';drag.title='拖动调整分类顺序';drag.setAttribute('aria-label','拖动排序');
+    const icon=document.createElement('span');icon.className='category-manager-icon';renderCategoryIcon(icon,cat.icon);
+    const copy=document.createElement('div');copy.className='category-manager-copy';
+    const b=document.createElement('b');b.textContent=cat.name;
+    const sm=document.createElement('small');sm.textContent=`${categoryCount(cat.name)} 个网站`;
+    copy.append(b,sm);
+    const actions=document.createElement('div');actions.className='category-manager-actions';
+    const iconBtn=document.createElement('button');iconBtn.type='button';iconBtn.className='cat-mini';iconBtn.innerHTML='<svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 4 4 4-5 5 6"/></svg>';iconBtn.setAttribute('aria-label','修改分类图标');iconBtn.title='修改分类图标';iconBtn.onclick=()=>editCategoryIcon(cat);
+    actions.append(iconBtn);
+    const del=document.createElement('button');del.type='button';del.className='cat-mini danger';del.innerHTML='<svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></svg>';del.setAttribute('aria-label','删除分类');del.title='先迁移该分类下的网站，不会删除网站';del.onclick=()=>deleteCategorySafelyV1932(cat.name);
+    actions.append(del);row.append(drag,icon,copy,actions);bindCategoryDrag(row);box.append(row);
+  });
+  if(!cats.length)box.innerHTML='<div class="manager-empty">没有找到符合条件的分类。</div>';
+
+  let pager=$('#managerCategoryPagination');
+  if(!pager){box.insertAdjacentHTML('afterend',managerPaginationMarkup('managerCategoryPagination',true));pager=$('#managerCategoryPagination');}
+  else if(pager.previousElementSibling!==box)box.after(pager);
+  if(pager&&!pager.dataset.paginationBound){
+    bindManagerPagination(pager,{
+      action:action=>{const current=pagerState.page,max=pagerState.totalPages;pagerState.page=action==='first'?1:action==='last'?max:action==='prev'?Math.max(1,current-1):Math.min(max,current+1);const body=document.querySelector('#drawer .drawer-body');if(body)body.scrollTop=0;renderCategoryManager();},
+      go:value=>{const n=Number.parseInt(value,10);if(!Number.isFinite(n))return;pagerState.page=Math.max(1,Math.min(pagerState.totalPages,n));const body=document.querySelector('#drawer .drawer-body');if(body)body.scrollTop=0;renderCategoryManager();},
+      size:value=>{pagerState.mode=value;pagerState.page=1;renderCategoryManager();}
+    });
+  }
+  const sizeSelect=pager?.querySelector('[data-page-size]');if(sizeSelect&&sizeSelect.value!==mode)sizeSelect.value=mode;
+  updateManagerPagination(pager,pagerState.page,totalPages,start,end,cats.length,'个分类');
+
+  window.__fxnavRefreshCategoryPagination=()=>{
+    const currentPager=$('#managerCategoryPagination'),select=currentPager?.querySelector('[data-page-size]');
+    if(!currentPager||select?.value!=='auto')return;
+    const next=managerVisiblePageCapacity(box,'.category-manager-item',12,54,20);
+    if(next!==pagerState.pageSize){pagerState.pageSize=next;renderCategoryManager();}
+  };
+  if(!pagerState.fitQueued){pagerState.fitQueued=true;requestAnimationFrame(()=>{pagerState.fitQueued=false;if(document.querySelector('.manager-tab.active')?.dataset.tab==='categories')window.__fxnavRefreshCategoryPagination?.();});}
+}
+function addCustomCategory(){const name=$("#newCategoryName").value.trim().slice(0,24),iconResult=normalizeCategoryIconInput($("#newCategoryGlyph").value);if(!name)return alert("请输入分类名称");if(categoryByName(name))return alert("这个分类已经存在");if(!iconResult.ok)return alert(iconResult.error);const icon=iconResult.value;state.customCategories.push({name,icon});state.categoryOrder.push(name);if(!save()){state.customCategories=state.customCategories.filter(c=>c.name!==name);state.categoryOrder=state.categoryOrder.filter(n=>n!==name);return}if(window.__fxnavCategoryPager)window.__fxnavCategoryPager.page=Number.MAX_SAFE_INTEGER;$("#newCategoryName").value="";$("#newCategoryGlyph").value="";updateNewCategoryGlyphPreview();const panel=$("#managerCategoryCreatePanel"),trigger=$("#managerCategoryAdd");if(panel)panel.hidden=true;if(trigger){trigger.setAttribute("aria-expanded","false");trigger.textContent="＋ 新增分类"}refreshCategoryUI();toast(`已新增分类「${name}」`)}
 function editCategoryIcon(cat){openCategoryIconEditor(cat)}
 function openCategoryIconEditor(cat){
   if(!cat)return;
@@ -11222,7 +11318,7 @@ function bindCategoryDrag(row){
   row.addEventListener("dragstart",e=>{draggedCategoryName=row.dataset.category;row.classList.add("dragging");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",draggedCategoryName)});
   row.addEventListener("dragend",()=>{row.classList.remove("dragging");draggedCategoryName=""});
   row.addEventListener("dragover",e=>{if(!draggedCategoryName||draggedCategoryName===row.dataset.category)return;e.preventDefault();const box=$("#categoryManagerList"),moving=[...box.children].find(x=>x.dataset.category===draggedCategoryName);if(!moving)return;const r=row.getBoundingClientRect();box.insertBefore(moving,e.clientY<r.top+r.height/2?row:row.nextSibling)});
-  row.addEventListener("drop",e=>{if(!draggedCategoryName)return;e.preventDefault();state.categoryOrder=[...$("#categoryManagerList").querySelectorAll(".category-manager-item")].map(x=>x.dataset.category);save();refreshCategoryUI()});
+  row.addEventListener("drop",e=>{if(!draggedCategoryName)return;e.preventDefault();const box=$("#categoryManagerList"),visible=[...box.querySelectorAll(".category-manager-item")].map(x=>x.dataset.category),visibleSet=new Set(visible),full=allCategories().map(c=>c.name),slots=full.map((name,index)=>visibleSet.has(name)?index:-1).filter(index=>index>=0);slots.forEach((slot,index)=>{if(visible[index])full[slot]=visible[index]});state.categoryOrder=full;save();refreshCategoryUI()});
 }
 
 /* V13 site sort */
@@ -13784,7 +13880,7 @@ updateAccessUIV178();
   const DUP_IGNORE_KEY="fxnav_duplicate_ignore_v181";
   const PAGE_SIZE=20; // Safe fallback until the drawer geometry is measurable.
   let managerPageSize=PAGE_SIZE;
-  let managerPagesShown=1;
+  let managerSitePage=1;
   let managerAutoFitFrame=0;
   let managerSiteSort="category";
   let managerSelection=new Set();
@@ -13984,8 +14080,8 @@ updateAccessUIV178();
     document.querySelectorAll(".manager-panel").forEach(p=>p.classList.toggle("active",p.dataset.panel===tab));
     const body=document.querySelector("#drawer .drawer-body");
     if(body)body.scrollTop=0;
-    if(tab==="sites"){managerPagesShown=1;rebuildManagerCategorySelects();renderManagerSites()}
-    if(tab==="categories"){renderCategoryManager();patchCategoryLabels()}
+    if(tab==="sites"){managerSitePage=1;rebuildManagerCategorySelects();renderManagerSites();scheduleManagerAutoFit()}
+    if(tab==="categories"){renderCategoryManager();patchCategoryLabels();scheduleManagerAutoFit()}
     if(tab==="recycle")renderDeletedList();
     if(tab==="data")renderDataPanel();
     updateManagerBadges();
@@ -14071,9 +14167,9 @@ updateAccessUIV178();
         <button class="btn primary" type="button" id="managerToggleAdd" aria-expanded="false" aria-controls="managerAddWrap">＋ 新增网站</button>
       </div>
       <div class="manager-add-wrap" id="managerAddWrap"></div>
-      <div class="mgr2150-list-head mgr54-list-head"><label><input type="checkbox" id="mgr54SelectShown"> 全选当前列表</label><span id="mgr54SiteCount" aria-live="polite"></span><div class="mgr54-view-toggle" role="group" aria-label="网站排列"><button type="button" id="mgr54Grid" aria-pressed="true" title="双列">▦</button><button type="button" id="mgr54List" aria-pressed="false" title="单列">☰</button></div></div>
+      <div class="mgr2150-list-head mgr54-list-head"><label><input type="checkbox" id="mgr54SelectShown"> 全选本页</label><span id="mgr54SiteCount" aria-live="polite"></span><div class="mgr54-view-toggle" role="group" aria-label="网站排列"><button type="button" id="mgr54Grid" aria-pressed="true" title="双列">▦</button><button type="button" id="mgr54List" aria-pressed="false" title="单列">☰</button></div></div>
       <div class="manager-site-list" id="managerSiteList"></div>
-      <button class="btn manager-load-more" type="button" id="managerLoadMore" hidden>显示更多</button>
+      ${managerPaginationMarkup("managerSitePagination",false)}
       <div class="manager-batch-bar" id="managerBatchBar">
         <span class="manager-batch-count" id="managerBatchCount">已选 0 项</span>
         <select id="managerBatchCategory"></select>
@@ -14085,7 +14181,7 @@ updateAccessUIV178();
       </div>
     `;
     const siteList=sites.querySelector("#managerSiteList");
-    function setSiteLayout(mode){mode=mode==="list"?"list":"grid";siteList.dataset.layout=mode;STORE.set("fxnav_manager_site_layout_v2154",mode);sites.querySelector("#mgr54Grid").setAttribute("aria-pressed",String(mode==="grid"));sites.querySelector("#mgr54List").setAttribute("aria-pressed",String(mode==="list"));managerPagesShown=1;requestAnimationFrame(()=>renderManagerSites());}
+    function setSiteLayout(mode){mode=mode==="list"?"list":"grid";siteList.dataset.layout=mode;STORE.set("fxnav_manager_site_layout_v2154",mode);sites.querySelector("#mgr54Grid").setAttribute("aria-pressed",String(mode==="grid"));sites.querySelector("#mgr54List").setAttribute("aria-pressed",String(mode==="list"));managerSitePage=1;requestAnimationFrame(()=>renderManagerSites());}
     setSiteLayout(STORE.get("fxnav_manager_site_layout_v2154")||"grid");
     sites.querySelector("#mgr54Grid").onclick=()=>setSiteLayout("grid");sites.querySelector("#mgr54List").onclick=()=>setSiteLayout("list");
     sites.querySelector("#mgr54SelectShown").onchange=e=>{siteList.querySelectorAll(".manager-site-row").forEach(row=>{const check=row.querySelector(".manager-check");check.checked=e.target.checked;if(check.checked)managerSelection.add(row.dataset.siteId);else managerSelection.delete(row.dataset.siteId)});updateBatchBar()};
@@ -14222,17 +14318,21 @@ updateAccessUIV178();
       const open=!!wrap?.classList.toggle("show");
       const button=document.getElementById("managerToggleAdd");
       if(button){button.setAttribute("aria-expanded",String(open));button.textContent=open?"收起新增":"＋ 新增网站"}
-      managerPagesShown=1;
+      managerSitePage=1;
       requestAnimationFrame(()=>renderManagerSites());
       if(open)document.getElementById("newName")?.focus();
     });
     document.getElementById("managerCancelAdd")?.addEventListener("click",()=>{if(document.getElementById("managerAddWrap")?.classList.contains("show")){document.getElementById("managerToggleAdd")?.click();document.getElementById("managerToggleAdd")?.focus()}});
-    document.getElementById("managerSiteSearch")?.addEventListener("input",()=>{managerPagesShown=1;renderManagerSites()});
-    document.getElementById("managerCategoryFilter")?.addEventListener("change",()=>{managerPagesShown=1;renderManagerSites()});
-    document.getElementById("managerSiteSort")?.addEventListener("change",e=>{managerSiteSort=e.target.value;managerPagesShown=1;renderManagerSites()});
-    document.getElementById("managerPageSize")?.addEventListener("change",()=>{managerPagesShown=1;renderManagerSites()});
-    document.getElementById("managerLoadMore")?.addEventListener("click",()=>{managerPagesShown+=1;renderManagerSites()});
-    document.getElementById("managerCategorySearch")?.addEventListener("input",renderCategoryManager);
+    document.getElementById("managerSiteSearch")?.addEventListener("input",()=>{managerSitePage=1;renderManagerSites()});
+    document.getElementById("managerCategoryFilter")?.addEventListener("change",()=>{managerSitePage=1;renderManagerSites()});
+    document.getElementById("managerSiteSort")?.addEventListener("change",e=>{managerSiteSort=e.target.value;managerSitePage=1;renderManagerSites()});
+    document.getElementById("managerPageSize")?.addEventListener("change",()=>{managerSitePage=1;renderManagerSites()});
+    const sitePager=document.getElementById("managerSitePagination");
+    bindManagerPagination(sitePager,{
+      action:action=>{const max=managerSiteTotalPages(),current=managerSitePage;managerSitePage=action==="first"?1:action==="last"?max:action==="prev"?Math.max(1,current-1):Math.min(max,current+1);const body=document.querySelector("#drawer .drawer-body");if(body)body.scrollTop=0;renderManagerSites()},
+      go:value=>{const n=Number.parseInt(value,10);if(!Number.isFinite(n))return;managerSitePage=Math.max(1,Math.min(managerSiteTotalPages(),n));const body=document.querySelector("#drawer .drawer-body");if(body)body.scrollTop=0;renderManagerSites()}
+    });
+    document.getElementById("managerCategorySearch")?.addEventListener("input",()=>{if(window.__fxnavCategoryPager)window.__fxnavCategoryPager.page=1;renderCategoryManager()});
     document.getElementById("managerCategoryAdd")?.addEventListener("click",()=>{
       const panel=document.getElementById("managerCategoryCreatePanel");
       const button=document.getElementById("managerCategoryAdd");
@@ -14269,18 +14369,24 @@ updateAccessUIV178();
     managerReady=true;
     rebuildManagerCategorySelects();
     setTab(STORE.get(MGR_TAB_KEY)||"overview");
-    if(!window.__fxnavManagerAutoFitV2157){
-      window.__fxnavManagerAutoFitV2157=true;
+    if(!window.__fxnavManagerAutoFitV2158){
+      window.__fxnavManagerAutoFitV2158=true;
       window.addEventListener("resize",scheduleManagerAutoFit,{passive:true});
       const fitBody=document.querySelector("#drawer .drawer-body");
       const fitToolbar=document.querySelector("#managerSiteList")?.parentElement?.querySelector(".manager-site-toolbar");
+      const fitCategoryToolbar=document.querySelector(".manager-category-toolbar");
       const fitAdd=document.getElementById("managerAddWrap");
+      const fitBatch=document.getElementById("managerBatchBar");
+      const fitCategoryCreate=document.getElementById("managerCategoryCreatePanel");
       if(typeof ResizeObserver==="function"&&fitBody){
         const fitObserver=new ResizeObserver(scheduleManagerAutoFit);
         fitObserver.observe(fitBody);
         if(fitToolbar)fitObserver.observe(fitToolbar);
+        if(fitCategoryToolbar)fitObserver.observe(fitCategoryToolbar);
         if(fitAdd)fitObserver.observe(fitAdd);
-        window.__fxnavManagerAutoFitObserverV2157=fitObserver;
+        if(fitBatch)fitObserver.observe(fitBatch);
+        if(fitCategoryCreate)fitObserver.observe(fitCategoryCreate);
+        window.__fxnavManagerAutoFitObserverV2158=fitObserver;
       }
     }
     updateManagerBadges();
@@ -14343,28 +14449,12 @@ updateAccessUIV178();
   }
 
   function managerAutoFitCount(){
-    const body=document.querySelector("#drawer .drawer-body");
     const box=document.getElementById("managerSiteList");
-    if(!body||!box||!body.clientHeight)return PAGE_SIZE;
-
-    const bodyRect=body.getBoundingClientRect();
-    const listRect=box.getBoundingClientRect();
-    // Keep the count tied to the original scroll-content position, not the current scroll offset.
-    const listContentTop=(listRect.top-bodyRect.top)+(body.scrollTop||0);
-    const bodyStyle=getComputedStyle(body);
-    const bottomPadding=Math.max(8,parseFloat(bodyStyle.paddingBottom)||12);
-    const listStyle=getComputedStyle(box);
-    const columnTracks=String(listStyle.gridTemplateColumns||"").trim();
-    const columns=Math.max(1,columnTracks&&columnTracks!=="none"?columnTracks.split(/\s+/).length:1);
-    const firstRow=box.querySelector(".manager-site-row");
-    const rowHeight=firstRow?.getBoundingClientRect().height||
-      (window.matchMedia("(max-width:760px)").matches?55:49);
-    const rowGap=Math.max(0,parseFloat(listStyle.rowGap)||5);
-    const moreReserve=40; // Reserve the load-more action at the bottom of the visible area.
-    const safety=2;
-    const remaining=Math.max(0,body.clientHeight-listContentTop-bottomPadding-moreReserve-safety);
-    const rows=Math.max(1,Math.floor((remaining+rowGap)/(rowHeight+rowGap)));
-    return Math.max(columns,rows*columns);
+    return managerVisiblePageCapacity(box,".manager-site-row",PAGE_SIZE,52,32);
+  }
+  function managerSiteTotalPages(){
+    const total=managerFilteredSites().length,chunk=managerPageChunk();
+    return Math.max(1,Math.ceil(total/chunk));
   }
 
   function managerPageChunk(){
@@ -14379,11 +14469,13 @@ updateAccessUIV178();
     managerAutoFitFrame=requestAnimationFrame(()=>{
       managerAutoFitFrame=0;
       const drawer=document.getElementById("drawer");
+      if(!drawer?.classList.contains("show"))return;
+      const activeTab=document.querySelector('.manager-tab.active')?.dataset.tab;
+      if(activeTab==="categories"){window.__fxnavRefreshCategoryPagination?.();return;}
       const select=document.getElementById("managerPageSize");
-      if(!drawer?.classList.contains("show")||select?.value!=="auto"||
-         document.querySelector('.manager-tab.active')?.dataset.tab!=="sites")return;
+      if(activeTab!=="sites"||select?.value!=="auto")return;
       const next=managerAutoFitCount();
-      if(next!==managerPageSize){managerPageSize=next;renderManagerSites()}
+      if(next!==managerPageSize){managerPageSize=next;managerSitePage=Math.min(managerSitePage,managerSiteTotalPages());renderManagerSites()}
     });
   }
 
@@ -14392,7 +14484,10 @@ updateAccessUIV178();
     if(!box)return;
     const all=managerFilteredSites();
     const chunk=managerPageChunk();
-    const shown=all.slice(0,chunk*Math.max(1,managerPagesShown));
+    const totalPages=Math.max(1,Math.ceil(all.length/chunk));
+    managerSitePage=Math.max(1,Math.min(totalPages,managerSitePage));
+    const start=(managerSitePage-1)*chunk;
+    const shown=all.slice(start,start+chunk);
     const validIds=new Set(all.map(s=>s.id));
     managerSelection=new Set([...managerSelection].filter(id=>validIds.has(id)));
     const frag=document.createDocumentFragment();
@@ -14419,10 +14514,11 @@ updateAccessUIV178();
       frag.append(row);
     });
     box.replaceChildren(frag);
-    const count=document.getElementById("mgr54SiteCount");if(count)count.textContent=`显示 ${shown.length} / ${all.length} 个网站`;
+    const count=document.getElementById("mgr54SiteCount");if(count)count.textContent=`当前页 ${shown.length} 条 · 共 ${all.length} 个网站`;
     if(!shown.length)box.innerHTML='<div class="manager-empty">没有找到符合条件的网站。</div>';
-    const more=document.getElementById("managerLoadMore");
-    if(more){more.hidden=shown.length>=all.length;more.textContent=`显示更多（${shown.length}/${all.length}）`}
+    updateManagerPagination(document.getElementById("managerSitePagination"),managerSitePage,totalPages,start,start+shown.length,all.length,"个网站");
+    const selectShown=document.getElementById("mgr54SelectShown");
+    if(selectShown){const checks=[...box.querySelectorAll(".manager-check")];const selected=checks.filter(check=>check.checked).length;selectShown.checked=checks.length>0&&selected===checks.length;selectShown.indeterminate=selected>0&&selected<checks.length;}
     updateBatchBar();
     updateManagerBadges();
   }
@@ -14741,7 +14837,7 @@ updateAccessUIV178();
       const active=document.querySelector(".manager-tab.active")?.dataset.tab||"";
       if(active!==wanted)setTab(wanted);
       else{
-        if(wanted==="sites"){managerPagesShown=1;rebuildManagerCategorySelects();renderManagerSites()}
+        if(wanted==="sites"){managerSitePage=1;rebuildManagerCategorySelects();renderManagerSites()}
         updateManagerBadges();
       }
     });
@@ -19361,7 +19457,7 @@ html[data-theme] body #drawer .mgr2150-backup-action{grid-template-columns:minma
 @media(max-width:380px){html[data-theme] body #drawer #addForm{padding:12px!important;}html[data-theme] body #drawer .mgr91-sync-stat{padding:7px 6px;}}
 </style>
 <style id="mgr-v2154-console">
-/* V21.57 — viewport-fitted management list density. */
+/* V21.58 — viewport-fitted management list density. */
 html[data-theme] body #drawer#drawer#drawer{
   --m54-panel:var(--mgr-bg,var(--drawer-bg,#1c1d22));
   --m54-card:var(--mgr-surface,var(--soft,#24262c));
@@ -19575,5 +19671,51 @@ html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-action-arrow{color:var
 @media(prefers-reduced-motion:reduce){html[data-theme] body #drawer#drawer#drawer#drawer{transition:none!important;}}
 
 </style>
+
+<style id="mgr-v2158-pagination">
+html[data-theme] body #drawer#drawer#drawer .manager-pagination{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:9px!important;
+  flex-wrap:wrap!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  margin:9px 0 12px!important;padding:8px 10px!important;min-height:44px!important;
+  border:1px solid var(--m54-border)!important;border-radius:11px!important;
+  background:var(--m54-card)!important;color:var(--m54-muted)!important;
+}
+html[data-theme] body #drawer#drawer#drawer .manager-pagination-summary{font-size:11px!important;line-height:1.4!important;white-space:nowrap!important;font-variant-numeric:tabular-nums;}
+html[data-theme] body #drawer#drawer#drawer .manager-pagination-controls{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;flex-wrap:wrap!important;min-width:0!important;}
+html[data-theme] body #drawer#drawer#drawer .manager-pagination .manager-page-btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:31px!important;width:auto!important;height:30px!important;min-height:30px!important;
+  padding:0 8px!important;margin:0!important;border:1px solid var(--m54-border)!important;
+  border-radius:8px!important;background:var(--m54-control)!important;color:var(--m54-text)!important;
+  box-shadow:none!important;font-size:11px!important;font-weight:600!important;line-height:1!important;white-space:nowrap!important;
+}
+html[data-theme] body #drawer#drawer#drawer .manager-pagination .manager-page-btn:disabled{opacity:.35!important;cursor:not-allowed!important;}
+html[data-theme] body #drawer#drawer#drawer .manager-pagination .manager-page-btn:not(:disabled):hover{border-color:color-mix(in srgb,var(--m54-accent) 45%,var(--m54-border))!important;background:color-mix(in srgb,var(--m54-accent) 9%,var(--m54-control))!important;}
+html[data-theme] body #drawer#drawer#drawer .manager-page-jump{display:inline-flex!important;align-items:center!important;gap:5px!important;color:var(--m54-muted)!important;font-size:11px!important;white-space:nowrap!important;}
+html[data-theme] body #drawer#drawer#drawer .manager-pagination .manager-page-input{
+  width:46px!important;min-width:46px!important;height:30px!important;min-height:30px!important;
+  box-sizing:border-box!important;padding:0 4px!important;text-align:center!important;
+  border:1px solid var(--m54-border)!important;border-radius:8px!important;
+  background:var(--m54-control)!important;color:var(--m54-text)!important;font-size:12px!important;font-variant-numeric:tabular-nums;
+}
+html[data-theme] body #drawer#drawer#drawer .manager-pagination .manager-page-size{
+  width:auto!important;min-width:92px!important;max-width:122px!important;height:30px!important;min-height:30px!important;
+  padding:0 8px!important;border:1px solid var(--m54-border)!important;border-radius:8px!important;
+  background:var(--m54-control)!important;color:var(--m54-text)!important;font-size:11px!important;
+}
+html[data-theme="liquid"] body #drawer .manager-pagination{background:rgba(192,207,224,.075)!important;border-color:rgba(255,255,255,.20)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.065)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+html[data-theme]:is([data-theme="light"],[data-theme="frosted"]) body #drawer .manager-pagination{background:var(--admin-card)!important;color:var(--admin-text)!important;border-color:var(--admin-edge)!important;box-shadow:0 1px 2px #16172208!important;}
+@media(max-width:560px){
+ html[data-theme] body #drawer#drawer#drawer .manager-pagination{justify-content:center!important;padding:8px!important;gap:7px!important;}
+ html[data-theme] body #drawer#drawer#drawer .manager-pagination-summary{width:100%!important;text-align:center!important;}
+ html[data-theme] body #drawer#drawer#drawer .manager-pagination-controls{justify-content:center!important;width:100%!important;gap:4px!important;}
+ html[data-theme] body #drawer#drawer#drawer .manager-pagination .manager-page-btn{padding:0 7px!important;min-width:28px!important;font-size:10.5px!important;}
+ html[data-theme] body #drawer#drawer#drawer .manager-pagination .manager-page-size{min-width:86px!important;}
+ html[data-theme] body #drawer#drawer#drawer .manager-pagination [data-page-action="first"],
+ html[data-theme] body #drawer#drawer#drawer .manager-pagination [data-page-action="last"]{display:none!important;}
+}
+@media(prefers-reduced-motion:reduce){html[data-theme] body #drawer#drawer#drawer .manager-pagination *{transition:none!important;}}
+</style>
+
 </body>
 </html>
