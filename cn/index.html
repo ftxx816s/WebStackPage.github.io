@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.69</title>
+<title>私人导航工具箱 · V21.70</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.69",build:"V21.69",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.70",build:"V21.70",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -4021,8 +4021,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.69-20261201">
-<meta name="x-app-version" content="21.69">
+<meta name="x-build" content="V21.70-20261201">
+<meta name="x-app-version" content="21.70">
 
 <style data-module="style-03.css">
 :root{
@@ -8911,7 +8911,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.69</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.70</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9071,7 +9071,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.69 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.70 版本</div>
   </main>
 </div>
 
@@ -19839,7 +19839,7 @@ html[data-theme] body #drawer#drawer#drawer#drawer{
  box-shadow:-10px 0 36px rgba(0,0,0,.16)!important;
  transition:transform .22s cubic-bezier(.2,.75,.25,1),opacity .18s ease,visibility .22s!important;
 }
-/* V21.69: compact header, six equal text-only destinations. */
+/* V21.70: compact header, six equal text-only destinations. */
 html[data-theme] body #drawer#drawer#drawer#drawer .drawer-head{padding:12px 16px 8px!important;}
 html[data-theme] body #drawer#drawer#drawer#drawer .drawer-head-row{padding:0!important;gap:12px;}
 html[data-theme] body #drawer#drawer#drawer#drawer .mgr69-heading{display:flex;align-items:center;gap:10px;min-width:0;}
@@ -20007,6 +20007,51 @@ html[data-theme] body #drawer#drawer#drawer .mgr60-tools .manager-category-tools
 }
 /* Only the floating drag proxy: don't repeatedly sample live backdrop behind it. */
 html[data-theme="liquid"] body.sort-drag-active .sort-drag-ghost{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;contain:layout paint style!important;}
+</style>
+
+
+<style id="mgr-v2170-alignment">
+/* Shared alignment grid: reserve identical scrollbar gutters in header and body. */
+html[data-theme] body #drawer#drawer#drawer#drawer{
+  --mgr2170-inset:10px;
+}
+html[data-theme] body #drawer#drawer#drawer#drawer :is(.drawer-head,.drawer-body){
+  box-sizing:border-box!important;
+  scrollbar-width:thin!important;
+  scrollbar-gutter:stable both-edges!important;
+  padding-inline:var(--mgr2170-inset)!important;
+  min-width:0!important;
+}
+html[data-theme] body #drawer#drawer#drawer#drawer .drawer-head{overflow:hidden!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .drawer-body{padding-block:12px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-panel{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  box-sizing:border-box!important;margin:0!important;padding:0!important;
+  animation:none!important;
+}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-panel.active > :is(.manager-site-toolbar,.manager-category-toolbar,#managerMetrics,.manager-quick-grid,#managerOverviewDashboard,#duplicatePanel,#deletedList,.custom-title-row,.deleted-actions,.mgr55-data-head,.mgr55-cloud,.mgr55-section-label,.mgr55-data-actions,#managerSiteList,#categoryManagerList,.manager-pagination,.mgr54-list-head){
+  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;margin-inline:0!important;
+}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-panel.active > :is(.custom-title-row,.mgr55-data-head):first-child{margin-top:0!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-data-head{padding-inline:0!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer :is(.manager-site-toolbar,.manager-category-toolbar){padding:8px!important;gap:6px!important;}
+/* Both paginated panels share the same footer baseline, without stretching cards. */
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-panel.active:is([data-panel="sites"],[data-panel="categories"]){
+  display:flex!important;flex-direction:column!important;min-height:100%!important;gap:0!important;
+}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-panel.active:is([data-panel="sites"],[data-panel="categories"]) > *{flex-shrink:0;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-panel.active :is(#managerSiteList,#categoryManagerList){margin-bottom:7px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-panel.active > .manager-pagination{margin-top:auto!important;margin-bottom:0!important;}
+@media(max-width:760px){
+  html[data-theme] body #drawer#drawer#drawer#drawer{--mgr2170-inset:8px;}
+  html[data-theme] body #drawer#drawer#drawer#drawer .drawer-body{padding-block:10px 16px!important;}
+}
+/* Older browsers without scrollbar-gutter keep both areas aligned via a shared overlay gutter. */
+@supports not (scrollbar-gutter:stable both-edges){
+  html[data-theme] body #drawer#drawer#drawer#drawer :is(.drawer-head,.drawer-body){padding-inline:12px!important;}
+  html[data-theme] body #drawer#drawer#drawer#drawer .drawer-body{scrollbar-width:none!important;}
+  html[data-theme] body #drawer#drawer#drawer#drawer .drawer-body::-webkit-scrollbar{display:none!important;}
+}
 </style>
 
 </body>
