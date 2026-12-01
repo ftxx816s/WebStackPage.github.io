@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.62</title>
+<title>私人导航工具箱 · V21.65</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.62",build:"V21.62",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.65",build:"V21.65",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -3983,8 +3983,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.62-20261201">
-<meta name="x-app-version" content="21.62">
+<meta name="x-build" content="V21.65-20261201">
+<meta name="x-app-version" content="21.65">
 
 <style data-module="style-03.css">
 :root{
@@ -8872,7 +8872,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.62</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.65</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9032,7 +9032,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.62 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.65 版本</div>
   </main>
 </div>
 
@@ -18479,7 +18479,10 @@ html[data-theme="liquid"]:not(.fx-glass-fallback)[data-liquid-clear="1"] body :i
     if(!area)return;
     const cards=new Set();
     let scheduled=false;
+    const masked=()=>document.documentElement.classList.contains('fx-card-frost-canvas-v2026');
+    let suspended=masked();
     const io='IntersectionObserver' in window?new IntersectionObserver(items=>{
+      if(suspended)return;
       for(const item of items)if(cards.has(item.target)&&area.contains(item.target))item.target.classList.toggle('fx-lg-near',item.isIntersecting);
     },{root:null,rootMargin:'240px 0px 240px 0px',threshold:0}):null;
     const scan=()=>{
@@ -18490,7 +18493,7 @@ html[data-theme="liquid"]:not(.fx-glass-fallback)[data-liquid-clear="1"] body :i
       for(const el of area.querySelectorAll('.card.glass')){
         if(cards.has(el))continue;
         cards.add(el);
-        if(io)io.observe(el);else el.classList.add('fx-lg-near');
+        if(io){if(!suspended)io.observe(el);}else el.classList.add('fx-lg-near');
       }
     };
     const queue=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(scan)}};
@@ -18511,6 +18514,7 @@ html[data-theme="liquid"]:not(.fx-glass-fallback)[data-liquid-clear="1"] body :i
       }
       if(cardTreeChanged)queue();
     }).observe(area,{childList:true,subtree:true});
+    new MutationObserver(()=>{const next=masked();if(next===suspended)return;suspended=next;if(suspended)io?.disconnect();else if(io)for(const el of cards)if(area.contains(el))io.observe(el);}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
     scan();
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
@@ -19046,10 +19050,15 @@ html[data-theme] body .home-layout #hero .hero-primary .search-wrap .search-pane
 </style>
 <style id="v2026-glass-card-renderer">
 /* V20.26: stable wallpaper blur plane. Restrict to desktop Liquid Glass. */
-#fx-card-frost-plane-v2026{display:none;position:fixed;inset:0;top:0;left:0;width:100vw;height:100vh;pointer-events:none!important;z-index:0;opacity:1;transform:none!important;filter:none!important;contain:strict!important;}
-html[data-theme="liquid"].fx-card-frost-canvas-v2026 #fx-card-frost-plane-v2026{display:block;}
+#fx-card-frost-plane-v2026{display:none;position:fixed;inset:0;top:0;left:0;width:100vw;height:100vh;pointer-events:none!important;z-index:0;opacity:1;transform:none!important;filter:none!important;contain:strict!important;will-change:transform;}
+#fx-frost-document-mask{display:none;position:absolute;left:0;top:0;width:100%;height:0;z-index:0;pointer-events:none;overflow:visible;}
+html[data-theme="liquid"].fx-card-frost-canvas-v2026 #fx-frost-document-mask,html[data-theme="liquid"].fx-card-frost-canvas-v2026 #fx-card-frost-plane-v2026{display:block;}
+html[data-theme="liquid"].fx-card-frost-canvas-v2026 #content .section{content-visibility:visible!important;contain-intrinsic-size:none!important;}
+html[data-theme="liquid"].fx-card-frost-canvas-v2026 #content.fx-frost-cull-v2164 .section{content-visibility:auto!important;contain-intrinsic-size:auto var(--fx-section-height,260px)!important;overflow-clip-margin:24px;}
+html[data-theme="liquid"].fx-card-frost-canvas-v2026.is-scrolling #content .card.glass{transition-property:box-shadow,background!important;}
+
 html[data-theme="liquid"].fx-card-frost-canvas-v2026 body>.app{position:relative;z-index:1;}
-/* V21.62: one stationary compositor wallpaper, rather than a fixed
+/* V21.65: one stationary compositor wallpaper, rather than a fixed
    background painted on the scrolling body. No optical parameters change. */
 @media(min-width:1101px) and (hover:hover) and (pointer:fine){
  html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback):not(.theme-booting):not(.liquid-wallpaper-pending) body{background-image:none!important;}
@@ -19068,32 +19077,27 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
 <script id="v2027-glass-card-renderer">
 (()=>{
   'use strict';
-  // V20.27: keep the V20.27 glass canvas and exact material recipe; reduce
-  // work during scrolling. One geometry snapshot per layout, one clipped
-  // bitmap draw per frame, and one hover-card geometry read per animation.
+  // V21.65: cache the exact V20.27 blur texture. The document-space
+  // compositor clip scrolls with the cards; no per-scroll canvas redraw.
   const root=document.documentElement;
   const area=document.getElementById('content');
-  if(!area||!document.createElement('canvas').getContext)return;
+  if(!area||!document.createElement('canvas').getContext||!CSS.supports('clip-path','path("M0 0 L1 1 Z")'))return;
   const canvas=document.createElement('canvas');
   canvas.id='fx-card-frost-plane-v2026';
   canvas.setAttribute('aria-hidden','true');
   const app=document.querySelector('body>.app');
-  document.body.insertBefore(canvas,app||document.body.firstChild);
+  const mask=document.createElement('div');mask.id='fx-frost-document-mask';mask.setAttribute('aria-hidden','true');mask.append(canvas);document.body.insertBefore(mask,app||document.body.firstChild);
   const ctx=canvas.getContext('2d',{alpha:true});
   if(!ctx)return;
   const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)');
   const desktop=()=>window.innerWidth>1100&&finePointer.matches;
-  const enabled=()=>root.dataset.theme==='liquid'&&!root.classList.contains('fx-glass-fallback')&&desktop();
+  const enabled=()=>root.dataset.theme==='liquid'&&!root.classList.contains('fx-glass-fallback')&&desktop()&&!root.classList.contains('theme-booting')&&!root.classList.contains('liquid-wallpaper-pending')&&!matchMedia('(prefers-reduced-transparency:reduce)').matches;
   let source='',image=null,blurred=null,ready=false,loadVersion=0;
   let width=0,height=0,ratio=1,usedBlur=-1,redrawPending=false,rebuildPending=false;
-  // V21.62: visible-section geometry cache. Never force layout on every
-  // off-screen card when the page changes or the drag crosses a category.
-  let sections=[],sectionDirty=true,hovered=null,hoverUntil=0;
-  let sectionCache=new WeakMap();
+  // Geometry changes only on layout, drag structure or hover transitions.
+  let sectionDirty=true,hovered=null,hoverUntil=0;
   const hoverGroups=new Set();
   const sectionOf=node=>node?.closest?.('.section')||null;
-  let lastX=NaN,lastY=NaN,lastHover=null;
-  let paintedBounds=null;
 
   const getSource=()=>{
     const plane=document.querySelector('body>.fx-responsive-wallpaper');
@@ -19110,95 +19114,62 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
     return Number.isFinite(value)?Math.max(0,Math.min(value,30)):3;
   };
   function markGeometry(reset=true){
-    sectionDirty=true;if(reset)sectionCache=new WeakMap();
-    lastX=NaN;lastY=NaN;lastHover=null;
+    sectionDirty=true;
   }
-  function invalidateSection(section){if(section)sectionCache.delete(section);else sectionCache=new WeakMap();markGeometry(false);}
+  function invalidateSection(section){markGeometry();}
   function disable(){
     if(!ready&&!root.classList.contains('fx-card-frost-canvas-v2026')&&!canvas.width)return;
-    ready=false;root.classList.remove('fx-card-frost-canvas-v2026');
-    sections=[];hoverGroups.clear();hovered=null;hoverUntil=0;markGeometry();
+    ready=false;area.classList.remove('fx-frost-cull-v2164');root.classList.remove('fx-card-frost-canvas-v2026');
+    hoverGroups.clear();hovered=null;hoverUntil=0;markGeometry();
     if(canvas.width&&canvas.height)ctx.clearRect(0,0,canvas.width,canvas.height);
-    canvas.style.display='none';canvas.width=0;canvas.height=0;blurred=null;paintedBounds=null;
+    canvas.style.display='none';mask.style.maskImage='none';mask.style.clipPath='';mask.style.height='0';lastPath='';maskW=maskH=0;slots=[];movingCards.clear();canvas.width=0;canvas.height=0;blurred=null;
   }
-  function rebuildSections(){
-    const sx=window.scrollX,sy=window.scrollY;
-    const groups=[...area.querySelectorAll('.section')];
-    // The normal application always uses sectionBlock(); keep a safe fallback.
-    sections=(groups.length?groups:[area]).map(section=>{
-      const r=section.getBoundingClientRect();
-      return {section,x:r.left+sx,y:r.top+sy,w:r.width,h:r.height};
-    }).filter(item=>item.w>0&&item.h>0).sort((a,b)=>a.y-b.y);
-    sectionDirty=false;
-  }
-  function visibleGeometry(group){
-    const sorting=document.body.classList.contains('sort-drag-active');
-    let cached=sectionCache.get(group.section);
-    if(!cached||cached.w!==group.w||cached.h!==group.h||cached.sorting!==sorting){
-      const r0=group.section.getBoundingClientRect();
-      const items=Array.from(group.section.querySelectorAll(sorting?'.card.glass,.sort-placeholder':'.card.glass'),card=>{
-        const r=card.getBoundingClientRect();
-        return {card,x:r.left-r0.left,y:r.top-r0.top,w:r.width,h:r.height};
-      }).filter(item=>item.w>0&&item.h>0);
-      cached={w:group.w,h:group.h,sorting,items};sectionCache.set(group.section,cached);
+  // Static document-coordinate mask; browser scrolls it with the page.
+  // The fixed blurred texture is painted only when wallpaper/size/blur changes.
+  let slots=[],lastPath='',movingCards=new Set();
+  function rectPath(x,y,w,h){const n=v=>Math.round(v*100)/100;x=n(x);y=n(y);w=n(w);h=n(h);const r=Math.min(18,w/2,h/2),R=x+w,B=y+h;return `M${x+r} ${y}H${R-r}A${r} ${r} 0 0 1 ${R} ${y+r}V${B-r}A${r} ${r} 0 0 1 ${R-r} ${B}H${x+r}A${r} ${r} 0 0 1 ${x} ${B-r}V${y+r}A${r} ${r} 0 0 1 ${x+r} ${y}Z`;}
+  // V21.65: compositor alpha mask from document-space geometry. The mask
+  // moves natively with the document; the cached wallpaper stays stationary.
+  // Bound the mask to actual app geometry (not its own scroll overflow).
+  const alphaMaskRequested=new URLSearchParams(location.search).get('glassEngine')==='alpha';
+  const alphaMaskSupported=alphaMaskRequested&&CSS.supports('mask-image','url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22/%3E")');
+  let maskW=0,maskH=0;
+  function writeMask(path){
+    if(!alphaMaskSupported){if(path!==lastPath){mask.style.clipPath=`path('${path||'M0 0Z'}')`;lastPath=path;}return;}
+    const origin=mask.getBoundingClientRect();
+    const w=Math.max(1,document.documentElement.clientWidth);
+    const h=Math.max(1,Math.ceil((app||area).getBoundingClientRect().bottom-origin.top));
+    if(path===lastPath&&w===maskW&&h===maskH)return;
+    lastPath=path;maskW=w;maskH=h;
+    // Keep very large collections on the previous vector path implementation.
+    // SVG masks are bounded to avoid oversized compositor surfaces.
+    if(!alphaMaskSupported||h>16000||w*h>24000000){
+      mask.dataset.engine='vector';mask.style.maskImage='none';mask.style.height='0';mask.style.clipPath=`path('${path||'M0 0Z'}')`;return;
     }
-    return cached.items;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path fill="white" d="${path||'M0 0Z'}"/></svg>`;
+    mask.dataset.engine='alpha';mask.style.clipPath='none';mask.style.height=h+'px';mask.style.maskImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`;mask.style.maskSize=`${w}px ${h}px`;mask.style.maskRepeat='no-repeat';mask.style.maskPosition='0 0';
   }
   function draw(){
-    redrawPending=false;
-    if(!enabled()||!ready||!blurred){if(ready)disable();return;}
-    const vw=window.innerWidth,vh=window.innerHeight;
-    if(vw!==width||vh!==height){scheduleRebuild();return;}
-    if(sectionDirty)rebuildSections();
-    const x=window.scrollX,y=window.scrollY;
-    // Render hover displacement from the *one* moving card; all other card
-    // rectangles use cached document positions without forced layout reads.
-    const animating=!document.body.classList.contains('sort-drag-active')&&performance.now()<=hoverUntil;
-    if(x===lastX&&y===lastY&&hovered===lastHover&&!animating&&!hoverUntil)return;
-    lastX=x;lastY=y;lastHover=hovered;
-    if(paintedBounds){
-      // Clear the previous painted device-pixel bounds, not the entire screen.
-      // An extra 2 physical pixels cover the original roundRect antialias fringe.
-      ctx.setTransform(1,0,0,1,0,0);
-      ctx.clearRect(paintedBounds.x,paintedBounds.y,paintedBounds.w,paintedBounds.h);
-      paintedBounds=null;
+    redrawPending=false;if(!enabled()||!ready||!blurred){if(ready)disable();return;}
+    if(innerWidth!==width||innerHeight!==height){scheduleRebuild();return;}
+    const fresh=!root.classList.contains('fx-card-frost-canvas-v2026');
+    if(fresh){root.classList.add('fx-card-frost-canvas-v2026');canvas.style.display='block';sectionDirty=true;}
+    const origin=mask.getBoundingClientRect();
+    if(sectionDirty){
+      area.classList.remove('fx-frost-cull-v2164');
+      const sections=Array.from(area.querySelectorAll('.section'));
+      const sizes=sections.map(el=>{const c=getComputedStyle(el);return Math.max(0,el.getBoundingClientRect().height-['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((n,k)=>n+(parseFloat(c[k])||0),0));});
+      const sorting=document.body.classList.contains('sort-drag-active');
+      slots=Array.from(area.querySelectorAll(sorting?'.card.glass,.sort-placeholder':'.card.glass'),card=>{
+        const r=card.getBoundingClientRect();let dx=0,dy=0;
+        try{const t=getComputedStyle(card).transform;if(t!=='none'){const m=new DOMMatrixReadOnly(t);dx=m.m41;dy=m.m42;}}catch{}
+        return {card,p:r.width&&r.height?rectPath(r.left-origin.left-dx,r.top-origin.top-dy,r.width,r.height):''};
+      });for(let i=0;i<sections.length;i++)sections[i].style.setProperty('--fx-section-height',sizes[i]+'px');if(!sorting&&!document.body.classList.contains('sort-mode'))area.classList.add('fx-frost-cull-v2164');sectionDirty=false;movingCards=new Set([...movingCards].filter(c=>area.contains(c)));
     }
-    ctx.setTransform(ratio,0,0,ratio,0,0);
-    if(!sections.length)return;
-    ctx.save();ctx.beginPath();
-    let painted=0,minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
-    for(const group of sections){
-      // A section is a small group of cards; cached bounds let us skip the
-      // entire off-screen category, including all of its DOM geometry reads.
-      if(group.y+group.h<y-4)continue;
-      if(group.y>y+vh+4)break;
-      for(const item of visibleGeometry(group)){
-        let left=group.x+item.x-x,top=group.y+item.y-y,w=item.w,h=item.h;
-        if(item.card===hovered&&animating){
-          const r=item.card.getBoundingClientRect();left=r.left;top=r.top;w=r.width;h=r.height;
-        }
-        if(top+h<=0||top>=vh||left+w<=0||left>=vw)continue;
-        if(ctx.roundRect)ctx.roundRect(left,top,w,h,18);
-        else ctx.rect(left,top,w,h);
-        painted++;
-        minX=Math.min(minX,left);minY=Math.min(minY,top);maxX=Math.max(maxX,left+w);maxY=Math.max(maxY,top+h);
-      }
-    }
-    if(painted){
-      // One union clip and one drawImage replaces N clips/N image draws.
-      // The backdrop stays in viewport coordinates exactly as V20.27.
-      ctx.clip();
-      ctx.drawImage(blurred,0,0,vw,vh);
-      const bx=Math.max(0,Math.floor(minX*ratio)-2),by=Math.max(0,Math.floor(minY*ratio)-2);
-      paintedBounds={x:bx,y:by,w:Math.min(canvas.width,Math.ceil(maxX*ratio)+2)-bx,h:Math.min(canvas.height,Math.ceil(maxY*ratio)+2)-by};
-    }
-    ctx.restore();
-    if(!root.classList.contains('fx-card-frost-canvas-v2026')){
-      canvas.style.display='block';
-      root.classList.add('fx-card-frost-canvas-v2026');
-    }
-    if(animating)scheduleDraw();
-    else if(hoverUntil){hoverUntil=0;for(const group of hoverGroups)invalidateSection(group);hoverGroups.clear();scheduleDraw();}
+    const motion=!root.classList.contains('is-scrolling')&&!document.body.classList.contains('sort-mode');
+    writeMask(slots.map(s=>{if(!motion||!movingCards.has(s.card))return s.p;const r=s.card.getBoundingClientRect();return rectPath(r.left-origin.left,r.top-origin.top,r.width,r.height)}).join(' '));
+    if(motion&&performance.now()<hoverUntil)scheduleDraw();
+    else{hoverUntil=0;hoverGroups.clear();for(const c of movingCards)if(!motion||!c.matches(':hover'))movingCards.delete(c);}
   }
   function scheduleDraw(){
     if(!ready||!enabled()||document.hidden)return;
@@ -19221,8 +19192,8 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
     sc.drawImage(image,(vw-iw)/2,(vh-ih)/2,iw,ih);
     sc.filter='none';
     blurred=scratch;usedBlur=radius;
-    canvas.width=scratch.width;canvas.height=scratch.height;paintedBounds=null;
-    canvas.style.width=vw+'px';canvas.style.height=vh+'px';
+    canvas.width=scratch.width;canvas.height=scratch.height;
+    canvas.style.width=vw+'px';canvas.style.height=vh+'px';ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(scratch,0,0);
     ready=true;markGeometry();scheduleDraw();
   }
   function scheduleRebuild(){
@@ -19233,7 +19204,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
   function sync(){
     if(!enabled()){disable();return;}
     const url=getSource();
-    if(!url){disable();return;}
+    if(!url){disable();source='';image=null;return;}
     if(url!==source){
       source=url;image=null;blurred=null;ready=false;
       root.classList.remove('fx-card-frost-canvas-v2026');
@@ -19253,46 +19224,46 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
   document.addEventListener('fxnav-sort-grid-changed',e=>{
     const groups=e.detail?.groups;if(Array.isArray(groups)&&groups.length){for(const grid of groups)invalidateSection(sectionOf(grid));}else markGeometry();scheduleDraw();
   });
-  window.addEventListener('scroll',scheduleDraw,{passive:true});
+  // No scroll-driven paint or geometry work in the frost engine.
   window.addEventListener('resize',()=>{markGeometry();scheduleRebuild();},{passive:true});
   window.addEventListener('load',()=>{markGeometry();scheduleDraw();},{once:true,passive:true});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleRebuild();});
   if(typeof ResizeObserver==='function'){
     const observer=new ResizeObserver(()=>{markGeometry(false);scheduleDraw();});
-    observer.observe(area);
+    observer.observe(area);if(app&&alphaMaskSupported)observer.observe(app);
     const home=document.querySelector('.home-layout');if(home)observer.observe(home);
   }
   document.fonts?.ready?.then(()=>{markGeometry();scheduleDraw();}).catch(()=>{});
   area.addEventListener('animationend',()=>{markGeometry();scheduleDraw();});
-  let bodyMode=document.body.classList.contains('density-compact')+'|'+document.body.classList.contains('sort-mode');
-  new MutationObserver(()=>{const next=document.body.classList.contains('density-compact')+'|'+document.body.classList.contains('sort-mode');if(next!==bodyMode){bodyMode=next;markGeometry();scheduleDraw();}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+  let bodyMode=document.body.classList.contains('density-compact')+'|'+document.body.classList.contains('sort-mode')+'|'+document.body.classList.contains('sort-drag-active');
+  new MutationObserver(()=>{const next=document.body.classList.contains('density-compact')+'|'+document.body.classList.contains('sort-mode')+'|'+document.body.classList.contains('sort-drag-active');if(next!==bodyMode){bodyMode=next;markGeometry();scheduleDraw();}}).observe(document.body,{attributes:true,attributeFilter:['class']});
 
   // Only transitions between cards animate the one displaced rectangle.
   function followHover(){
-    if(!enabled()||!ready||document.body.classList.contains('sort-mode'))return;
+    if(!enabled()||!ready||root.classList.contains('is-scrolling')||document.body.classList.contains('sort-mode'))return;
     hoverUntil=performance.now()+240;
     scheduleDraw();
   }
   area.addEventListener('pointerover',e=>{
     const card=e.target.closest?.('.card.glass');
     const from=e.relatedTarget?.closest?.('.card.glass');
-    if(!card||card===from)return;
-    hovered=card;const group=sectionOf(card);if(group&&enabled()&&!document.body.classList.contains('sort-mode'))hoverGroups.add(group);followHover();
+    if(!card||card===from||root.classList.contains('is-scrolling')||!enabled())return;
+    hovered=card;movingCards.add(card);const group=sectionOf(card);if(group&&enabled()&&!document.body.classList.contains('sort-mode'))hoverGroups.add(group);followHover();
   },{passive:true});
   area.addEventListener('pointerout',e=>{
     const card=e.target.closest?.('.card.glass');
     const to=e.relatedTarget?.closest?.('.card.glass');
-    if(!card||card===to)return;
-    if(hovered===card)hovered=null;
+    if(!card||card===to||root.classList.contains('is-scrolling')||!enabled())return;
+    if(hovered===card)hovered=null;movingCards.add(card);
     const group=sectionOf(card);if(group&&enabled()&&!document.body.classList.contains('sort-mode'))hoverGroups.add(group);
     followHover();
   },{passive:true});
   let lastMode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;
   const opticalKey=()=>['--liquid-bg-image','--lg-card-blur'].map(k=>root.style.getPropertyValue(k)).join('|');
-  let lastOptical=opticalKey();
-  new MutationObserver(records=>{const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;const changed=mode!==lastMode;lastMode=mode;const optical=opticalKey(),opticalChanged=optical!==lastOptical;lastOptical=optical;if(changed){markGeometry();scheduleRebuild();}else if(enabled()&&opticalChanged)scheduleRebuild();}).observe(root,{attributes:true,attributeFilter:['data-theme','class','style','data-liquid-clear']});
+  let lastOptical=opticalKey(),lastScroll=root.classList.contains('is-scrolling');
+  new MutationObserver(records=>{const scrolling=root.classList.contains('is-scrolling');if(scrolling!==lastScroll){lastScroll=scrolling;if(scrolling){movingCards.clear();scheduleDraw();}else{const c=area.querySelector('.card.glass:hover');if(c){movingCards.add(c);followHover();}}}const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;const changed=mode!==lastMode;lastMode=mode;const optical=opticalKey(),opticalChanged=optical!==lastOptical;lastOptical=optical;if(changed){markGeometry();scheduleRebuild();}else if(enabled()&&opticalChanged)scheduleRebuild();}).observe(root,{attributes:true,attributeFilter:['data-theme','class','style','data-liquid-clear']});
   const affectsCards=node=>node.nodeType===1&&(
-    node.matches('.card.glass,.section')||!!node.querySelector('.card.glass,.section')
+    node.matches('.card.glass,.section,.sort-placeholder')||!!node.querySelector('.card.glass,.section,.sort-placeholder')
   );
   new MutationObserver(records=>{
     let changed=false;
@@ -19895,5 +19866,25 @@ html[data-theme] body #drawer#drawer#drawer .mgr60-tools .manager-category-tools
 html[data-theme="liquid"] body.sort-drag-active .sort-drag-ghost{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;contain:layout paint style!important;}
 </style>
 
+<script id="v2165-glass-perf-diagnostics">
+(()=>{
+  if(new URLSearchParams(location.search).get('glassPerf')!=='1')return;
+  const panel=document.createElement('aside');panel.id='fx-glass-perf-panel';
+  Object.assign(panel.style,{position:'fixed',top:'72px',right:'18px',width:'min(290px,calc(100vw - 36px))',padding:'14px',borderRadius:'12px',background:'#191c24',color:'#fff',border:'1px solid #50566b',zIndex:'2147483646',font:'12px/1.5 system-ui',boxShadow:'0 8px 24px #0005'});
+  const heading=document.createElement('strong');heading.textContent='液态玻璃 · 实机帧间隔测试';
+  const info=document.createElement('div');info.style.cssText='margin:8px 0;white-space:pre-wrap;color:#d8dae2';
+  const btn=document.createElement('button');btn.type='button';btn.textContent='开始记录';btn.style.cssText='padding:7px 12px;border:0;border-radius:6px;background:#6663c6;color:#fff;cursor:pointer';
+  const close=document.createElement('button');close.type='button';close.textContent='关闭';close.style.cssText='margin-left:8px;padding:7px 10px;border:0;border-radius:6px;background:#393e4b;color:#fff;cursor:pointer';
+  panel.append(heading,info,btn,close);document.body.append(panel);
+  let running=false,raf=0,last=0,lastScroll=-Infinity,frames=[],started=0;
+  const engine=()=>document.documentElement.dataset.theme!=='liquid'?'普通主题':document.getElementById('fx-frost-document-mask')?.dataset.engine==='alpha'?'Alpha Mask':'原版 / 兼容路径';
+  const onScroll=()=>{lastScroll=performance.now();if(running&&!raf){last=0;raf=requestAnimationFrame(tick);}};
+  function tick(t){raf=0;if(!running||document.hidden){last=0;return;}if(t-lastScroll>120){last=0;return;}if(last>0&&t>last)frames.push(t-last);last=t;raf=requestAnimationFrame(tick);}
+  function end(){running=false;cancelAnimationFrame(raf);raf=0;window.removeEventListener('scroll',onScroll);btn.textContent='重新记录';const v=frames.slice().sort((a,b)=>a-b);if(!v.length){info.textContent='未采集到连续滚动，请重新开始并滚动页面。';return;}const avg=v.reduce((a,b)=>a+b,0)/v.length;info.textContent=`渲染：${engine()}\n帧间隔均值：${avg.toFixed(2)} ms\nP95：${v[Math.min(v.length-1,Math.floor(v.length*.95))].toFixed(2)} ms\n超过25ms：${v.filter(x=>x>25).length} / ${v.length}\n记录时长：${((performance.now()-started)/1000).toFixed(1)} s\n此为 rAF 采样，不等同于 GPU 实际呈现帧率。`;}
+  btn.onclick=()=>{if(running){end();return;}frames=[];last=0;lastScroll=-Infinity;started=performance.now();running=true;window.addEventListener('scroll',onScroll,{passive:true});info.textContent='连续上下滚动约10秒，再点击结束记录。';btn.textContent='结束记录';};
+  close.onclick=()=>{if(running)end();panel.remove();};
+  info.textContent='只在此测试地址显示。\n点击开始后手动连续滚动。';
+})();
+</script>
 </body>
 </html>
