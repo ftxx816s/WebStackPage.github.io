@@ -335,7 +335,10 @@ html[data-studio-theme=dark] #dialog{--admin-gradient:radial-gradient(ellipse 56
 html[data-studio-theme] #dialog{background:var(--paper);border-color:var(--line);color:var(--ink)}
 html[data-studio-theme] #dialog :is(.admin-profile,.admin-module,.admin-backup){background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:none}
 html[data-studio-theme] #dialog :is(.admin-module,.admin-backup):hover{background:var(--soft);border-color:var(--accent)}
-html[data-studio-theme] #dialog :is(.admin-avatar,.btn.primary){background:var(--admin-gradient);color:var(--admin-on);border-color:transparent;box-shadow:0 2px 6px #5756c71a}
+/* V21.53: draw both gradient layers once across the entire rounded border box.
+   Transparent borders must never expose a repeated tile from the opposite edge. */
+html[data-studio-theme] #dialog :is(.admin-avatar,.btn.primary){background:var(--admin-gradient);color:var(--admin-on);border-color:transparent;box-shadow:0 2px 6px #5756c71a;background-origin:border-box;background-clip:border-box;background-repeat:no-repeat;background-size:100% 100%}
+html[data-studio-theme] #dialog button.btn.primary{-webkit-appearance:none;appearance:none}
 html[data-studio-theme] #dialog :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){background:var(--admin-input);border-color:var(--line);color:var(--ink)}
 html[data-studio-theme] #dialog :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 html[data-studio-theme] #dialog :is(#login-error,#edit-error,.logout-link){color:var(--admin-error)}

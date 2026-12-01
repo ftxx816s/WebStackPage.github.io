@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.52</title>
+<title>私人导航工具箱 · V21.54</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.52",build:"V21.52",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.54",build:"V21.54",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -3983,8 +3983,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.52-20261130">
-<meta name="x-app-version" content="21.52">
+<meta name="x-build" content="V21.54-20261130">
+<meta name="x-app-version" content="21.54">
 
 <style data-module="style-03.css">
 :root{
@@ -8872,7 +8872,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.52</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.54</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9032,7 +9032,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.52 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.54 版本</div>
   </main>
 </div>
 
@@ -9125,7 +9125,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
           <div class="icon-control">
             <div class="icon-preview" id="iconPreview" aria-label="图标预览" title="图标预览"></div>
             <input id="newIconUrl" placeholder="https://example.com/favicon.ico">
-            <label class="icon-upload-label" title="自动高清圆角">上传图标<input type="file" id="newIconFile" accept="image/*" hidden></label>
+            <label class="icon-upload-label" title="上传图标（自动高清圆角）"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span>上传图标</span><input type="file" id="newIconFile" accept="image/*" hidden></label>
           </div>
         </div>
       </div>
@@ -9903,7 +9903,8 @@ function updateNavCounts(counts=categoryCountsV2136()){
 
 function closeDrawer(){$("#drawer").classList.remove("show");$("#backdrop").classList.remove("show")}
 function refreshIconPreview(){
-  const box=$("#iconPreview");box.innerHTML="";const name=$("#newName").value.trim()||"新",url=$("#newUrl").value.trim(),iconUrl=$("#newIconUrl").value.trim();
+  const box=$("#iconPreview");box.innerHTML="";const name=$("#newName").value.trim(),url=$("#newUrl").value.trim(),iconUrl=$("#newIconUrl").value.trim();
+  if(!url&&!iconUrl&&!state.pendingIconData){box.innerHTML='<svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 4 4 4-5 5 6"/></svg>';return;}
   box.append(createSiteIcon({name,url,domain:safeDomain(url),icon:state.pendingIconData||"",iconUrl},"custom-mini-icon"));
 }
 
@@ -11114,9 +11115,9 @@ function renderCategoryManager(){
     const sm=document.createElement("small");sm.textContent=`${categoryCount(cat.name)} 个网站`;
     copy.append(b,sm);
     const actions=document.createElement("div");actions.className="category-manager-actions";
-    const iconBtn=document.createElement("button");iconBtn.type="button";iconBtn.className="cat-mini";iconBtn.textContent="图标";iconBtn.title="修改分类图标";iconBtn.onclick=()=>editCategoryIcon(cat);
+    const iconBtn=document.createElement("button");iconBtn.type="button";iconBtn.className="cat-mini";iconBtn.innerHTML='<svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 4 4 4-5 5 6"/></svg>';iconBtn.setAttribute("aria-label","修改分类图标");iconBtn.title="修改分类图标";iconBtn.onclick=()=>editCategoryIcon(cat);
     actions.append(iconBtn);
-    const del=document.createElement("button");del.type="button";del.className="cat-mini danger";del.textContent="删除";del.title="先迁移该分类下的网站，不会删除网站";del.onclick=()=>deleteCategorySafelyV1932(cat.name);
+    const del=document.createElement("button");del.type="button";del.className="cat-mini danger";del.innerHTML='<svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></svg>';del.setAttribute("aria-label","删除分类");del.title="先迁移该分类下的网站，不会删除网站";del.onclick=()=>deleteCategorySafelyV1932(cat.name);
     actions.append(del);
     row.append(drag,icon,copy,actions);bindCategoryDrag(row);box.append(row);
   });
@@ -13258,10 +13259,10 @@ const FX_SYNC={
     const visibleCustom=state.custom.filter(site=>!state.hiddenSites.has(site.id)).length;
     const groups=duplicateGroups();
     box.innerHTML=`
-      <div class="metric-card"><span><i class="metric-dot"></i>全部网站</span><strong>${allSites().length}</strong></div>
-      <div class="metric-card"><span><i class="metric-dot"></i>我的新增</span><strong>${visibleCustom}</strong></div>
-      <div class="metric-card"><span><i class="metric-dot"></i>已删除/隐藏</span><strong>${state.hiddenSites.size}</strong></div>
-      <div class="metric-card dup"><span><i class="metric-dot"></i>重复分组</span><strong>${groups.length}</strong></div>
+      <div class="metric-card"><span><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>全部网站</span><strong>${allSites().length}</strong></div>
+      <div class="metric-card"><span><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>我的新增</span><strong>${visibleCustom}</strong></div>
+      <div class="metric-card"><span><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></svg>已删除/隐藏</span><strong>${state.hiddenSites.size}</strong></div>
+      <div class="metric-card dup"><span><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg>重复分组</span><strong>${groups.length}</strong></div>
     `;
   }
   function renderDuplicateList(){
@@ -13905,7 +13906,7 @@ updateAccessUIV178();
           const btn=document.createElement("button");
           btn.type="button";
           btn.className="cat-mini manager-category-title-btn";
-          btn.textContent="标题";
+          btn.innerHTML='<svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1L20 8l-4-4L5 15z"/></svg>';btn.setAttribute("aria-label","修改分类标题");
           btn.title="修改分类标题，网站和分类归属不变；修改会同步到 D1";
           btn.onclick=async()=>{
             const current=displayCategory(key);
@@ -14036,10 +14037,10 @@ updateAccessUIV178();
     const metrics=document.getElementById("managerMetrics");
     overview.innerHTML=`
       <div class="manager-quick-grid">
-        <button class="manager-quick" type="button" data-go="sites" data-add="1"><b>＋ 新增网站</b></button>
-        <button class="manager-quick" type="button" data-go="duplicates" data-scan="1"><b>扫描重复</b></button>
-        <button class="manager-quick" type="button" data-go="categories"><b>分类设置</b></button>
-        <button class="manager-quick" type="button" data-go="data"><b>数据与备份</b></button>
+        <button class="manager-quick" type="button" data-go="sites" data-add="1"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b>新增网站</b></button>
+        <button class="manager-quick" type="button" data-go="duplicates" data-scan="1"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><b>扫描重复</b></button>
+        <button class="manager-quick" type="button" data-go="categories"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5h7l2 3h9v12H3z"/></svg><b>分类设置</b></button>
+        <button class="manager-quick" type="button" data-go="data"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg><b>数据与备份</b></button>
       </div>
       <div class="manager-overview-dashboard" id="managerOverviewDashboard" aria-live="polite"></div>
     `;
@@ -14056,7 +14057,7 @@ updateAccessUIV178();
         <button class="btn primary" type="button" id="managerToggleAdd" aria-expanded="false" aria-controls="managerAddWrap">＋ 新增网站</button>
       </div>
       <div class="manager-add-wrap" id="managerAddWrap"></div>
-      <div class="mgr2150-list-head">网站列表</div>
+      <div class="mgr2150-list-head mgr54-list-head"><label><input type="checkbox" id="mgr54SelectShown"> 全选当前列表</label><span id="mgr54SiteCount" aria-live="polite"></span><div class="mgr54-view-toggle" role="group" aria-label="网站排列"><button type="button" id="mgr54Grid" aria-pressed="true" title="双列">▦</button><button type="button" id="mgr54List" aria-pressed="false" title="单列">☰</button></div></div>
       <div class="manager-site-list" id="managerSiteList"></div>
       <button class="btn manager-load-more" type="button" id="managerLoadMore" hidden>显示更多</button>
       <div class="manager-batch-bar" id="managerBatchBar">
@@ -14069,6 +14070,11 @@ updateAccessUIV178();
         <button class="btn danger-text" type="button" id="managerBatchDelete">批量删除</button>
       </div>
     `;
+    const siteList=sites.querySelector("#managerSiteList");
+    function setSiteLayout(mode){mode=mode==="list"?"list":"grid";siteList.dataset.layout=mode;STORE.set("fxnav_manager_site_layout_v2154",mode);sites.querySelector("#mgr54Grid").setAttribute("aria-pressed",String(mode==="grid"));sites.querySelector("#mgr54List").setAttribute("aria-pressed",String(mode==="list"));}
+    setSiteLayout(STORE.get("fxnav_manager_site_layout_v2154")||"grid");
+    sites.querySelector("#mgr54Grid").onclick=()=>setSiteLayout("grid");sites.querySelector("#mgr54List").onclick=()=>setSiteLayout("list");
+    sites.querySelector("#mgr54SelectShown").onchange=e=>{siteList.querySelectorAll(".manager-site-row").forEach(row=>{const check=row.querySelector(".manager-check");check.checked=e.target.checked;if(check.checked)managerSelection.add(row.dataset.siteId);else managerSelection.delete(row.dataset.siteId)});updateBatchBar()};
     const addWrap=sites.querySelector("#managerAddWrap");
     const addForm=document.getElementById("addForm");
     if(addForm)addWrap.append(addForm);
@@ -14111,6 +14117,22 @@ updateAccessUIV178();
       redundantCategoryHeading.remove();
     }
 
+    const moveHeading=[...categories.querySelectorAll(":scope > .custom-title-row")].find(row=>row.querySelector("h3")?.textContent.trim()==="分类移动");
+    if(moveHeading){
+      const overlay=document.createElement("div");overlay.className="mgr54-move-overlay";overlay.hidden=true;
+      const movePanel=document.createElement("section");movePanel.className="mgr54-move-panel";movePanel.setAttribute("role","dialog");movePanel.setAttribute("aria-labelledby","mgr54MoveTitle");
+      const moveTitle=moveHeading.querySelector("h3");moveTitle.id="mgr54MoveTitle";moveTitle.textContent="移动网站到分类";
+      const close=document.createElement("button");close.type="button";close.className="btn icon mgr54-move-close";close.textContent="×";close.setAttribute("aria-label","关闭分类移动");moveHeading.append(close);
+      let node=moveHeading;while(node){const next=node.nextElementSibling;movePanel.append(node);node=next;}
+      overlay.append(movePanel);drawer.append(overlay);
+      const tools=categories.querySelector(".manager-category-tools");
+      const toolsMenu=document.createElement("details");toolsMenu.className="mgr54-category-tools";toolsMenu.innerHTML='<summary>排序与图标工具 <span aria-hidden="true">⌄</span></summary>';if(tools){tools.before(toolsMenu);toolsMenu.append(tools)}
+      const open=document.createElement("button");open.type="button";open.className="btn mgr54-move-open";open.innerHTML='<svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 3h10v10H3zM12 3h8m-3-3 3 3-3 3"/></svg><span>移动网站</span>';categories.querySelector(".manager-category-toolbar").append(open);
+      const hide=(restore=true)=>{overlay.hidden=true;if(restore&&open.isConnected&&drawer.classList.contains("show"))open.focus({preventScroll:true})};
+      open.onclick=()=>{toolsMenu.open=false;overlay.hidden=false;buildMoveCategorySelect();buildMoveSiteOptions();close.focus({preventScroll:true})};close.onclick=()=>hide();overlay.addEventListener("click",e=>{if(e.target===overlay)hide()});
+      document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!overlay.hidden&&!document.querySelector(".liquid-select-menu")&&!document.querySelector(".fx-dialog.show")){e.preventDefault();e.stopImmediatePropagation();hide()}},true);
+      new MutationObserver(()=>{if(!drawer.classList.contains("show")&&!overlay.hidden)hide(false)}).observe(drawer,{attributes:true,attributeFilter:["class"]});
+    }
     // Duplicates
     const dupPanel=document.getElementById("duplicatePanel");
     if(dupPanel){
@@ -14154,32 +14176,19 @@ updateAccessUIV178();
         </div>
         <div class="mgr91-sync-actions">
           <button class="btn" type="button" id="mgr91SyncCheck">检查连接</button>
-          <button class="btn primary" type="button" id="mgr91SyncPush">立即同步</button>
           <button class="btn mgr86-outline-action" type="button" id="managerGoSites">管理网站图标</button>
+          <button class="btn primary" type="button" id="mgr91SyncPush">立即同步</button>
         </div>
       </section>
 
-      <div class="mgr86-main-actions">
-        <section class="manager-data-card mgr86-action-card" aria-label="完整备份">
-          <div class="mgr86-card-heading">
-            <div class="mgr86-card-icon" aria-hidden="true">▣</div>
-            <div><h4>全站备份与恢复</h4><p>导航、工作台、封面、壁纸 · 全站统一管理</p></div>
-          </div>
-          <div class="mgr86-action-pair mgr2150-backup-action">
-            <button class="btn primary" type="button" id="managerDisasterBackup">打开备份与恢复</button>
-          </div>
-        </section>
-        <section class="manager-data-card mgr86-action-card" aria-label="浏览器书签">
-          <div class="mgr86-card-heading">
-            <div class="mgr86-card-icon" aria-hidden="true">☆</div>
-            <div><h4>浏览器书签</h4><p>私人导航书签 · 全站导出请打开备份与恢复</p></div>
-          </div>
-          <div class="mgr86-action-pair">
-            <button class="btn" type="button" id="managerExportBookmarks" title="导出本机私人导航书签（HTML），支持离线数据">导出浏览器书签</button>
-            <button class="btn" type="button" id="managerImportBookmarks">导入浏览器书签</button>
-          </div>
-        </section>
-      </div>
+      <section class="manager-data-card mgr86-action-card mgr54-backup-card" aria-label="备份与书签">
+        <div class="mgr86-card-heading"><div class="mgr86-card-icon" aria-hidden="true"><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg></div><div><h4>备份与书签</h4><p>本机私人导航书签支持离线导出；全站书签及完整备份请打开备份与恢复。</p></div></div>
+        <div class="mgr91-sync-actions mgr54-backup-actions">
+          <button class="btn" type="button" id="managerExportBookmarks" title="导出本机私人导航书签（HTML），支持离线数据">导出书签</button>
+          <button class="btn" type="button" id="managerImportBookmarks">导入书签</button>
+          <button class="btn primary" type="button" id="managerDisasterBackup">备份与恢复</button>
+        </div>
+      </section>
 
     `;
 
@@ -14337,23 +14346,25 @@ updateAccessUIV178();
       row.className="manager-site-row";
       row.dataset.siteId=site.id;
       const check=document.createElement("input");
-      check.type="checkbox";check.className="manager-check";check.checked=managerSelection.has(site.id);
+      check.type="checkbox";check.className="manager-check";check.checked=managerSelection.has(site.id);check.setAttribute("aria-label",`选择 ${site.name}`);
       check.addEventListener("change",()=>{check.checked?managerSelection.add(site.id):managerSelection.delete(site.id);updateBatchBar()});
       const icon=createSiteIcon(site,"custom-mini-icon");
       const copy=document.createElement("div");copy.className="manager-site-copy";
       const b=document.createElement("b");b.textContent=site.name;
       const sm=document.createElement("small");
-      sm.textContent=`${displayCategory(effectiveCategory(site))} · ${site.domain||safeDomain(site.url)}`;
-      copy.append(b,sm);
+      sm.textContent=site.domain||safeDomain(site.url);sm.title=site.url;
+      const category=document.createElement("span");category.className="mgr54-site-category";category.textContent=displayCategory(effectiveCategory(site));
+      b.title=site.name;copy.append(b,sm);
       const kind=document.createElement("span");kind.className="manager-site-kind";kind.textContent=isBuiltinSite(site.id)?"内置":"自建";
       const actions=document.createElement("div");actions.className="manager-site-actions";
-      const edit=document.createElement("button");edit.type="button";edit.className="mini-btn manager-site-edit";edit.textContent="编辑";edit.setAttribute("aria-label",`编辑网站：${site.name}`);edit.onclick=()=>openSiteEditor(site);
-      const del=document.createElement("button");del.type="button";del.className="mini-btn manager-site-recycle";del.textContent="回收";del.setAttribute("aria-label",`移入回收站：${site.name}`);del.onclick=()=>deleteOneV18(site);
+      const edit=document.createElement("button");edit.type="button";edit.className="mini-btn manager-site-edit";edit.innerHTML='<svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1L20 8l-4-4L5 15z"/></svg>';edit.title="编辑网站";edit.setAttribute("aria-label",`编辑网站：${site.name}`);edit.onclick=()=>openSiteEditor(site);
+      const del=document.createElement("button");del.type="button";del.className="mini-btn manager-site-recycle";del.innerHTML='<svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></svg>';del.title="移入回收站";del.setAttribute("aria-label",`移入回收站：${site.name}`);del.onclick=()=>deleteOneV18(site);
       actions.append(edit,del);
-      row.append(check,icon,copy,kind,actions);
+      const meta=document.createElement("div");meta.className="mgr54-site-meta";meta.append(category,kind);row.append(check,icon,copy,actions,meta);
       frag.append(row);
     });
     box.replaceChildren(frag);
+    const count=document.getElementById("mgr54SiteCount");if(count)count.textContent=`显示 ${shown.length} / ${all.length} 个网站`;
     if(!shown.length)box.innerHTML='<div class="manager-empty">没有找到符合条件的网站。</div>';
     const more=document.getElementById("managerLoadMore");
     if(more){more.hidden=shown.length>=all.length;more.textContent=`显示更多（${shown.length}/${all.length}）`}
@@ -14377,6 +14388,7 @@ updateAccessUIV178();
     const n=managerSelection.size;
     bar?.classList.toggle("show",n>0);
     if(count)count.textContent=`已选 ${n} 项`;
+    const allCheck=document.getElementById("mgr54SelectShown");if(allCheck){const rows=[...document.querySelectorAll("#managerSiteList .manager-check")];const checked=rows.filter(x=>x.checked).length;allCheck.disabled=!rows.length;allCheck.checked=rows.length>0&&checked===rows.length;allCheck.indeterminate=checked>0&&checked<rows.length;}
     const favBtn=document.getElementById("managerBatchFavorite");
     if(favBtn&&n){const allFav=[...managerSelection].every(id=>state.favorites.has(id));favBtn.textContent=allFav?"取消收藏":"加入收藏";}
   }
@@ -15592,13 +15604,13 @@ updateAccessUIV178();
     const kvState=maint?.kv?.enabled===false?'未绑定':maint?.kv?.enabled===true?'正常':'未扫描';
     box.innerHTML=`
       <section class="manager-live-card">
-        <div class="manager-live-head"><b>D1 / KV 状态</b><small>事件驱动 · 不轮询</small></div>
+        <div class="manager-live-head"><b><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg>D1 / KV 状态</b><small>事件驱动 · 不轮询</small></div>
         <div class="manager-status-line"><i class="manager-status-dot ${d1State[1]==='warn'?'warn':''}"></i><div class="manager-status-copy"><strong>${d1State[0]}</strong><span>D1 revision ${ready?rev:"—"} · ${online?'网络在线':'网络离线'} · KV ${kvState}</span></div></div>
         <div class="manager-kpi-row"><div class="manager-kpi"><span>最近写入</span><b>${writes} 行</b></div><div class="manager-kpi"><span>有效网站</span><b>${sites} 个</b></div><div class="manager-kpi"><span>KV 自定义图标</span><b>${iconCount} 个</b></div></div>
         <div class="manager-version-strip"><div class="manager-version-item"><span>最近同步</span><b>${fmtTime(syncAt)}</b></div><div class="manager-version-item"><span>数据版本</span><b>${ready?`rev ${rev}`:"等待初始化"}</b></div><div class="manager-version-item"><span>最近快照</span><b>${fmtTime(backupAt)}</b></div><div class="manager-version-item"><span>最近维护</span><b>${fmtTime(maint?.savedAt||maint?.lastMaintenance)}</b></div></div>
       </section>
       <section class="manager-live-card">
-        <div class="manager-live-head"><b>数据健康</b><button class="manager-live-action" type="button" id="managerOverviewHealthScan">检查</button></div>
+        <div class="manager-live-head"><b><svg class="mgr54-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"/></svg>数据健康</b><button class="manager-live-action" type="button" id="managerOverviewHealthScan">检查</button></div>
         <div class="manager-status-line"><i class="manager-status-dot ${issues>0?'warn':fullyChecked?'':'warn'}"></i><div class="manager-status-copy"><strong>${healthText}</strong><span>${fullyChecked?'最近维护结果 + 当前重复检测':'点击“检查”执行一次安全扫描；不会删除数据'}</span></div></div>
         <div class="manager-health-list">
           <div class="manager-health-row"><span>重复分组</span><b class="${dup.scanned?(dup.count?'warn':'ok'):'idle'}">${dup.scanned?dup.count+' 组':'未扫描'}</b></div>
@@ -19288,6 +19300,138 @@ html[data-theme] body #drawer .mgr2150-backup-action{grid-template-columns:minma
  html[data-theme] body #drawer .mgr86-action-card{min-height:0;}
 }
 @media(max-width:380px){html[data-theme] body #drawer #addForm{padding:12px!important;}html[data-theme] body #drawer .mgr91-sync-stat{padding:7px 6px;}}
+</style>
+<style id="mgr-v2154-console">
+/* V21.54 — management only. Scope excludes every home card. */
+html[data-theme] body #drawer#drawer#drawer{
+  --m54-panel:var(--mgr-bg,var(--drawer-bg,#1c1d22));
+  --m54-card:var(--mgr-surface,var(--soft,#24262c));
+  --m54-control:var(--mgr-surface-soft,var(--soft,#292b32));
+  --m54-border:var(--mgr-line,var(--line,#363740));
+  --m54-text:var(--mgr-text,var(--text));
+  --m54-muted:var(--mgr-muted,var(--muted));
+  --m54-accent:var(--mgr-tab-active,var(--accent));
+  inset:16px 16px 16px auto!important;width:min(880px,calc(100vw - 32px))!important;
+  height:calc(100dvh - 32px)!important;max-height:calc(100dvh - 32px)!important;
+  border:1px solid var(--m54-border)!important;border-radius:22px!important;
+  box-shadow:0 18px 64px rgba(0,0,0,.26)!important;overflow:hidden!important;
+  transition:transform .18s ease,opacity .18s ease,visibility .18s!important;
+  padding-bottom:0!important;
+}
+html[data-theme] body #backdrop.backdrop.show{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(5,8,14,.38)!important;}
+html[data-theme="light"] body #backdrop.backdrop.show{background:rgba(40,48,64,.24)!important;}
+html[data-theme] body #drawer#drawer#drawer .drawer-head{padding:18px 20px 13px!important;border-bottom:1px solid var(--m54-border)!important;}
+html[data-theme] body #drawer#drawer#drawer .drawer-title h2{font-size:22px!important;letter-spacing:-.5px;line-height:1.3;}
+html[data-theme] body #drawer#drawer#drawer #closeDrawer{height:34px!important;width:34px!important;min-width:34px!important;border-radius:10px!important;font-size:20px!important;line-height:1!important;}
+html[data-theme] body #drawer#drawer#drawer .manager-tabs{display:flex!important;gap:5px!important;padding:4px!important;margin:14px 0 0!important;border:1px solid var(--m54-border);border-radius:12px;background:color-mix(in srgb,var(--m54-card) 75%,transparent);overflow-x:auto;scrollbar-width:none;}
+html[data-theme] body #drawer#drawer#drawer .manager-tab{flex:1 0 auto!important;min-height:36px!important;height:36px!important;font-size:12px!important;border-radius:8px!important;padding:0 10px!important;justify-content:center;white-space:nowrap!important;}
+html[data-theme] body #drawer#drawer#drawer .drawer-body{padding:18px 20px 24px!important;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--m54-muted) 35%,transparent) transparent;}
+html[data-theme] body #drawer#drawer#drawer .manager-panel{gap:14px!important;}
+html[data-theme] body #drawer#drawer#drawer :is(.manager-data-card,.manager-live-card,.metric-card,.manager-quick,#addForm,.manager-category-create,.duplicate-panel,#deletedList,.category-manager-item,.manager-site-row){border-radius:14px!important;}
+html[data-theme] body #drawer#drawer#drawer :is(.btn,.liquid-select-trigger,.field input:not([type=file]),.field select,.manager-site-toolbar input,.manager-category-toolbar input,.icon-upload-label){min-height:38px!important;height:38px!important;box-sizing:border-box!important;font-size:13px!important;line-height:1.35!important;border-radius:9px!important;}
+html[data-theme] body #drawer#drawer#drawer :is(.btn.primary,.cat-mini.primary){background-origin:border-box!important;background-clip:border-box!important;background-repeat:no-repeat!important;background-size:100% 100%!important;box-shadow:none!important;-webkit-appearance:none!important;appearance:none!important;}
+html[data-theme] body #drawer#drawer#drawer :is(.btn.primary,.cat-mini.primary)::before,html[data-theme] body #drawer#drawer#drawer :is(.btn.primary,.cat-mini.primary)::after{display:none!important;content:none!important;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-icon{width:17px;height:17px;display:inline-block;flex:0 0 auto;vertical-align:middle;}
+html[data-theme] body #drawer#drawer#drawer :is(.manager-site-toolbar,.manager-category-toolbar){padding:10px!important;gap:8px!important;border-radius:12px!important;}
+html[data-theme] body #drawer#drawer#drawer .manager-site-toolbar{grid-template-columns:minmax(0,1.65fr) repeat(3,minmax(0,1fr)) auto!important;}
+html[data-theme] body #drawer#drawer#drawer .manager-category-toolbar{grid-template-columns:minmax(0,1fr) auto auto auto!important;}
+html[data-theme] body #drawer#drawer#drawer :is(.manager-site-toolbar,.manager-category-toolbar) > *{min-width:0!important;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-list-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 2px 10px;font-size:12px;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-list-head label{display:flex;align-items:center;gap:6px;cursor:pointer;}
+html[data-theme] body #drawer#drawer#drawer :is(.manager-check,#mgr54SelectShown){appearance:auto!important;width:15px!important;height:15px!important;min-height:0!important;accent-color:var(--m54-accent);margin:0;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-view-toggle{margin-left:auto;display:flex;gap:3px;border:1px solid var(--m54-border);border-radius:8px;padding:3px;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-view-toggle button{width:32px;height:28px;border:0;border-radius:6px;background:transparent;color:var(--m54-muted);font-size:16px;cursor:pointer;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-view-toggle button[aria-pressed=true]{background:color-mix(in srgb,var(--m54-accent) 17%,transparent);color:var(--m54-text);}
+html[data-theme] body #drawer#drawer#drawer #managerSiteList{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;}
+html[data-theme] body #drawer#drawer#drawer #managerSiteList[data-layout=list]{grid-template-columns:minmax(0,1fr)!important;}
+html[data-theme] body #drawer#drawer#drawer #managerSiteList>.manager-empty{grid-column:1/-1;}
+html[data-theme] body #drawer#drawer#drawer #managerSiteList .manager-site-row{display:grid!important;grid-template-columns:16px 34px minmax(0,1fr) auto!important;gap:6px 9px!important;padding:10px!important;min-height:76px!important;align-items:center!important;}
+html[data-theme] body #drawer#drawer#drawer .manager-site-row .custom-mini-icon{width:34px!important;height:34px!important;border-radius:9px!important;}
+html[data-theme] body #drawer#drawer#drawer .manager-site-copy{min-width:0!important;display:flex!important;flex-direction:column!important;gap:4px!important;}
+html[data-theme] body #drawer#drawer#drawer .manager-site-copy b{font-size:13px!important;line-height:1.3!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html[data-theme] body #drawer#drawer#drawer .manager-site-copy small{font-size:11px!important;line-height:1.35!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-site-meta{grid-column:3/-1;display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0;color:var(--m54-muted);font-size:10.5px;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-site-category{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+html[data-theme] body #drawer#drawer#drawer .manager-site-kind{display:inline!important;padding:0!important;background:none!important;border:0!important;font-size:10px!important;white-space:nowrap;}
+html[data-theme] body #drawer#drawer#drawer :is(.manager-site-actions,.category-manager-actions){display:flex!important;flex-wrap:nowrap!important;gap:4px!important;}
+html[data-theme] body #drawer#drawer#drawer :is(.manager-site-actions .mini-btn,.category-manager-actions .cat-mini){display:grid!important;place-items:center;width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;border-radius:8px!important;}
+html[data-theme] body #drawer#drawer#drawer :is(.manager-site-actions,.category-manager-actions) .mgr54-icon{width:15px;height:15px;}
+html[data-theme] body #drawer#drawer#drawer #addForm .icon-control{grid-template-columns:38px minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;}
+html[data-theme] body #drawer#drawer#drawer #addForm .icon-preview{width:38px!important;height:38px!important;border-radius:9px!important;color:var(--m54-muted);}
+html[data-theme] body #drawer#drawer#drawer #addForm .icon-preview .custom-mini-icon{width:30px!important;height:30px!important;}
+html[data-theme] body #drawer#drawer#drawer #addForm .icon-upload-label{display:flex!important;align-items:center;gap:5px;padding:0 10px!important;white-space:nowrap!important;grid-column:auto!important;cursor:pointer;}
+html[data-theme] body #drawer#drawer#drawer #addForm .icon-upload-label .mgr54-icon{width:15px;height:15px;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-move-open{display:flex;gap:5px;align-items:center;justify-content:center;}
+html[data-theme] body #drawer#drawer#drawer #categoryManagerList{gap:9px!important;}
+html[data-theme] body #drawer#drawer#drawer .category-manager-item{min-height:56px!important;padding:9px!important;}
+html[data-theme] body #drawer#drawer#drawer .category-manager-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;}
+html[data-theme] body #drawer#drawer#drawer .category-manager-copy b{font-size:12px!important;max-width:100%;}
+html[data-theme] body #drawer#drawer#drawer .category-manager-copy small{font-size:10.5px!important;max-width:100%!important;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-category-tools{margin-top:12px;border:1px solid var(--m54-border);border-radius:12px;padding:0 12px;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-category-tools summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:12px 0;font-size:12px;color:var(--m54-muted);list-style:none;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-category-tools summary::-webkit-details-marker{display:none;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-category-tools .manager-category-tools{margin:0 0 12px!important;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-move-overlay{position:absolute;inset:0;z-index:65;display:grid;place-items:center;padding:20px;background:rgba(5,8,14,.42);}
+html[data-theme] body #drawer#drawer#drawer .mgr54-move-overlay[hidden]{display:none!important;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-move-panel{width:min(100%,510px);max-height:100%;overflow:auto;background:var(--m54-panel);color:var(--m54-text);border:1px solid var(--m54-border);border-radius:18px;padding:20px;box-sizing:border-box;box-shadow:0 12px 36px #0003;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-move-panel .custom-title-row{gap:10px;margin-bottom:16px;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-move-panel .custom-title-row h3{font-size:17px;margin:0;flex:1;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-move-panel .mgr54-move-close{width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;font-size:20px!important;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-move-panel .form-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-move-panel .admin-actions{justify-content:flex-end;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-move-panel #movePreview{margin-top:14px;}
+html[data-theme] body #drawer#drawer#drawer .mgr91-sync-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;}
+html[data-theme] body #drawer#drawer#drawer .mgr91-sync-actions .btn{width:100%!important;grid-column:auto!important;font-size:12px!important;height:38px!important;min-height:38px!important;padding:0 5px!important;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-backup-card{margin-top:12px;min-height:0!important;padding:15px!important;gap:14px!important;align-items:stretch!important;}
+html[data-theme] body #drawer#drawer#drawer .mgr54-backup-actions{display:grid!important;width:100%!important;align-self:stretch!important;min-width:0!important;}
+html[data-theme] body #drawer#drawer#drawer .metric-card{padding:14px!important;min-height:86px!important;display:flex!important;flex-direction:column;gap:9px!important;}
+html[data-theme] body #drawer#drawer#drawer .metric-card span{display:flex!important;align-items:center;gap:7px;font-size:12px!important;}
+html[data-theme] body #drawer#drawer#drawer .metric-card .mgr54-icon{color:var(--m54-accent);width:17px;height:17px;}
+html[data-theme] body #drawer#drawer#drawer .metric-card strong{font-size:26px!important;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.5px;}
+html[data-theme] body #drawer#drawer#drawer .manager-quick{display:flex!important;gap:9px;align-items:center;justify-content:center;min-height:52px!important;padding:10px!important;}
+html[data-theme] body #drawer#drawer#drawer .manager-quick .mgr54-icon{color:var(--m54-accent);}
+html[data-theme] body #drawer#drawer#drawer .manager-live-card{padding:16px!important;}
+html[data-theme] body #drawer#drawer#drawer .manager-live-head b{display:flex;gap:7px;align-items:center;font-size:14px!important;}
+html[data-theme] body #drawer#drawer#drawer .manager-live-head .mgr54-icon{color:var(--m54-accent);}
+html[data-theme] body #drawer#drawer#drawer .manager-status-copy strong{font-size:20px!important;}
+html[data-theme] body #drawer#drawer#drawer .manager-status-copy span{font-size:11px!important;line-height:1.5;}
+html[data-theme] body #drawer#drawer#drawer .manager-version-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;}
+html[data-theme] body #drawer#drawer#drawer :is(.manager-kpi,.manager-version-item){padding:10px!important;min-width:0;}
+html[data-theme] body #drawer#drawer#drawer :is(.manager-kpi,.manager-version-item) b{font-size:12px!important;line-height:1.4;overflow-wrap:anywhere;}
+html[data-theme] body #drawer#drawer#drawer .manager-activity-gridline{stroke-dasharray:3 4;opacity:.65;}
+html[data-theme] body #drawer#drawer#drawer .manager-activity-item{min-height:30px;}
+html[data-theme] body #drawer#drawer#drawer .mgr2149-empty{min-height:265px!important;gap:10px!important;}
+html[data-theme] body #drawer#drawer#drawer .mgr2149-empty-icon{border-radius:20px!important;width:64px!important;height:64px!important;}
+html[data-theme] body #drawer#drawer#drawer :is(button,summary):focus-visible{outline:2px solid var(--m54-accent)!important;outline-offset:2px!important;}
+/* Keep mobile controls usable, avoid Safari auto zoom and horizontal overflow. */
+@media(max-width:760px){
+ html[data-theme] body #drawer#drawer#drawer{inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;border:0!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;}
+ html[data-theme] body #drawer#drawer#drawer .drawer-head{padding:14px 12px 10px!important;}
+ html[data-theme] body #drawer#drawer#drawer .drawer-body{padding:12px 12px 22px!important;}
+ html[data-theme] body #drawer#drawer#drawer .manager-tabs{justify-content:flex-start!important;}
+ html[data-theme] body #drawer#drawer#drawer .manager-tab{font-size:12px!important;min-height:38px!important;padding:0 9px!important;}
+ html[data-theme] body #drawer#drawer#drawer #managerSiteList{grid-template-columns:minmax(0,1fr)!important;}
+ html[data-theme] body #drawer#drawer#drawer .mgr54-view-toggle{display:none!important;}
+ html[data-theme] body #drawer#drawer#drawer .manager-site-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ html[data-theme] body #drawer#drawer#drawer .manager-category-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ html[data-theme] body #drawer#drawer#drawer #managerCategorySearch{grid-column:1/-1;}
+ html[data-theme] body #drawer#drawer#drawer :is(.manager-category-toolbar,.manager-site-toolbar) input{font-size:16px!important;}
+ html[data-theme] body #drawer#drawer#drawer #addForm .field input:not([type=file]),html[data-theme] body #drawer#drawer#drawer .mgr54-move-panel input{font-size:16px!important;}
+ html[data-theme] body #drawer#drawer#drawer #addForm .icon-upload-label span{display:none;}
+ html[data-theme] body #drawer#drawer#drawer #addForm .icon-upload-label{width:38px!important;padding:0!important;justify-content:center;}
+ html[data-theme] body #drawer#drawer#drawer :is(.manager-site-actions .mini-btn,.category-manager-actions .cat-mini){width:36px!important;height:36px!important;min-width:36px!important;}
+ html[data-theme] body #drawer#drawer#drawer .mgr54-move-overlay{padding:12px;}
+ html[data-theme] body #drawer#drawer#drawer .mgr54-move-panel{padding:14px;}
+ html[data-theme] body #drawer#drawer#drawer .mgr91-sync-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ html[data-theme] body #drawer#drawer#drawer .mgr91-sync-card{grid-template-columns:minmax(0,1fr)!important;}
+ html[data-theme] body #drawer#drawer#drawer .mgr91-sync-card .mgr86-cloud-symbol{display:none;}
+ html[data-theme] body #drawer#drawer#drawer .manager-metrics,html[data-theme] body #drawer#drawer#drawer .manager-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ html[data-theme] body #drawer#drawer#drawer .manager-overview-dashboard{grid-template-columns:minmax(0,1fr)!important;}
+ html[data-theme] body #drawer#drawer#drawer .manager-live-card.wide{grid-column:auto!important;}
+ html[data-theme] body #drawer#drawer#drawer .manager-live-card{padding:13px!important;}
+}
+@media(prefers-reduced-motion:reduce){html[data-theme] body #drawer#drawer#drawer{transition:none!important;}}
+
 </style>
 </body>
 </html>
