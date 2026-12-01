@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.67</title>
+<title>私人导航工具箱 · V21.68</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.67",build:"V21.67",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.68",build:"V21.68",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -427,8 +427,11 @@ html[data-theme="light"] .nav-btn.active{
   background:linear-gradient(90deg,rgba(103,120,255,.12),rgba(164,92,246,.065));
 }
 html.is-scrolling .card,
-html.is-scrolling .nav-btn{transition:none!important;}
-html.is-scrolling .card:hover{transform:none!important;}
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet,
+html.is-scrolling .nav-btn,
+html[data-theme="liquid"] .nav-btn.fx-liquid-scroll-quiet{transition:none!important;}
+html.is-scrolling .card:hover,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover{transform:none!important;}
 @media  (hover:hover){.card{transition:transform .11s ease,border-color .11s ease,box-shadow .11s ease;}}
 .move-preview{
   margin-top:14px;
@@ -848,16 +851,21 @@ html.is-scrolling:where(:not([data-theme="liquid"])) .card,
 html.is-scrolling:where(:not([data-theme="liquid"])) .nav-btn,
 html.is-scrolling:where(:not([data-theme="liquid"])) .star,
 html.is-scrolling:where([data-theme="liquid"]) .card:hover,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover,
 html.is-scrolling:where([data-theme="liquid"]) .nav-btn:hover,
-html.is-scrolling:where([data-theme="liquid"]) .card:hover .star{
+html[data-theme="liquid"] .nav-btn.fx-liquid-scroll-quiet:hover,
+html.is-scrolling:where([data-theme="liquid"]) .card:hover .star,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .star{
   transition:none!important;
 }
-html.is-scrolling .card:hover{
+html.is-scrolling .card:hover,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover{
   transform:none!important;
   box-shadow:none!important;
   border-color:var(--line)!important;
 }
-html.is-scrolling .card:hover .star:not(.on){
+html.is-scrolling .card:hover .star:not(.on),
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .star:not(.on){
   opacity:0!important;
 }
 html[data-theme="light"] .sidebar{
@@ -1066,10 +1074,14 @@ html[data-theme="light"] .card:hover .site-name{
 html[data-theme="light"] .card:hover .site-domain{
     color:#6d7c96;
   }}
-html.is-scrolling:where(:not([data-theme="liquid"])) .card::before,html.is-scrolling:where([data-theme="liquid"]) .card:hover::before{opacity:0!important;}
+html.is-scrolling:where(:not([data-theme="liquid"])) .card::before,html.is-scrolling:where([data-theme="liquid"]) .card:hover::before,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover::before{opacity:0!important;}
 html.is-scrolling .card:hover .site-icon,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .site-icon,
 html.is-scrolling .card:hover .site-name,
-html.is-scrolling .card:hover .site-domain{
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .site-name,
+html.is-scrolling .card:hover .site-domain,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .site-domain{
   transform:none!important;
 }
 @media (max-width:980px){.brand-mark{
@@ -1838,16 +1850,21 @@ html[data-theme="light"] .nav-btn.active .nav-name,
 html[data-theme="light"] .nav-btn.scroll-active .nav-name{
   color:#263454!important;
 }
-html.is-scrolling .nav-btn:hover{
+html.is-scrolling .nav-btn:hover,
+html[data-theme="liquid"] .nav-btn.fx-liquid-scroll-quiet:hover{
   transform:none!important;
 }
 html.is-scrolling .nav-btn:hover .nav-icon,
+html[data-theme="liquid"] .nav-btn.fx-liquid-scroll-quiet:hover .nav-icon,
 html.is-scrolling .nav-btn:hover .nav-name,
-html.is-scrolling .nav-btn:hover .nav-count{
+html[data-theme="liquid"] .nav-btn.fx-liquid-scroll-quiet:hover .nav-name,
+html.is-scrolling .nav-btn:hover .nav-count,
+html[data-theme="liquid"] .nav-btn.fx-liquid-scroll-quiet:hover .nav-count{
   transform:none!important;
   box-shadow:none!important;
 }
-html.is-scrolling .nav-btn:hover::after{
+html.is-scrolling .nav-btn:hover::after,
+html[data-theme="liquid"] .nav-btn.fx-liquid-scroll-quiet:hover::after{
   opacity:0!important;
 }
 @media  (hover:none), (pointer:coarse){.nav-btn::before{transition:none;}
@@ -2347,21 +2364,31 @@ html.is-scrolling:where(:not([data-theme="liquid"])) .card *,
 html.is-scrolling:where(:not([data-theme="liquid"])) .nav-btn,
 html.is-scrolling:where(:not([data-theme="liquid"])) .nav-btn *,
 html.is-scrolling:where([data-theme="liquid"]) .card:hover,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover,
 html.is-scrolling:where([data-theme="liquid"]) .card:hover *,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover *,
 html.is-scrolling:where([data-theme="liquid"]) .nav-btn:hover,
-html.is-scrolling:where([data-theme="liquid"]) .nav-btn:hover *{
+html[data-theme="liquid"] .nav-btn.fx-liquid-scroll-quiet:hover,
+html.is-scrolling:where([data-theme="liquid"]) .nav-btn:hover *,
+html[data-theme="liquid"] .nav-btn.fx-liquid-scroll-quiet:hover *{
   transition:none!important;
   animation:none!important;
 }
 html.is-scrolling .card:hover,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover,
 html.is-scrolling .card:hover .site-icon,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .site-icon,
 html.is-scrolling .card:hover .site-name,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .site-name,
 html.is-scrolling .card:hover .site-domain,
-html.is-scrolling .card:hover .star{
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .site-domain,
+html.is-scrolling .card:hover .star,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .star{
   transform:none!important;
   box-shadow:none!important;
 }
-html.is-scrolling:where(:not([data-theme="liquid"])) .site-icon::after,html.is-scrolling:where([data-theme="liquid"]) .card:hover .site-icon::after{opacity:0!important;}
+html.is-scrolling:where(:not([data-theme="liquid"])) .site-icon::after,html.is-scrolling:where([data-theme="liquid"]) .card:hover .site-icon::after,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .site-icon::after{opacity:0!important;}
 .backdrop{
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
@@ -2511,9 +2538,13 @@ body.density-compact .sort-handle{transform:scale(.88);}
 @media (max-width:700px) and (min-width:481px){body.density-compact .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
 @media (max-width:480px){body.density-compact .grid{grid-template-columns:1fr!important;}}
 html.is-scrolling .tool-btn,
+html[data-theme="liquid"] .tool-btn.fx-liquid-scroll-quiet,
 html.is-scrolling .compact-action,
+html[data-theme="liquid"] .compact-action.fx-liquid-scroll-quiet,
 html.is-scrolling .tool-btn::after,
-html.is-scrolling .compact-action::after{
+html[data-theme="liquid"] .tool-btn.fx-liquid-scroll-quiet::after,
+html.is-scrolling .compact-action::after,
+html[data-theme="liquid"] .compact-action.fx-liquid-scroll-quiet::after{
   transition:none!important;
   transform:none!important;
 }
@@ -3990,8 +4021,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.67-20261201">
-<meta name="x-app-version" content="21.67">
+<meta name="x-build" content="V21.68-20261201">
+<meta name="x-app-version" content="21.68">
 
 <style data-module="style-03.css">
 :root{
@@ -8075,7 +8106,8 @@ html[data-theme="light"] .custom-mini-icon{
 }
 @media  (hover:hover) and (pointer:fine){.card:hover::after{opacity:.62;}
 .card:hover{background-color:color-mix(in srgb,var(--glass) 96%,#8b5cf6 4%)!important;}}
-html.is-scrolling:where(:not([data-theme="liquid"])) .card::after,html.is-scrolling:where([data-theme="liquid"]) .card:hover::after{opacity:0!important;}
+html.is-scrolling:where(:not([data-theme="liquid"])) .card::after,html.is-scrolling:where([data-theme="liquid"]) .card:hover::after,
+html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover::after{opacity:0!important;}
 
 
 
@@ -8879,7 +8911,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.67</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.68</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9039,7 +9071,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.67 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.68 版本</div>
   </main>
 </div>
 
@@ -10788,6 +10820,7 @@ function renderHeroRecent(){
 }
 
 function updateNavIndicator(){
+  if(document.documentElement.dataset.theme==="liquid")return; // legacy rail is hidden by the active liquid stylesheet
   const indicator=$("#navActiveIndicator"),sidebar=$("#sidebar"),list=$("#sidebarCategories");
   const active=(state.filter==="all"&&!state.query.trim()?$(".nav-btn.scroll-active")||$(".nav-btn.active"):$(".nav-btn.active"));
   if(!indicator||!active||!sidebar)return;
@@ -10852,13 +10885,8 @@ const spyLiquidV2167=()=>document.documentElement.dataset.theme==='liquid';
 function releaseSpyObserversV2167(){__spySectionResizeV2166?.disconnect();__spyObservedV2166.clear();}
 let spyRootResizeV2167=null;
 function syncSpyObserversV2167(){
- invalidateSpyGeometryV2155();
- if(!spyLiquidV2167()){releaseSpyObserversV2167();spyRootResizeV2167?.disconnect();return;}
- if(typeof ResizeObserver==='function'){
-   if(!spyRootResizeV2167)spyRootResizeV2167=new ResizeObserver(invalidateSpyGeometryV2155);
-   for(const el of [document.getElementById('content'),document.getElementById('hero'),document.querySelector('.home-layout'),document.body])if(el)spyRootResizeV2167.observe(el);
- }
- if(__spySectionsV2136)observeSpySectionsV2166(__spySectionsV2136);
+ invalidateSpyGeometryV2155();releaseSpyObserversV2167();spyRootResizeV2167?.disconnect();
+ if(typeof IntersectionObserver==='function'){if(spyLiquidV2167())bindLiquidSpy2168();else disposeLiquidSpy2168();}
 }
 function observeSpySectionsV2166(sections){
  if(!spyLiquidV2167()||typeof ResizeObserver!=='function')return;
@@ -10866,6 +10894,28 @@ function observeSpySectionsV2166(sections){
  const next=new Set(sections);for(const s of __spyObservedV2166)if(!next.has(s))__spySectionResizeV2166.unobserve(s);
  for(const s of next)if(!__spyObservedV2166.has(s))__spySectionResizeV2166.observe(s);
  __spyObservedV2166=next;
+}
+let __spyIO2168=null,__spyBottomIO2168=null,__spyIOEntries2168=new Map(),__spyIOSections2168=[],__spyAtBottom2168=false;
+function disposeLiquidSpy2168(){__spyIO2168?.disconnect();__spyBottomIO2168?.disconnect();__spyIO2168=null;__spyBottomIO2168=null;__spyIOEntries2168.clear();__spyIOSections2168=[];__spyAtBottom2168=false;}
+function selectLiquidSpy2168(){
+ if(!spyLiquidV2167()||state.filter!=="all"||state.query.trim())return;
+ const sections=__spyIOSections2168;if(!sections.length)return;
+ let selected=sections[0];
+ // Entries are delivered after browser layout; no synchronous geometry read.
+ for(const section of sections){const entry=__spyIOEntries2168.get(section);if(entry?.isIntersecting)selected=section;}
+ if(__spyAtBottom2168)selected=sections[sections.length-1];
+ // The observation band is 290px high; normal category gaps are smaller.
+ // No intersecting category means the hero is in view (or the list is empty).
+ setScrollSpyCategory(selected.dataset.category);
+}
+function bindLiquidSpy2168(){
+ disposeLiquidSpy2168();if(!spyLiquidV2167()||state.filter!=="all"||state.query.trim())return;
+ const sections=$$("#content .section[data-category]").filter(s=>s.dataset.category);if(!sections.length)return;
+ __spyIOSections2168=sections;
+ const height=window.innerHeight,marker=Math.min(height*.34,290);
+ __spyIO2168=new IntersectionObserver(entries=>{for(const entry of entries)__spyIOEntries2168.set(entry.target,entry);selectLiquidSpy2168()},{rootMargin:`0px 0px -${Math.max(0,height-marker)}px 0px`,threshold:0});
+ sections.forEach(s=>__spyIO2168.observe(s));
+ const footer=document.querySelector('.footer');if(footer){__spyBottomIO2168=new IntersectionObserver(entries=>{const e=entries[entries.length-1];__spyAtBottom2168=!!e?.isIntersecting&&e.intersectionRatio>=.99;selectLiquidSpy2168()},{threshold:[0,.99,1]});__spyBottomIO2168.observe(footer);}
 }
 function invalidateSpySectionsV2136(){__spySectionsV2136=null;__spyOffsetsV2155=null}
 function invalidateSpyGeometryV2155(){__spyOffsetsV2155=null}
@@ -10907,6 +10957,17 @@ function setScrollSpyCategory(cat){
     if(!spyLiquidV2167()||__sidebarFollowDirtyV2166){__sidebarFollowDirtyV2166=false;revealSidebarCategory(previous);}return;
   }
   let selected=null;
+  if(spyLiquidV2167()){
+    selected=$$(".nav-btn").find(btn=>btn.dataset.filter===cat)||null;
+    if(previous&&previous!==selected)previous.classList.remove("scroll-active");
+    if(selected&&!selected.classList.contains("scroll-active"))selected.classList.add("scroll-active");
+    if(document.body.classList.contains("scroll-spy-active")!==!!selected)document.body.classList.toggle("scroll-spy-active",!!selected);
+    __lastSidebarAutoButton=selected;__lastSidebarAutoCategory=selected?cat:"";
+    __sidebarFollowDirtyV2166=false;
+    // Reveal on a later frame, after browser has applied the class changes.
+    if(selected){const target=selected;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(target===__lastSidebarAutoButton&&target.isConnected)revealSidebarCategory(target)}));}
+    return;
+  }
   $$(".nav-btn").forEach(btn=>{
     const on=btn.dataset.filter===cat;
     btn.classList.toggle("scroll-active",on);
@@ -10925,6 +10986,7 @@ function setScrollSpyCategory(cat){
 }
 function updateSectionSpyByScroll(){
   if(state.filter!=="all"||state.query.trim()){clearSectionSpy();return}
+  if(spyLiquidV2167()&&typeof IntersectionObserver==="function"){if(!__spyIO2168)bindLiquidSpy2168();return;}
   if(!__spySectionsV2136){__spySectionsV2136=$$("#content .section[data-category]").filter(s=>s.dataset.category);observeSpySectionsV2166(__spySectionsV2136);}
   const sections=__spySectionsV2136;
   if(!sections.length){clearSectionSpy();return}
@@ -10958,11 +11020,13 @@ function scheduleSectionSpy(){
     if(!__sectionSpyBound){
       __sectionSpyBound=true;
       window.addEventListener('scroll',()=>{
+        if(spyLiquidV2167()&&typeof IntersectionObserver==='function')return;
         if(__sectionSpyRAF)return;
         __sectionSpyRAF=requestAnimationFrame(()=>{__sectionSpyRAF=0;updateSectionSpyByScroll()});
       },{passive:true});
-      window.addEventListener('resize',()=>{invalidateSpyGeometryV2155();updateSectionSpyByScroll()},{passive:true});
+      window.addEventListener('resize',()=>{invalidateSpyGeometryV2155();if(spyLiquidV2167()&&typeof IntersectionObserver==='function')bindLiquidSpy2168();else updateSectionSpyByScroll()},{passive:true});
     }
+    if(spyLiquidV2167()&&typeof IntersectionObserver==="function")bindLiquidSpy2168();
     updateSectionSpyByScroll();
   },50);
 }
@@ -12959,22 +13023,73 @@ let __fxCompactThresholdV171=300;
 function refreshCompactThresholdV171(){
   const hero=$("#hero");
   if(hero)__fxCompactThresholdV171=Math.max(180,hero.offsetTop+hero.offsetHeight-72);
+  if(typeof refreshLiquidControlMarker2168==='function'&&document.documentElement.dataset.theme==='liquid')refreshLiquidControlMarker2168();
 }
 function getCompactThresholdV171(){return __fxCompactThresholdV171}
 refreshCompactThresholdV171();
 window.addEventListener("resize",()=>requestAnimationFrame(refreshCompactThresholdV171),{passive:true});
 
 let __fxScrollRAF=0;
+let __liquidScrolling2168=false,__liquidHover2168=null,__liquidQuiet2168=new Set();
+const liquidScrollActive2168=()=>__liquidScrolling2168&&spyLiquidV2167();
+function quietLiquidNode2168(node){if(!node||__liquidQuiet2168.has(node))return;node.classList.add('fx-liquid-scroll-quiet');__liquidQuiet2168.add(node);}
+function clearLiquidQuiet2168(){for(const node of __liquidQuiet2168)node.classList.remove('fx-liquid-scroll-quiet');__liquidQuiet2168.clear();}
+function setLiquidScrolling2168(on){
+ if(__liquidScrolling2168===on)return;__liquidScrolling2168=on;
+ if(on){quietLiquidNode2168(__liquidHover2168);for(const node of document.querySelectorAll('.tool-btn,.compact-action'))quietLiquidNode2168(node);}
+ else clearLiquidQuiet2168();
+ document.dispatchEvent(new Event('fxnav-liquid-scroll-state'));
+}
+document.addEventListener('pointerover',e=>{if(!spyLiquidV2167())return;const node=e.target.closest?.('.card,.nav-btn');if(node){__liquidHover2168=node;if(liquidScrollActive2168())quietLiquidNode2168(node);}}, {passive:true});
+document.addEventListener('pointerout',e=>{if(!spyLiquidV2167())return;const node=e.target.closest?.('.card,.nav-btn');if(!node||node.contains(e.relatedTarget))return;if(__liquidHover2168===node)__liquidHover2168=null;if(!liquidScrollActive2168()&&__liquidQuiet2168.delete(node))node.classList.remove('fx-liquid-scroll-quiet');},{passive:true});
+new MutationObserver(()=>{if(!spyLiquidV2167())setLiquidScrolling2168(false);else document.documentElement.classList.remove('is-scrolling');}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 let __fxScrollIdleTimer=0;
 let __fxScrollIdleDeadlineV2136=0;
 function settleWindowScrollV2136(){
   const remaining=__fxScrollIdleDeadlineV2136-performance.now();
   if(remaining>0){__fxScrollIdleTimer=setTimeout(settleWindowScrollV2136,remaining);return}
-  __fxScrollIdleTimer=0;document.documentElement.classList.remove("is-scrolling");
+  __fxScrollIdleTimer=0;if(__liquidScrolling2168)setLiquidScrolling2168(false);document.documentElement.classList.remove("is-scrolling");
 }
 let __fxToTopVisible=false;
-
+let __liquidControlsIO2168=null;
+function refreshLiquidControlMarker2168(){
+ const marker=document.getElementById('fx-liquid-compact-marker');
+ if(marker)marker.style.top=`min(${getCompactThresholdV171()}px, calc(100% - 1px))`;
+}
+function disposeLiquidControls2168(){
+ __liquidControlsIO2168?.disconnect();__liquidControlsIO2168=null;
+ document.getElementById('fx-liquid-top-marker')?.remove();document.getElementById('fx-liquid-compact-marker')?.remove();
+}
+function bindLiquidControls2168(){
+ disposeLiquidControls2168();if(!spyLiquidV2167()||typeof IntersectionObserver!=='function')return;
+ const app=document.querySelector('.app');if(!app)return;
+ const markers=[['fx-liquid-top-marker',500],['fx-liquid-compact-marker',getCompactThresholdV171()]].map(([id,y])=>{
+   const el=document.createElement('span');el.id=id;el.setAttribute('aria-hidden','true');el.style.cssText=`position:absolute;left:1px;top:min(${y}px, calc(100% - 1px));width:1px;height:1px;opacity:0;pointer-events:none;`;app.appendChild(el);return el;
+ });
+ // Expanded observation area includes markers below the viewport; an exit at the top
+ // changes their state even when the user jumps directly across the threshold.
+ __liquidControlsIO2168=new IntersectionObserver(entries=>{
+   if(!spyLiquidV2167())return;
+   for(const e of entries){const show=e.boundingClientRect.bottom<=(e.rootBounds?.top??0);
+     if(e.target.id==='fx-liquid-top-marker'){
+       if(show!==__fxToTopVisible){__fxToTopVisible=show;toTop.classList.toggle('show',show);}
+     }else{const bar=$('#compactBar');if(bar){if(bar.classList.contains('show')!==show)bar.classList.toggle('show',show);const hidden=String(!show);if(bar.getAttribute('aria-hidden')!==hidden)bar.setAttribute('aria-hidden',hidden);}}
+   }
+ },{rootMargin:'0px 0px 100000px 0px',threshold:0});
+ markers.forEach(el=>__liquidControlsIO2168.observe(el));
+}
+bindLiquidControls2168();
+new MutationObserver(bindLiquidControls2168).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 function handleWindowScroll(){
+  if(spyLiquidV2167()&&__liquidControlsIO2168){
+    // No synchronous scrollY/layout reads on the liquid hot path.
+    __fxScrollIdleDeadlineV2136=performance.now()+140;
+    if(!__fxScrollIdleTimer)__fxScrollIdleTimer=setTimeout(settleWindowScrollV2136,140);
+    if(!liquidScrollActive2168()){
+      setLiquidScrolling2168(true);const menu=$('#categoryContext');if(menu?.classList.contains('show'))closeCategoryContext();
+    }
+    return;
+  }
   if(__fxScrollRAF)return;
   __fxScrollRAF=requestAnimationFrame(()=>{
     __fxScrollRAF=0;
@@ -12996,7 +13111,8 @@ function handleWindowScroll(){
     const menu=$("#categoryContext");
     if(menu?.classList.contains("show"))closeCategoryContext();
 
-    if(!document.documentElement.classList.contains("is-scrolling")){
+    if(spyLiquidV2167())setLiquidScrolling2168(true);
+    else if(!document.documentElement.classList.contains("is-scrolling")){
       document.documentElement.classList.add("is-scrolling");
     }
 
@@ -13036,13 +13152,13 @@ document.addEventListener("keydown",e=>{
 let __cardGlowRAF=0,__cardGlowTarget=null,__cardGlowClientX=0,__cardGlowClientY=0;
 if(window.matchMedia?.("(hover:hover) and (pointer:fine)").matches){
   $("#content").addEventListener("pointermove",e=>{
-    if(state.sortMode||document.body.classList.contains("sort-drag-active")||(spyLiquidV2167()&&document.documentElement.classList.contains("is-scrolling")))return;
+    if(state.sortMode||document.body.classList.contains("sort-drag-active")||liquidScrollActive2168())return;
     const card=e.target.closest(".card");if(!card)return;
     __cardGlowTarget=card;__cardGlowClientX=e.clientX;__cardGlowClientY=e.clientY;
     if(__cardGlowRAF)return;
     __cardGlowRAF=requestAnimationFrame(()=>{
       __cardGlowRAF=0;
-      const target=__cardGlowTarget;if(!target||state.sortMode||!target.isConnected||(spyLiquidV2167()&&document.documentElement.classList.contains("is-scrolling")))return;
+      const target=__cardGlowTarget;if(!target||state.sortMode||!target.isConnected||liquidScrollActive2168())return;
       const r=target.getBoundingClientRect();
       const x=((__cardGlowClientX-r.left)/r.width*100).toFixed(1)+"%";
       const y=((__cardGlowClientY-r.top)/r.height*100).toFixed(1)+"%";
@@ -16038,6 +16154,7 @@ updateAccessUIV178();
   const list=document.getElementById("sidebarCategories");
   if(!list)return;
   function mark(){
+    if(document.documentElement.dataset.theme==='liquid')return; // liquid sidebar uses normal native hover; no body-wide invalidation
     document.body.classList.add("sidebar-is-scrolling");
     clearTimeout(settle);
     settle=setTimeout(()=>document.body.classList.remove("sidebar-is-scrolling"),150);
@@ -16920,7 +17037,8 @@ html[data-theme="liquid"] body .card.glass::after{display:none!important;content
   box-shadow:0 9px 19px rgba(3,15,25,.17),inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(1,7,15,.13)!important;
  }
 }
-html.is-scrolling[data-theme="liquid"] body .card.glass:hover{transform:none!important;}
+html.is-scrolling[data-theme="liquid"] body .card.glass:hover,
+html[data-theme="liquid"] .card.glass.fx-liquid-scroll-quiet:hover{transform:none!important;}
 html[data-theme="liquid"] body :is(.card-title,.section-title){color:#fcfdff!important;text-shadow:0 1px 2px rgba(0,0,0,.22)!important;}
 /* Category heading and count: improve contrast on both light and dark wallpaper areas. */
 html[data-theme="liquid"] body .section-heading-line h2{color:#fbfdff!important;text-shadow:0 1px 3px rgba(6,14,25,.40)!important;}
@@ -19083,7 +19201,8 @@ html[data-theme] body .home-layout #hero .hero-primary .search-wrap .search-pane
 html[data-theme="liquid"].fx-card-frost-canvas-v2026 #fx-frost-document-mask,html[data-theme="liquid"].fx-card-frost-canvas-v2026 #fx-card-frost-plane-v2026{display:block;}
 html[data-theme="liquid"].fx-card-frost-canvas-v2026 #content .section{content-visibility:visible!important;contain-intrinsic-size:none!important;}
 html[data-theme="liquid"].fx-card-frost-canvas-v2026 #content.fx-frost-cull-v2164 .section{content-visibility:auto!important;contain-intrinsic-size:auto var(--fx-section-height,260px)!important;overflow-clip-margin:24px;}
-html[data-theme="liquid"].fx-card-frost-canvas-v2026.is-scrolling #content .card.glass:hover{transition-property:box-shadow,background!important;}
+html[data-theme="liquid"].fx-card-frost-canvas-v2026.is-scrolling #content .card.glass:hover,
+html[data-theme="liquid"].fx-card-frost-canvas-v2026 #content .card.glass.fx-liquid-scroll-quiet:hover{transition-property:box-shadow,background!important;}
 
 html[data-theme="liquid"].fx-card-frost-canvas-v2026 body>.app{position:relative;z-index:1;}
 /* V21.66: one stationary compositor wallpaper, rather than a fixed
@@ -19178,7 +19297,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
         return {card,p:r.width&&r.height?rectPath(r.left-origin.left-dx,r.top-origin.top-dy,r.width,r.height):''};
       });for(let i=0;i<sections.length;i++)sections[i].style.setProperty('--fx-section-height',sizes[i]+'px');if(!sorting&&!document.body.classList.contains('sort-mode'))area.classList.add('fx-frost-cull-v2164');sectionDirty=false;movingCards=new Set([...movingCards].filter(c=>area.contains(c)));
     }
-    const motion=!root.classList.contains('is-scrolling')&&!document.body.classList.contains('sort-mode');
+    const motion=!liquidScrollActive2168()&&!document.body.classList.contains('sort-mode');
     writeMask(slots.map(s=>{if(!motion||!movingCards.has(s.card))return s.p;const r=s.card.getBoundingClientRect();return rectPath(r.left-origin.left,r.top-origin.top,r.width,r.height)}).join(' '));
     if(motion&&performance.now()<hoverUntil)scheduleDraw();
     else{hoverUntil=0;hoverGroups.clear();for(const c of movingCards)if(!motion||!c.matches(':hover'))movingCards.delete(c);}
@@ -19258,28 +19377,28 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
 
   // Only transitions between cards animate the one displaced rectangle.
   function followHover(){
-    if(!enabled()||!ready||root.classList.contains('is-scrolling')||document.body.classList.contains('sort-mode'))return;
+    if(!enabled()||!ready||liquidScrollActive2168()||document.body.classList.contains('sort-mode'))return;
     hoverUntil=performance.now()+240;
     scheduleDraw();
   }
   area.addEventListener('pointerover',e=>{
     const card=e.target.closest?.('.card.glass');
     const from=e.relatedTarget?.closest?.('.card.glass');
-    if(!card||card===from||root.classList.contains('is-scrolling')||!enabled())return;
+    if(!card||card===from||liquidScrollActive2168()||!enabled())return;
     hovered=card;movingCards.add(card);const group=sectionOf(card);if(group&&enabled()&&!document.body.classList.contains('sort-mode'))hoverGroups.add(group);followHover();
   },{passive:true});
   area.addEventListener('pointerout',e=>{
     const card=e.target.closest?.('.card.glass');
     const to=e.relatedTarget?.closest?.('.card.glass');
-    if(!card||card===to||root.classList.contains('is-scrolling')||!enabled())return;
+    if(!card||card===to||liquidScrollActive2168()||!enabled())return;
     if(hovered===card)hovered=null;movingCards.add(card);
     const group=sectionOf(card);if(group&&enabled()&&!document.body.classList.contains('sort-mode'))hoverGroups.add(group);
     followHover();
   },{passive:true});
   let lastMode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;
   const opticalKey=()=>['--liquid-bg-image','--lg-card-blur'].map(k=>root.style.getPropertyValue(k)).join('|');
-  let lastOptical=opticalKey(),lastScroll=root.classList.contains('is-scrolling');
-  new MutationObserver(records=>{const scrolling=root.classList.contains('is-scrolling');if(root.dataset.theme!=='liquid'){lastScroll=scrolling;const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;lastMode=mode;if(ready||root.classList.contains('fx-card-frost-canvas-v2026'))disable();return;}if(scrolling!==lastScroll){lastScroll=scrolling;if(scrolling){if(movingCards.size||hoverUntil){movingCards.clear();hoverUntil=0;lastPath="";scheduleDraw();}}else{const c=area.querySelector('.card.glass:hover');if(c){movingCards.add(c);followHover();}}}const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;const changed=mode!==lastMode;lastMode=mode;const optical=opticalKey(),opticalChanged=optical!==lastOptical;lastOptical=optical;if(changed){markGeometry();scheduleRebuild();}else if(enabled()&&opticalChanged)scheduleRebuild();}).observe(root,{attributes:true,attributeFilter:['data-theme','class','style','data-liquid-clear']});
+  let lastOptical=opticalKey(),lastScroll=liquidScrollActive2168();
+  const onFrostState2168=()=>{const scrolling=liquidScrollActive2168();if(root.dataset.theme!=='liquid'){lastScroll=scrolling;const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;lastMode=mode;if(ready||root.classList.contains('fx-card-frost-canvas-v2026'))disable();return;}if(scrolling!==lastScroll){lastScroll=scrolling;if(scrolling){if(movingCards.size||hoverUntil){movingCards.clear();hoverUntil=0;lastPath="";scheduleDraw();}}else{const c=area.querySelector('.card.glass:hover');if(c){movingCards.add(c);followHover();}}}const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;const changed=mode!==lastMode;lastMode=mode;const optical=opticalKey(),opticalChanged=optical!==lastOptical;lastOptical=optical;if(changed){markGeometry();scheduleRebuild();}else if(enabled()&&opticalChanged)scheduleRebuild();};new MutationObserver(onFrostState2168).observe(root,{attributes:true,attributeFilter:['data-theme','class','style','data-liquid-clear']});document.addEventListener('fxnav-liquid-scroll-state',onFrostState2168);
   const affectsCards=node=>node.nodeType===1&&(
     node.matches('.card.glass,.section,.sort-placeholder')||!!node.querySelector('.card.glass,.section,.sort-placeholder')
   );
@@ -19467,7 +19586,7 @@ html[data-theme="frosted"] body :is(.btn.primary,.fx-dialog-btn.primary,.site-ed
 html[data-theme="frosted"] #fx-theme-picker-v2108{--tp-bg:#1c1d22;--tp-edge:#33353d;--tp-text:#f1f1f4;--tp-muted:#a1a4ae;--tp-selected:#34334d;--tp-accent:#a3a3ff}
 </style>
 <script src="/assets/studio-v2100/backup.js?v=2149" defer></script>
-<script src="/assets/studio-v2100/baozi.js?v=2149" defer></script>
+<script src="/assets/studio-v2100/baozi.js?v=2168" defer></script>
 
 <style id="v2138-admin-theme-sync">
 /* V21.49: editorial palette across management and authentication only.
