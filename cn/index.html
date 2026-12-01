@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.68</title>
+<title>私人导航工具箱 · V21.69</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.68",build:"V21.68",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.69",build:"V21.69",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -4021,8 +4021,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.68-20261201">
-<meta name="x-app-version" content="21.68">
+<meta name="x-build" content="V21.69-20261201">
+<meta name="x-app-version" content="21.69">
 
 <style data-module="style-03.css">
 :root{
@@ -8911,7 +8911,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.68</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.69</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9071,7 +9071,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.68 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.69 版本</div>
   </main>
 </div>
 
@@ -9143,11 +9143,14 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 </div>
 
 <div class="backdrop" id="backdrop"></div>
-<aside class="drawer" id="drawer">
+<aside class="drawer" id="drawer" aria-labelledby="managerHeading">
   <div class="drawer-head">
     <div class="drawer-head-row">
-      <div class="drawer-title"><h2>管理导航</h2></div>
-      <button type="button" class="btn icon" id="closeDrawer">×</button>
+      <div class="drawer-title mgr69-heading">
+        <span class="mgr69-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M3.5 9h17M10 9v11.5M7 6.3h.1M10 6.3h.1"/></svg></span>
+        <div class="mgr69-heading-copy"><h2 id="managerHeading">导航管理</h2><p>WEBSITES · CATEGORIES · DATA CENTER</p></div>
+      </div>
+      <button type="button" class="btn icon" id="closeDrawer" aria-label="关闭导航管理">×</button>
     </div>
   </div>
   <div class="drawer-body">
@@ -14231,7 +14234,7 @@ updateAccessUIV178();
     const tabs=[...document.querySelectorAll(".manager-tab")];
     if(!tabs.some(x=>x.dataset.tab===tab))tab="overview";
     STORE.set(MGR_TAB_KEY,tab);
-    tabs.forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+    tabs.forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
     document.querySelectorAll(".manager-panel").forEach(p=>p.classList.toggle("active",p.dataset.panel===tab));
     const body=document.querySelector("#drawer .drawer-body");
     if(body)body.scrollTop=0;
@@ -14244,18 +14247,7 @@ updateAccessUIV178();
   window.setManagerTabV18=setTab;
 
   function updateManagerBadges(){
-    const values={
-      sites:allSites().length,
-      categories:allCategories().length,
-      recycle:state.hiddenSites.size
-    };
-    for(const [tab,val] of Object.entries(values)){
-      const b=document.querySelector(`.manager-tab[data-tab="${tab}"] .manager-tab-badge`);
-      if(b)b.textContent=val;
-    }
-    const d=document.querySelector('.manager-tab[data-tab="duplicates"] .manager-tab-badge');
     const duplicateCount=typeof duplicateGroupsV18==="function"?duplicateGroupsV18().length:document.querySelectorAll("#duplicateList .duplicate-group").length;
-    if(d){d.textContent=String(duplicateCount);d.title="当前未忽略的疑似重复分组；无需先点击扫描即可统计";}
     const metric=document.querySelector("#managerMetrics .metric-card.dup strong");if(metric)metric.textContent=String(duplicateCount);
     const panelCount=document.getElementById("duplicateCount");if(panelCount)panelCount.textContent=`${duplicateCount} 组`;
     window.__fxnavDuplicateStatsV18=()=>({scanned:true,count:duplicateGroupsV18().length,ignored:state.duplicateIgnoreKeys.size});
@@ -14278,12 +14270,14 @@ updateAccessUIV178();
     const tabs=document.createElement("div");
     tabs.id="managerTabs";
     tabs.className="manager-tabs";
+    tabs.setAttribute("role","group");
+    tabs.setAttribute("aria-label","导航管理页面");
     tabs.innerHTML=`
       <button class="manager-tab" type="button" data-tab="overview">概览</button>
-      <button class="manager-tab" type="button" data-tab="sites">网站 <span class="manager-tab-badge">0</span></button>
-      <button class="manager-tab" type="button" data-tab="categories">分类 <span class="manager-tab-badge">0</span></button>
-      <button class="manager-tab" type="button" data-tab="duplicates">重复检测 <span class="manager-tab-badge">·</span></button>
-      <button class="manager-tab" type="button" data-tab="recycle">回收站 <span class="manager-tab-badge">0</span></button>
+      <button class="manager-tab" type="button" data-tab="sites">网站</button>
+      <button class="manager-tab" type="button" data-tab="categories">分类</button>
+      <button class="manager-tab" type="button" data-tab="duplicates">重复检测</button>
+      <button class="manager-tab" type="button" data-tab="recycle">回收站</button>
       <button class="manager-tab" type="button" data-tab="data">数据</button>
     `;
     head.append(tabs);
@@ -14789,8 +14783,6 @@ updateAccessUIV178();
     const count=duplicateGroupsV18().length;
     const metric=document.querySelector("#managerMetrics .metric-card.dup strong");
     if(metric){metric.textContent=String(count);metric.title="当前未忽略的疑似重复分组；同域名的不同页面或子服务不一定是重复网站";}
-    const tabBadge=document.querySelector('.manager-tab[data-tab="duplicates"] .manager-tab-badge');
-    if(tabBadge){tabBadge.textContent=String(count);tabBadge.title="当前未忽略的疑似重复分组";}
     const panelCount=document.getElementById("duplicateCount");if(panelCount)panelCount.textContent=`${count} 组`;
     window.__fxnavDuplicateStatsV18=()=>({scanned:true,count:duplicateGroupsV18().length,ignored:state.duplicateIgnoreKeys.size});
     return count;
@@ -19847,10 +19839,21 @@ html[data-theme] body #drawer#drawer#drawer#drawer{
  box-shadow:-10px 0 36px rgba(0,0,0,.16)!important;
  transition:transform .22s cubic-bezier(.2,.75,.25,1),opacity .18s ease,visibility .22s!important;
 }
+/* V21.69: compact header, six equal text-only destinations. */
 html[data-theme] body #drawer#drawer#drawer#drawer .drawer-head{padding:12px 16px 8px!important;}
-html[data-theme] body #drawer#drawer#drawer#drawer .drawer-title h2{font-size:20px!important;}
-html[data-theme] body #drawer#drawer#drawer#drawer .manager-tabs{margin:8px 0 0!important;padding:0!important;border:0!important;background:none!important;gap:4px!important;border-radius:0!important;}
-html[data-theme] body #drawer#drawer#drawer#drawer .manager-tab{height:32px!important;min-height:32px!important;flex:1 0 auto!important;border-radius:7px!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .drawer-head-row{padding:0!important;gap:12px;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr69-heading{display:flex;align-items:center;gap:10px;min-width:0;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr69-heading-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:10px;border:1px solid var(--m54-border);background:var(--mgr-tab-bg,var(--m54-control));color:var(--m54-accent);}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr69-heading-icon svg{width:21px;height:21px;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr69-heading-copy{display:grid;gap:3px;min-width:0;}
+html[data-theme] body #drawer#drawer#drawer#drawer .drawer-title h2{font-size:20px!important;line-height:1.15!important;letter-spacing:-.35px!important;margin:0!important;color:var(--m54-text)!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .mgr69-heading-copy p{margin:0!important;font-size:9px!important;font-weight:600!important;line-height:1.2!important;letter-spacing:.105em!important;color:var(--m54-muted)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-tabs{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));margin:12px 0 0!important;padding:3px!important;border:1px solid var(--m54-border)!important;background:color-mix(in srgb,var(--m54-card) 70%,transparent)!important;gap:3px!important;border-radius:10px!important;overflow:hidden!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-tab{height:32px!important;min-height:32px!important;min-width:0!important;width:100%;padding:0 3px!important;border-radius:7px!important;border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;font-size:12px!important;font-weight:650!important;color:var(--m54-muted)!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-tab:hover{background:var(--mgr-hover,var(--m54-control))!important;color:var(--m54-text)!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-tab.active{background:var(--mgr-tab-bg)!important;color:var(--m54-accent)!important;border-color:var(--mgr-line-strong,var(--m54-border))!important;box-shadow:none!important;}
+html[data-theme] body #drawer#drawer#drawer#drawer .manager-tab:focus-visible{outline:2px solid var(--nav18-focus,var(--accent))!important;outline-offset:-3px!important;}
+
 html[data-theme] body #drawer#drawer#drawer#drawer .drawer-body{padding:12px 16px 12px!important;}
 html[data-theme] body #drawer#drawer#drawer#drawer .manager-site-toolbar{padding:6px!important;gap:6px!important;}
 html[data-theme] body #drawer#drawer#drawer#drawer .mgr54-list-head{margin:8px 0 7px!important;gap:8px!important;}
@@ -19903,8 +19906,10 @@ html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-action-arrow{color:var
  html[data-theme] body #drawer#drawer#drawer#drawer{inset:0!important;width:100vw!important;border:0!important;border-radius:0!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;}
  html[data-theme] body #drawer#drawer#drawer#drawer .drawer-head{padding:12px 12px 8px!important;}
  html[data-theme] body #drawer#drawer#drawer#drawer .drawer-body{padding:10px 12px 16px!important;}
- html[data-theme] body #drawer#drawer#drawer#drawer .manager-tabs{justify-content:flex-start!important;}
- html[data-theme] body #drawer#drawer#drawer#drawer .manager-tab{min-height:38px!important;height:38px!important;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .manager-tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px!important;padding:2px!important;margin-top:10px!important;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .manager-tab{min-height:38px!important;height:38px!important;font-size:11px!important;padding:0 1px!important;}
+ html[data-theme] body #drawer#drawer#drawer#drawer .mgr69-heading-copy p{font-size:8px!important;letter-spacing:.07em!important;}
+
  html[data-theme] body #drawer#drawer#drawer#drawer #managerSiteList .manager-site-row{min-height:55px!important;contain-intrinsic-size:auto 41px!important;}
  html[data-theme] body #drawer#drawer#drawer#drawer .manager-site-actions .mini-btn{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;}
  html[data-theme] body #drawer#drawer#drawer#drawer .mgr55-cloud{padding:12px!important;gap:10px!important;}
