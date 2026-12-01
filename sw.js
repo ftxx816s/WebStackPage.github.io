@@ -1,5 +1,5 @@
-/* Private Navigation Toolbox V21.61 · paginated manager console cache. */
-const SW_VERSION = 'fxnav-shell-v2161-sort-theme';
+/* Private Navigation Toolbox V21.62 · paginated manager console cache. */
+const SW_VERSION = 'fxnav-shell-v2162-liquid-render';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const STATIC_CACHE = `${SW_VERSION}-static`;
 const CORE_STATIC_URLS = [
@@ -39,7 +39,7 @@ async function cacheCoreResource(cache, path) {
 
 // Never activate a new worker with a missing or older application shell.
 // A partial response is not a safe offline fallback.
-const APP_SIGNATURE='version:"21.61",build:"V21.61"';
+const APP_SIGNATURE='version:"21.62",build:"V21.62"';
 async function validatedShell(response, key){
   if(!response||!response.ok||response.type!=='basic')return null;
   const html=await response.clone().text();
@@ -52,12 +52,12 @@ self.addEventListener('install', event => {
     // Both entry documents and the new workspace dependencies must exist before activation.
     for(const path of ['/cn/','/']){
       const response=await boundedFetch(path,20000);
-      if(!await validatedShell(response,path))throw new Error('V21.61 shell unavailable: '+path);
+      if(!await validatedShell(response,path))throw new Error('V21.62 shell unavailable: '+path);
       await shell.put(path,response);
     }
     const statics=await caches.open(STATIC_CACHE);
     const results=await Promise.all(CORE_STATIC_URLS.map(path=>cacheCoreResource(statics,path)));
-    if(results.some(ok=>!ok))throw new Error('V21.61 core assets not fully available');
+    if(results.some(ok=>!ok))throw new Error('V21.62 core assets not fully available');
     await self.skipWaiting();
   })());
 });
