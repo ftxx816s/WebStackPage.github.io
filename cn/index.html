@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.65</title>
+<title>私人导航工具箱 · V21.66</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.65",build:"V21.65",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.66",build:"V21.66",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -844,9 +844,12 @@ body::before{display:none!important;}
     transform:translateY(-1px);
     box-shadow:0 7px 18px rgba(0,0,0,.10)!important;
   }}
-html.is-scrolling .card,
-html.is-scrolling .nav-btn,
-html.is-scrolling .star{
+html.is-scrolling:not([data-theme="liquid"]) .card,
+html.is-scrolling:not([data-theme="liquid"]) .nav-btn,
+html.is-scrolling:not([data-theme="liquid"]) .star,
+html.is-scrolling .card:hover,
+html.is-scrolling .nav-btn:hover,
+html.is-scrolling .card:hover .star{
   transition:none!important;
 }
 html.is-scrolling .card:hover{
@@ -1063,7 +1066,7 @@ html[data-theme="light"] .card:hover .site-name{
 html[data-theme="light"] .card:hover .site-domain{
     color:#6d7c96;
   }}
-html.is-scrolling .card::before{opacity:0!important;}
+html.is-scrolling:not([data-theme="liquid"]) .card::before,html.is-scrolling .card:hover::before{opacity:0!important;}
 html.is-scrolling .card:hover .site-icon,
 html.is-scrolling .card:hover .site-name,
 html.is-scrolling .card:hover .site-domain{
@@ -2339,10 +2342,14 @@ body.auth-locked > .to-top{
 }
 html{scrollbar-gutter:stable;}
 body.ui-overlay-open{overflow:hidden;}
-html.is-scrolling .card,
-html.is-scrolling .card *,
-html.is-scrolling .nav-btn,
-html.is-scrolling .nav-btn *{
+html.is-scrolling:not([data-theme="liquid"]) .card,
+html.is-scrolling:not([data-theme="liquid"]) .card *,
+html.is-scrolling:not([data-theme="liquid"]) .nav-btn,
+html.is-scrolling:not([data-theme="liquid"]) .nav-btn *,
+html.is-scrolling .card:hover,
+html.is-scrolling .card:hover *,
+html.is-scrolling .nav-btn:hover,
+html.is-scrolling .nav-btn:hover *{
   transition:none!important;
   animation:none!important;
 }
@@ -2354,7 +2361,7 @@ html.is-scrolling .card:hover .star{
   transform:none!important;
   box-shadow:none!important;
 }
-html.is-scrolling .site-icon::after{opacity:0!important;}
+html.is-scrolling:not([data-theme="liquid"]) .site-icon::after,html.is-scrolling .card:hover .site-icon::after{opacity:0!important;}
 .backdrop{
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
@@ -3983,8 +3990,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.65-20261201">
-<meta name="x-app-version" content="21.65">
+<meta name="x-build" content="V21.66-20261201">
+<meta name="x-app-version" content="21.66">
 
 <style data-module="style-03.css">
 :root{
@@ -8068,7 +8075,7 @@ html[data-theme="light"] .custom-mini-icon{
 }
 @media  (hover:hover) and (pointer:fine){.card:hover::after{opacity:.62;}
 .card:hover{background-color:color-mix(in srgb,var(--glass) 96%,#8b5cf6 4%)!important;}}
-html.is-scrolling .card::after{opacity:0!important;}
+html.is-scrolling:not([data-theme="liquid"]) .card::after,html.is-scrolling .card:hover::after{opacity:0!important;}
 
 
 
@@ -8872,7 +8879,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.65</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.66</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9032,7 +9039,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.65 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.66 版本</div>
   </main>
 </div>
 
@@ -10837,7 +10844,17 @@ function syncCompactControls(){
 /* ===================== V19.33 左右分类联动（取代旧 IntersectionObserver） ===================== */
 let __sectionSpyTimer=0, __sectionSpyRAF=0, __sectionSpyBound=false;
 let __lastSidebarAutoCategory="", __lastSidebarAutoButton=null;
-let __spySectionsV2136=null, __spyOffsetsV2155=null;
+let __sidebarFollowDirtyV2166=true;
+document.getElementById("sidebarCategories")?.addEventListener("scroll",()=>{__sidebarFollowDirtyV2166=true},{passive:true});
+let __spySectionsV2136=null, __spyOffsetsV2155=null, __spyMaxV2166=0;
+let __spySectionResizeV2166=null, __spyObservedV2166=new Set();
+function observeSpySectionsV2166(sections){
+ if(typeof ResizeObserver!=='function')return;
+ if(!__spySectionResizeV2166)__spySectionResizeV2166=new ResizeObserver(invalidateSpyGeometryV2155);
+ const next=new Set(sections);for(const s of __spyObservedV2166)if(!next.has(s))__spySectionResizeV2166.unobserve(s);
+ for(const s of next)if(!__spyObservedV2166.has(s))__spySectionResizeV2166.observe(s);
+ __spyObservedV2166=next;
+}
 function invalidateSpySectionsV2136(){__spySectionsV2136=null;__spyOffsetsV2155=null}
 function invalidateSpyGeometryV2155(){__spyOffsetsV2155=null}
 if(typeof ResizeObserver==='function'){
@@ -10878,7 +10895,7 @@ function setScrollSpyCategory(cat){
   // Repeated scrolling within one category needs no class writes or nav scan.
   const previous=__lastSidebarAutoButton;
   if(cat===__lastSidebarAutoCategory&&previous?.isConnected&&previous.classList.contains("scroll-active")&&document.body.classList.contains("scroll-spy-active")){
-    revealSidebarCategory(previous);return;
+    if(__sidebarFollowDirtyV2166){__sidebarFollowDirtyV2166=false;revealSidebarCategory(previous);}return;
   }
   let selected=null;
   $$(".nav-btn").forEach(btn=>{
@@ -10889,6 +10906,7 @@ function setScrollSpyCategory(cat){
   document.body.classList.toggle("scroll-spy-active",!!selected);
   __lastSidebarAutoButton=selected;
   if(selected){
+    __sidebarFollowDirtyV2166=false;
     const changed=cat!==__lastSidebarAutoCategory;
     __lastSidebarAutoCategory=cat;
     // Also recover when a highlighted category has drifted outside the visible region.
@@ -10898,22 +10916,22 @@ function setScrollSpyCategory(cat){
 }
 function updateSectionSpyByScroll(){
   if(state.filter!=="all"||state.query.trim()){clearSectionSpy();return}
-  const sections=__spySectionsV2136||(__spySectionsV2136=$$("#content .section[data-category]").filter(s=>s.dataset.category));
+  if(!__spySectionsV2136){__spySectionsV2136=$$("#content .section[data-category]").filter(s=>s.dataset.category);observeSpySectionsV2166(__spySectionsV2136);}
+  const sections=__spySectionsV2136;
   if(!sections.length){clearSectionSpy();return}
   // V19.46: In All Sites, the first category is selected even at the hero/top.
   // Track the section under a stable viewport marker in BOTH scroll directions.
   // The three pinned shortcuts are never moved; only the category pane scrolls.
   const marker=Math.min(window.innerHeight*.34,290);
-  const liquid=document.documentElement.dataset.theme==='liquid';
   const scrollY=window.scrollY;
-  if(liquid&&!__spyOffsetsV2155)__spyOffsetsV2155=sections.map(s=>s.getBoundingClientRect().top+scrollY);
-  const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  if(!__spyOffsetsV2155){__spyOffsetsV2155=sections.map(s=>s.getBoundingClientRect().top+scrollY);__spyMaxV2166=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);}
+  const maxScroll=__spyMaxV2166;
   // Sections are in document order. Binary search preserves the same marker
   // rule while avoiding up to one layout query per category on every frame.
   let low=0,high=sections.length-1;
   while(low<high){
     const mid=Math.ceil((low+high)/2);
-    if((liquid?__spyOffsetsV2155[mid]-scrollY:sections[mid].getBoundingClientRect().top)<=marker)low=mid;
+    if((__spyOffsetsV2155[mid]-scrollY)<=marker)low=mid;
     else high=mid-1;
   }
   let selected=sections[low];
@@ -10933,7 +10951,7 @@ function scheduleSectionSpy(){
         if(__sectionSpyRAF)return;
         __sectionSpyRAF=requestAnimationFrame(()=>{__sectionSpyRAF=0;updateSectionSpyByScroll()});
       },{passive:true});
-      window.addEventListener('resize',updateSectionSpyByScroll,{passive:true});
+      window.addEventListener('resize',()=>{invalidateSpyGeometryV2155();updateSectionSpyByScroll()},{passive:true});
     }
     updateSectionSpyByScroll();
   },50);
@@ -13008,13 +13026,13 @@ document.addEventListener("keydown",e=>{
 let __cardGlowRAF=0,__cardGlowTarget=null,__cardGlowClientX=0,__cardGlowClientY=0;
 if(window.matchMedia?.("(hover:hover) and (pointer:fine)").matches){
   $("#content").addEventListener("pointermove",e=>{
-    if(state.sortMode||document.body.classList.contains("sort-drag-active"))return;
+    if(state.sortMode||document.body.classList.contains("sort-drag-active")||document.documentElement.classList.contains("is-scrolling"))return;
     const card=e.target.closest(".card");if(!card)return;
     __cardGlowTarget=card;__cardGlowClientX=e.clientX;__cardGlowClientY=e.clientY;
     if(__cardGlowRAF)return;
     __cardGlowRAF=requestAnimationFrame(()=>{
       __cardGlowRAF=0;
-      const target=__cardGlowTarget;if(!target||state.sortMode||!target.isConnected)return;
+      const target=__cardGlowTarget;if(!target||state.sortMode||!target.isConnected||document.documentElement.classList.contains("is-scrolling"))return;
       const r=target.getBoundingClientRect();
       const x=((__cardGlowClientX-r.left)/r.width*100).toFixed(1)+"%";
       const y=((__cardGlowClientY-r.top)/r.height*100).toFixed(1)+"%";
@@ -15963,9 +15981,9 @@ updateAccessUIV178();
   const drawWave=()=>{
     const wave=buildWaveLoop();
     const line=$('consoleWaveLineA'),area=$('consoleWaveAreaA');
-    if(line)line.setAttribute('d',wave.line);
-    if(area)area.setAttribute('d',wave.area);
-    ['consoleWaveLineB','consoleWaveAreaB'].forEach(id=>{const el=$(id);if(el)el.setAttribute('d','')});
+    if(line&&line.getAttribute('d')!==wave.line)line.setAttribute('d',wave.line);
+    if(area&&area.getAttribute('d')!==wave.area)area.setAttribute('d',wave.area);
+    ['consoleWaveLineB','consoleWaveAreaB'].forEach(id=>{const el=$(id);if(el&&el.getAttribute('d')!=='')el.setAttribute('d','')});
   };
   const render=()=>{
     const rev=Math.max(0,Number(window.V17?.revision)||0);
@@ -19055,10 +19073,10 @@ html[data-theme] body .home-layout #hero .hero-primary .search-wrap .search-pane
 html[data-theme="liquid"].fx-card-frost-canvas-v2026 #fx-frost-document-mask,html[data-theme="liquid"].fx-card-frost-canvas-v2026 #fx-card-frost-plane-v2026{display:block;}
 html[data-theme="liquid"].fx-card-frost-canvas-v2026 #content .section{content-visibility:visible!important;contain-intrinsic-size:none!important;}
 html[data-theme="liquid"].fx-card-frost-canvas-v2026 #content.fx-frost-cull-v2164 .section{content-visibility:auto!important;contain-intrinsic-size:auto var(--fx-section-height,260px)!important;overflow-clip-margin:24px;}
-html[data-theme="liquid"].fx-card-frost-canvas-v2026.is-scrolling #content .card.glass{transition-property:box-shadow,background!important;}
+html[data-theme="liquid"].fx-card-frost-canvas-v2026.is-scrolling #content .card.glass:hover{transition-property:box-shadow,background!important;}
 
 html[data-theme="liquid"].fx-card-frost-canvas-v2026 body>.app{position:relative;z-index:1;}
-/* V21.65: one stationary compositor wallpaper, rather than a fixed
+/* V21.66: one stationary compositor wallpaper, rather than a fixed
    background painted on the scrolling body. No optical parameters change. */
 @media(min-width:1101px) and (hover:hover) and (pointer:fine){
  html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback):not(.theme-booting):not(.liquid-wallpaper-pending) body{background-image:none!important;}
@@ -19072,12 +19090,14 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
 html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) body #content .card.glass:hover{
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
+
+html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(.fx-glass-fallback) body #sidebar.sidebar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:linear-gradient(rgba(255,255,255,.075),rgba(255,255,255,.075)),linear-gradient(rgba(0,0,0,var(--lg-card-alpha,.169)),rgba(0,0,0,var(--lg-card-alpha,.169))),var(--fx-sidebar-frost-v2166) var(--fx-sidebar-pos-v2166) / var(--fx-sidebar-size-v2166) no-repeat!important;}
 </style>
 
 <script id="v2027-glass-card-renderer">
 (()=>{
   'use strict';
-  // V21.65: cache the exact V20.27 blur texture. The document-space
+  // V21.66: cache the exact V20.27 blur texture. The document-space
   // compositor clip scrolls with the cards; no per-scroll canvas redraw.
   const root=document.documentElement;
   const area=document.getElementById('content');
@@ -19119,36 +19139,18 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
   function invalidateSection(section){markGeometry();}
   function disable(){
     if(!ready&&!root.classList.contains('fx-card-frost-canvas-v2026')&&!canvas.width)return;
-    ready=false;area.classList.remove('fx-frost-cull-v2164');root.classList.remove('fx-card-frost-canvas-v2026');
+    sidebarGeneration++;root.classList.remove('fx-sidebar-cache-v2166');if(sidebarBitmap)URL.revokeObjectURL(sidebarBitmap);sidebarBitmap='';const side=document.getElementById('sidebar');for(const key of ['--fx-sidebar-frost-v2166','--fx-sidebar-size-v2166','--fx-sidebar-pos-v2166'])side?.style.removeProperty(key);ready=false;area.classList.remove('fx-frost-cull-v2164');root.classList.remove('fx-card-frost-canvas-v2026');
     hoverGroups.clear();hovered=null;hoverUntil=0;markGeometry();
     if(canvas.width&&canvas.height)ctx.clearRect(0,0,canvas.width,canvas.height);
-    canvas.style.display='none';mask.style.maskImage='none';mask.style.clipPath='';mask.style.height='0';lastPath='';maskW=maskH=0;slots=[];movingCards.clear();canvas.width=0;canvas.height=0;blurred=null;
+    canvas.style.display='none';mask.style.maskImage='none';mask.style.clipPath='';mask.style.height='0';lastPath='';slots=[];movingCards.clear();canvas.width=0;canvas.height=0;blurred=null;
   }
   // Static document-coordinate mask; browser scrolls it with the page.
   // The fixed blurred texture is painted only when wallpaper/size/blur changes.
   let slots=[],lastPath='',movingCards=new Set();
   function rectPath(x,y,w,h){const n=v=>Math.round(v*100)/100;x=n(x);y=n(y);w=n(w);h=n(h);const r=Math.min(18,w/2,h/2),R=x+w,B=y+h;return `M${x+r} ${y}H${R-r}A${r} ${r} 0 0 1 ${R} ${y+r}V${B-r}A${r} ${r} 0 0 1 ${R-r} ${B}H${x+r}A${r} ${r} 0 0 1 ${x} ${B-r}V${y+r}A${r} ${r} 0 0 1 ${x+r} ${y}Z`;}
-  // V21.65: compositor alpha mask from document-space geometry. The mask
-  // moves natively with the document; the cached wallpaper stays stationary.
-  // Bound the mask to actual app geometry (not its own scroll overflow).
-  const alphaMaskRequested=new URLSearchParams(location.search).get('glassEngine')==='alpha';
-  const alphaMaskSupported=alphaMaskRequested&&CSS.supports('mask-image','url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22/%3E")');
-  let maskW=0,maskH=0;
-  function writeMask(path){
-    if(!alphaMaskSupported){if(path!==lastPath){mask.style.clipPath=`path('${path||'M0 0Z'}')`;lastPath=path;}return;}
-    const origin=mask.getBoundingClientRect();
-    const w=Math.max(1,document.documentElement.clientWidth);
-    const h=Math.max(1,Math.ceil((app||area).getBoundingClientRect().bottom-origin.top));
-    if(path===lastPath&&w===maskW&&h===maskH)return;
-    lastPath=path;maskW=w;maskH=h;
-    // Keep very large collections on the previous vector path implementation.
-    // SVG masks are bounded to avoid oversized compositor surfaces.
-    if(!alphaMaskSupported||h>16000||w*h>24000000){
-      mask.dataset.engine='vector';mask.style.maskImage='none';mask.style.height='0';mask.style.clipPath=`path('${path||'M0 0Z'}')`;return;
-    }
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path fill="white" d="${path||'M0 0Z'}"/></svg>`;
-    mask.dataset.engine='alpha';mask.style.clipPath='none';mask.style.height=h+'px';mask.style.maskImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`;mask.style.maskSize=`${w}px ${h}px`;mask.style.maskRepeat='no-repeat';mask.style.maskPosition='0 0';
-  }
+  // Document-space vector clip: no per-scroll canvas refresh and no full-page raster mask.
+  let sidebarBitmap='',sidebarGeneration=0;
+  function writeMask(path){if(path!==lastPath){mask.style.clipPath=`path('${path||'M0 0Z'}')`;lastPath=path;}}
   function draw(){
     redrawPending=false;if(!enabled()||!ready||!blurred){if(ready)disable();return;}
     if(innerWidth!==width||innerHeight!==height){scheduleRebuild();return;}
@@ -19173,9 +19175,11 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
   }
   function scheduleDraw(){
     if(!ready||!enabled()||document.hidden)return;
+    if(!sectionDirty&&!movingCards.size&&!hoverUntil&&lastPath&&root.classList.contains('fx-card-frost-canvas-v2026'))return;
     if(!redrawPending){redrawPending=true;requestAnimationFrame(draw);}
   }
   function blurWallpaper(){
+    root.classList.remove('fx-sidebar-cache-v2166');sidebarGeneration++;
     if(!enabled()||!image||!image.complete||!image.naturalWidth){disable();return;}
     const vw=window.innerWidth,vh=window.innerHeight,dpr=Math.min(1.5,window.devicePixelRatio||1);
     if(vw<1||vh<1)return;
@@ -19195,6 +19199,9 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
     canvas.width=scratch.width;canvas.height=scratch.height;
     canvas.style.width=vw+'px';canvas.style.height=vh+'px';ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(scratch,0,0);
     ready=true;markGeometry();scheduleDraw();
+    const token=++sidebarGeneration;
+    const side=document.getElementById('sidebar');
+    if(side){scratch.toBlob(blob=>{if(!blob||token!==sidebarGeneration||!enabled())return;const url=URL.createObjectURL(blob);const pre=new Image();pre.onload=()=>{if(token!==sidebarGeneration||!enabled()){URL.revokeObjectURL(url);return;}const old=sidebarBitmap;sidebarBitmap=url;const r=side.getBoundingClientRect();const cs=getComputedStyle(side);const x=r.left+(parseFloat(cs.borderLeftWidth)||0),y=r.top+(parseFloat(cs.borderTopWidth)||0);side.style.setProperty('--fx-sidebar-frost-v2166',`url("${url}")`);side.style.setProperty('--fx-sidebar-size-v2166',`${vw}px ${vh}px`);side.style.setProperty('--fx-sidebar-pos-v2166',`${-x}px ${-y}px`);root.classList.add('fx-sidebar-cache-v2166');if(old)URL.revokeObjectURL(old);};pre.onerror=()=>URL.revokeObjectURL(url);pre.src=url;},'image/png');}
   }
   function scheduleRebuild(){
     if(rebuildPending)return;
@@ -19206,6 +19213,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
     const url=getSource();
     if(!url){disable();source='';image=null;return;}
     if(url!==source){
+      sidebarGeneration++;root.classList.remove('fx-sidebar-cache-v2166');
       source=url;image=null;blurred=null;ready=false;
       root.classList.remove('fx-card-frost-canvas-v2026');
       const token=++loadVersion;
@@ -19230,7 +19238,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleRebuild();});
   if(typeof ResizeObserver==='function'){
     const observer=new ResizeObserver(()=>{markGeometry(false);scheduleDraw();});
-    observer.observe(area);if(app&&alphaMaskSupported)observer.observe(app);
+    observer.observe(area);
     const home=document.querySelector('.home-layout');if(home)observer.observe(home);
   }
   document.fonts?.ready?.then(()=>{markGeometry();scheduleDraw();}).catch(()=>{});
@@ -19261,7 +19269,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) bod
   let lastMode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;
   const opticalKey=()=>['--liquid-bg-image','--lg-card-blur'].map(k=>root.style.getPropertyValue(k)).join('|');
   let lastOptical=opticalKey(),lastScroll=root.classList.contains('is-scrolling');
-  new MutationObserver(records=>{const scrolling=root.classList.contains('is-scrolling');if(scrolling!==lastScroll){lastScroll=scrolling;if(scrolling){movingCards.clear();scheduleDraw();}else{const c=area.querySelector('.card.glass:hover');if(c){movingCards.add(c);followHover();}}}const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;const changed=mode!==lastMode;lastMode=mode;const optical=opticalKey(),opticalChanged=optical!==lastOptical;lastOptical=optical;if(changed){markGeometry();scheduleRebuild();}else if(enabled()&&opticalChanged)scheduleRebuild();}).observe(root,{attributes:true,attributeFilter:['data-theme','class','style','data-liquid-clear']});
+  new MutationObserver(records=>{const scrolling=root.classList.contains('is-scrolling');if(scrolling!==lastScroll){lastScroll=scrolling;if(scrolling){if(movingCards.size||hoverUntil){movingCards.clear();hoverUntil=0;lastPath="";scheduleDraw();}}else{const c=area.querySelector('.card.glass:hover');if(c){movingCards.add(c);followHover();}}}const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;const changed=mode!==lastMode;lastMode=mode;const optical=opticalKey(),opticalChanged=optical!==lastOptical;lastOptical=optical;if(changed){markGeometry();scheduleRebuild();}else if(enabled()&&opticalChanged)scheduleRebuild();}).observe(root,{attributes:true,attributeFilter:['data-theme','class','style','data-liquid-clear']});
   const affectsCards=node=>node.nodeType===1&&(
     node.matches('.card.glass,.section,.sort-placeholder')||!!node.querySelector('.card.glass,.section,.sort-placeholder')
   );
@@ -19866,25 +19874,5 @@ html[data-theme] body #drawer#drawer#drawer .mgr60-tools .manager-category-tools
 html[data-theme="liquid"] body.sort-drag-active .sort-drag-ghost{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;contain:layout paint style!important;}
 </style>
 
-<script id="v2165-glass-perf-diagnostics">
-(()=>{
-  if(new URLSearchParams(location.search).get('glassPerf')!=='1')return;
-  const panel=document.createElement('aside');panel.id='fx-glass-perf-panel';
-  Object.assign(panel.style,{position:'fixed',top:'72px',right:'18px',width:'min(290px,calc(100vw - 36px))',padding:'14px',borderRadius:'12px',background:'#191c24',color:'#fff',border:'1px solid #50566b',zIndex:'2147483646',font:'12px/1.5 system-ui',boxShadow:'0 8px 24px #0005'});
-  const heading=document.createElement('strong');heading.textContent='液态玻璃 · 实机帧间隔测试';
-  const info=document.createElement('div');info.style.cssText='margin:8px 0;white-space:pre-wrap;color:#d8dae2';
-  const btn=document.createElement('button');btn.type='button';btn.textContent='开始记录';btn.style.cssText='padding:7px 12px;border:0;border-radius:6px;background:#6663c6;color:#fff;cursor:pointer';
-  const close=document.createElement('button');close.type='button';close.textContent='关闭';close.style.cssText='margin-left:8px;padding:7px 10px;border:0;border-radius:6px;background:#393e4b;color:#fff;cursor:pointer';
-  panel.append(heading,info,btn,close);document.body.append(panel);
-  let running=false,raf=0,last=0,lastScroll=-Infinity,frames=[],started=0;
-  const engine=()=>document.documentElement.dataset.theme!=='liquid'?'普通主题':document.getElementById('fx-frost-document-mask')?.dataset.engine==='alpha'?'Alpha Mask':'原版 / 兼容路径';
-  const onScroll=()=>{lastScroll=performance.now();if(running&&!raf){last=0;raf=requestAnimationFrame(tick);}};
-  function tick(t){raf=0;if(!running||document.hidden){last=0;return;}if(t-lastScroll>120){last=0;return;}if(last>0&&t>last)frames.push(t-last);last=t;raf=requestAnimationFrame(tick);}
-  function end(){running=false;cancelAnimationFrame(raf);raf=0;window.removeEventListener('scroll',onScroll);btn.textContent='重新记录';const v=frames.slice().sort((a,b)=>a-b);if(!v.length){info.textContent='未采集到连续滚动，请重新开始并滚动页面。';return;}const avg=v.reduce((a,b)=>a+b,0)/v.length;info.textContent=`渲染：${engine()}\n帧间隔均值：${avg.toFixed(2)} ms\nP95：${v[Math.min(v.length-1,Math.floor(v.length*.95))].toFixed(2)} ms\n超过25ms：${v.filter(x=>x>25).length} / ${v.length}\n记录时长：${((performance.now()-started)/1000).toFixed(1)} s\n此为 rAF 采样，不等同于 GPU 实际呈现帧率。`;}
-  btn.onclick=()=>{if(running){end();return;}frames=[];last=0;lastScroll=-Infinity;started=performance.now();running=true;window.addEventListener('scroll',onScroll,{passive:true});info.textContent='连续上下滚动约10秒，再点击结束记录。';btn.textContent='结束记录';};
-  close.onclick=()=>{if(running)end();panel.remove();};
-  info.textContent='只在此测试地址显示。\n点击开始后手动连续滚动。';
-})();
-</script>
 </body>
 </html>
