@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.72</title>
+<title>私人导航工具箱 · V21.74</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.72",build:"V21.72",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.74",build:"V21.74",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -126,8 +126,6 @@ html.theme-booting[data-theme="light"]::after{color:#666a76}
 html.theme-booting *,html.theme-booting *::before,html.theme-booting *::after{transition:none!important}
 /* The Liquid-only wallpaper control is hidden by default, including the first paint. */
 #liquidBgBtn,#compactLiquidBgBtn{display:none!important}
-html:not([data-theme="liquid"]) body .tool-cluster #liquidBgBtn,
-html:not([data-theme="liquid"]) body .compact-actions #compactLiquidBgBtn{display:none!important;visibility:hidden!important;pointer-events:none!important}
 html.theme-booting[data-theme="dark"],html.theme-booting[data-theme="dark"] body{background:#07101d!important;color:#f4f7ff}
 html.theme-booting[data-theme="light"] body{background:#eff0f2!important;color:#1b1c21}
 html.theme-booting[data-theme="neon"],html.theme-booting[data-theme="neon"] body{background:#020713!important;color:#f7f9ff}
@@ -263,7 +261,7 @@ html[data-theme="light"] .sidebar{box-shadow:12px 0 42px rgba(96,111,145,.07);}
 .section-title small{margin-left:5px;color:var(--muted);font-size:12px;font-weight:600;}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;}
 .card{position:relative;display:flex;align-items:center;gap:12px;min-width:0;min-height:78px;padding:14px 15px;border-radius:18px;transition:transform .16s,border-color .16s,box-shadow .16s;}
-.card:hover{transform:translateY(-2px);border-color:rgba(116,135,255,.27);box-shadow:0 17px 42px rgba(0,0,0,.18);}
+.card.fx-card-hover{transform:translateY(-2px);border-color:rgba(116,135,255,.27);box-shadow:0 17px 42px rgba(0,0,0,.18);}
 .site-icon,.custom-mini-icon{position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);background:var(--soft);}
 .site-icon{width:43px;height:43px;flex:0 0 43px;border-radius:14px;}
 .custom-mini-icon{width:37px;height:37px;flex:0 0 37px;border-radius:11px;}
@@ -274,7 +272,7 @@ html[data-theme="light"] .sidebar{box-shadow:12px 0 42px rgba(96,111,145,.07);}
 .site-name{font-size:14px;font-weight:780;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .site-domain{margin-top:5px;color:var(--muted);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .star{position:absolute;right:7px;top:6px;border:0;background:transparent;color:var(--muted);font-size:16px;padding:5px;opacity:0;transition:.15s;}
-.card:hover .star,.star.on{opacity:1;}
+.card.fx-card-hover .star,.star.on{opacity:1;}
 .star.on{color:#f3b33f;}
 .empty{padding:62px 20px;text-align:center;color:var(--muted);border-radius:22px;}
 .footer{text-align:center;color:var(--muted2);font-size:11px;padding:28px 0 4px;}
@@ -364,7 +362,7 @@ html[data-theme="light"] .card.glass{
   background:rgba(255,255,255,.62);
   box-shadow:0 7px 20px rgba(71,88,119,.065);
 }
-.card:hover{
+.card.fx-card-hover{
   transform:translateY(-1px);
   box-shadow:0 12px 27px rgba(0,0,0,.13);
 }
@@ -405,11 +403,6 @@ body{background-attachment:scroll!important;}
   backdrop-filter:blur(9px) saturate(130%);
   -webkit-backdrop-filter:blur(9px) saturate(130%);
 }
-.section{
-  content-visibility:auto;
-  contain-intrinsic-size:320px;
-}
-.card{contain:layout style;}
 .hero,.grid{transform:translateZ(0);}
 html,body{scrollbar-color:rgba(116,135,255,.30) transparent;}
 html::-webkit-scrollbar,body::-webkit-scrollbar{width:7px;}
@@ -427,11 +420,9 @@ html[data-theme="light"] .nav-btn.active{
   background:linear-gradient(90deg,rgba(103,120,255,.12),rgba(164,92,246,.065));
 }
 html.is-scrolling .card,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet,
 html.is-scrolling .nav-btn,
 html[data-theme="liquid"] .nav-btn.fx-liquid-scroll-quiet{transition:none!important;}
-html.is-scrolling .card:hover,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover{transform:none!important;}
+html.is-scrolling .card.fx-card-hover{transform:none!important;}
 @media  (hover:hover){.card{transition:transform .11s ease,border-color .11s ease,box-shadow .11s ease;}}
 .move-preview{
   margin-top:14px;
@@ -493,7 +484,7 @@ body.searching #content{
   transition:opacity .12s ease;
   z-index:3;
 }
-.card:hover .site-icon::after{opacity:.55;}
+.card.fx-card-hover .site-icon::after{opacity:.55;}
 .category-context{
   position:fixed;
   z-index:260;
@@ -843,29 +834,25 @@ body::before{display:none!important;}
 .card{
   contain:layout style;
 }
-@media  (hover:hover){.card:hover{
+@media  (hover:hover){.card.fx-card-hover{
     transform:translateY(-1px);
     box-shadow:0 7px 18px rgba(0,0,0,.10)!important;
   }}
 html.is-scrolling:where(:not([data-theme="liquid"])) .card,
 html.is-scrolling:where(:not([data-theme="liquid"])) .nav-btn,
 html.is-scrolling:where(:not([data-theme="liquid"])) .star,
-html.is-scrolling:where([data-theme="liquid"]) .card:hover,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover,
+html.is-scrolling:where([data-theme="liquid"]) .card.fx-card-hover,
 html.is-scrolling:where([data-theme="liquid"]) .nav-btn:hover,
 html[data-theme="liquid"] .nav-btn.fx-liquid-scroll-quiet:hover,
-html.is-scrolling:where([data-theme="liquid"]) .card:hover .star,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .star{
+html.is-scrolling:where([data-theme="liquid"]) .card.fx-card-hover .star{
   transition:none!important;
 }
-html.is-scrolling .card:hover,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover{
+html.is-scrolling .card.fx-card-hover{
   transform:none!important;
   box-shadow:none!important;
   border-color:var(--line)!important;
 }
-html.is-scrolling .card:hover .star:not(.on),
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .star:not(.on){
+html.is-scrolling .card.fx-card-hover .star:not(.on){
   opacity:0!important;
 }
 html[data-theme="light"] .sidebar{
@@ -942,10 +929,6 @@ html[data-theme="light"] .site-icon.favicon-mode{
     width:45px!important;
     height:45px!important;
     flex-basis:45px!important;
-  }
-.site-icon img{
-    width:29px!important;
-    height:29px!important;
   }}
 .brand{
   gap:10px!important;
@@ -1026,7 +1009,7 @@ html[data-theme="light"] .brand-mark svg{
       box-shadow .18s ease,
       background .17s ease!important;
   }
-.card:hover{
+.card.fx-card-hover{
     transform:translateY(-4px)!important;
     border-color:rgba(116,135,255,.34)!important;
     background:rgba(16,25,43,.78)!important;
@@ -1034,25 +1017,25 @@ html[data-theme="light"] .brand-mark svg{
       0 17px 34px rgba(0,0,0,.16),
       0 0 0 1px rgba(116,135,255,.035) inset!important;
   }
-.card:hover::before{
+.card.fx-card-hover::before{
     opacity:1;
   }
-.card:hover .site-icon{
+.card.fx-card-hover .site-icon{
     transform:translateY(-1px) scale(1.07);
     border-color:rgba(116,135,255,.28)!important;
     box-shadow:
       inset 0 1px 0 rgba(255,255,255,.09),
       0 8px 18px rgba(38,53,102,.18)!important;
   }
-.card:hover .site-name{
+.card.fx-card-hover .site-name{
     transform:translateX(2px);
     color:#fff;
   }
-.card:hover .site-domain{
+.card.fx-card-hover .site-domain{
     transform:translateX(2px);
     color:#aab8d2;
   }
-.card:hover .star{
+.card.fx-card-hover .star{
     opacity:1;
     transform:scale(1.08);
   }}
@@ -1061,27 +1044,23 @@ html[data-theme="light"] .card::before{
     radial-gradient(180px 90px at 16% 14%,rgba(116,135,255,.10),transparent 72%),
     linear-gradient(115deg,rgba(116,135,255,.035),rgba(164,92,246,.02));
 }
-@media  (hover:hover) and (pointer:fine){html[data-theme="light"] .card:hover{
+@media  (hover:hover) and (pointer:fine){html[data-theme="light"] .card.fx-card-hover{
     background:rgba(255,255,255,.96)!important;
     border-color:rgba(98,116,238,.27)!important;
     box-shadow:
       0 17px 34px rgba(72,89,126,.13),
       0 0 0 1px rgba(116,135,255,.025) inset!important;
   }
-html[data-theme="light"] .card:hover .site-name{
+html[data-theme="light"] .card.fx-card-hover .site-name{
     color:#1f2a44;
   }
-html[data-theme="light"] .card:hover .site-domain{
+html[data-theme="light"] .card.fx-card-hover .site-domain{
     color:#6d7c96;
   }}
-html.is-scrolling:where(:not([data-theme="liquid"])) .card::before,html.is-scrolling:where([data-theme="liquid"]) .card:hover::before,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover::before{opacity:0!important;}
-html.is-scrolling .card:hover .site-icon,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .site-icon,
-html.is-scrolling .card:hover .site-name,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .site-name,
-html.is-scrolling .card:hover .site-domain,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .site-domain{
+html.is-scrolling:where(:not([data-theme="liquid"])) .card::before,html.is-scrolling:where([data-theme="liquid"]) .card.fx-card-hover::before{opacity:0!important;}
+html.is-scrolling .card.fx-card-hover .site-icon,
+html.is-scrolling .card.fx-card-hover .site-name,
+html.is-scrolling .card.fx-card-hover .site-domain{
   transform:none!important;
 }
 @media (max-width:980px){.brand-mark{
@@ -1478,7 +1457,7 @@ body.density-compact .site-name{font-size:12.5px!important;}
 body.density-compact .site-domain{display:none;}
 body.density-compact .section-desc{font-size:10px;}
 body.density-compact .star{top:50%!important;transform:translateY(-50%);right:6px!important;}
-body.density-compact .card:hover .star{transform:translateY(-50%) scale(1.06)!important;}
+body.density-compact .card.fx-card-hover .star{transform:translateY(-50%) scale(1.06)!important;}
 .command-backdrop{
   position:fixed;
   inset:0;
@@ -2363,10 +2342,8 @@ html.is-scrolling:where(:not([data-theme="liquid"])) .card,
 html.is-scrolling:where(:not([data-theme="liquid"])) .card *,
 html.is-scrolling:where(:not([data-theme="liquid"])) .nav-btn,
 html.is-scrolling:where(:not([data-theme="liquid"])) .nav-btn *,
-html.is-scrolling:where([data-theme="liquid"]) .card:hover,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover,
-html.is-scrolling:where([data-theme="liquid"]) .card:hover *,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover *,
+html.is-scrolling:where([data-theme="liquid"]) .card.fx-card-hover,
+html.is-scrolling:where([data-theme="liquid"]) .card.fx-card-hover *,
 html.is-scrolling:where([data-theme="liquid"]) .nav-btn:hover,
 html[data-theme="liquid"] .nav-btn.fx-liquid-scroll-quiet:hover,
 html.is-scrolling:where([data-theme="liquid"]) .nav-btn:hover *,
@@ -2374,21 +2351,15 @@ html[data-theme="liquid"] .nav-btn.fx-liquid-scroll-quiet:hover *{
   transition:none!important;
   animation:none!important;
 }
-html.is-scrolling .card:hover,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover,
-html.is-scrolling .card:hover .site-icon,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .site-icon,
-html.is-scrolling .card:hover .site-name,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .site-name,
-html.is-scrolling .card:hover .site-domain,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .site-domain,
-html.is-scrolling .card:hover .star,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .star{
+html.is-scrolling .card.fx-card-hover,
+html.is-scrolling .card.fx-card-hover .site-icon,
+html.is-scrolling .card.fx-card-hover .site-name,
+html.is-scrolling .card.fx-card-hover .site-domain,
+html.is-scrolling .card.fx-card-hover .star{
   transform:none!important;
   box-shadow:none!important;
 }
-html.is-scrolling:where(:not([data-theme="liquid"])) .site-icon::after,html.is-scrolling:where([data-theme="liquid"]) .card:hover .site-icon::after,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover .site-icon::after{opacity:0!important;}
+html.is-scrolling:where(:not([data-theme="liquid"])) .site-icon::after,html.is-scrolling:where([data-theme="liquid"]) .card.fx-card-hover .site-icon::after{opacity:0!important;}
 .backdrop{
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
@@ -2530,7 +2501,6 @@ body.density-compact .star{
   right:4px!important;top:50%!important;transform:translateY(-50%)!important;
   font-size:13px!important;padding:4px!important;
 }
-body.density-compact .card:hover .star{transform:translateY(-50%)!important;}
 body.density-compact .sort-handle{transform:scale(.88);}
 @media (max-width:1600px) and (min-width:1261px){body.density-compact .grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;}}
 @media (max-width:1260px) and (min-width:981px){body.density-compact .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;}}
@@ -3092,7 +3062,6 @@ html[data-theme="light"] .manager-transfer-card{background:rgba(255,255,255,.84)
 .manager-site-kind{display:none;}
 .manager-site-actions .mini-btn{padding:0 8px;}
 .manager-batch-bar{grid-template-columns:1fr 1fr;}
-.manager-batch-count{grid-column:1/-1;}
 .manager-data-grid{grid-template-columns:1fr;}}
 .manager-batch-bar{
   grid-template-columns:auto minmax(150px,1fr) auto auto auto!important;
@@ -3928,7 +3897,7 @@ html[data-theme="neon"] .site-icon{
   border-color:rgba(87,167,255,.17)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 3px 10px rgba(0,0,0,.10)!important;
 }
-@media  (hover:hover) and (pointer:fine){html[data-theme="neon"] .card:hover{
+@media  (hover:hover) and (pointer:fine){html[data-theme="neon"] .card.fx-card-hover{
     transform:translateY(-4px)!important;
     border:1px solid transparent!important;
     background:
@@ -3941,13 +3910,13 @@ html[data-theme="neon"] .site-icon{
       0 0 34px rgba(193,78,220,.055)!important;
     filter:saturate(1.04) brightness(1.05);
   }
-html[data-theme="neon"] .card:hover::before{opacity:.72!important;}
-html[data-theme="neon"] .card:hover .site-icon{
+html[data-theme="neon"] .card.fx-card-hover::before{opacity:.72!important;}
+html[data-theme="neon"] .card.fx-card-hover .site-icon{
     transform:translateY(-1px) scale(1.055);
     border-color:rgba(86,196,255,.30)!important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 7px 16px rgba(25,93,177,.14)!important;
   }
-html[data-theme="neon"] .card:hover .site-name{
+html[data-theme="neon"] .card.fx-card-hover .site-name{
     color:#fff!important;
     text-shadow:0 0 12px rgba(96,181,255,.10);
   }}
@@ -4021,8 +3990,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.72-20261201">
-<meta name="x-app-version" content="21.72">
+<meta name="x-build" content="V21.74-20261201">
+<meta name="x-app-version" content="21.74">
 
 <style data-module="style-03.css">
 :root{
@@ -4479,7 +4448,7 @@ body.sort-mode .sort-handle{
 }
 body.sort-mode .sort-handle::before{content:"";width:13px;height:19px;background-image:radial-gradient(circle,currentColor 1.45px,transparent 1.55px);background-size:6px 6px;background-position:1px 1px;opacity:.92}
 body.sort-mode .sort-handle:active{cursor:grabbing!important}
-body.sort-mode .card:hover{transform:none!important;filter:none!important}
+body.sort-mode .card.fx-card-hover{transform:none!important;filter:none!important}
 body.sort-mode .card::before{opacity:.18!important}
 body.sort-mode .grid{position:relative}
 body.sort-mode .grid.sort-over{outline:1px solid rgba(91,169,255,.25)!important;outline-offset:5px!important;background:rgba(89,124,255,.018)}
@@ -4611,7 +4580,6 @@ body{min-height:var(--fx-app-height)}
 .tool-cluster>.hide-sm{display:inline-flex!important}
 .tool-btn.icon-only{width:38px!important;min-width:38px!important;padding:0!important}
 #sortModeBtn,#densityBtn{width:38px!important;min-width:38px!important;padding:0!important}
-#sortModeBtn>span:last-child,#densityBtn>span:last-child{display:none!important}
 #manageBtn{min-width:0!important;padding-inline:9px!important}
 .tool-glyph{font-size:13px!important}
 .cloud-status{display:none!important}
@@ -4671,7 +4639,7 @@ body.sort-mode .card-link{padding-left:52px!important;padding-right:38px!importa
 #manageBtn .tool-glyph{display:none!important}
 #manageBtn>span:last-child{font-size:11px!important}
 .tool-cluster{max-width:calc(100vw - 82px - var(--fx-safe-left) - var(--fx-safe-right))!important}}
-@media (max-width:365px){.topbar{grid-template-columns:42px minmax(0,1fr)!important;gap:6px!important}
+@media (max-width:365px){
 .home-layout #hero h1{font-size:28px!important}
 .mobile-menu{width:42px!important;height:42px!important;min-width:42px!important}
 #manageBtn{width:38px!important;min-width:38px!important;padding:0!important}
@@ -4688,8 +4656,8 @@ body.sort-mode .card-link{padding-left:52px!important;padding-right:38px!importa
 .home-layout #hero h1{font-size:34px!important}
 .drawer{height:var(--fx-app-height)!important}
 .site-editor,.command-panel,.fx-dialog{max-height:calc(var(--fx-app-height) - 16px)!important}}
-@media (hover:none),(pointer:coarse){.card:hover{transform:none!important;filter:none!important;box-shadow:none!important}
-.card:hover::before{opacity:0!important}
+@media (hover:none),(pointer:coarse){.card.fx-card-hover{transform:none!important;filter:none!important;box-shadow:none!important}
+.card.fx-card-hover::before{opacity:0!important}
 .site-icon,.card-link,.nav-btn,.tool-btn,.btn{touch-action:manipulation}
 body.sort-mode .sort-handle{touch-action:none!important}
 .star{opacity:1!important}}
@@ -4801,7 +4769,6 @@ html[data-theme="neon"] #themeBtn::before,html[data-theme="neon"] #compactThemeB
     padding:0 8px!important;gap:5px!important;font-size:11px!important
   }
 #manageBtn .tool-glyph{width:14px!important;height:14px!important;flex-basis:14px!important}
-#sortModeBtn>span:last-child,#densityBtn>span:last-child{display:none!important}
 html[data-theme="light"] .tool-cluster{background:rgba(255,255,255,.82)!important;border-color:rgba(64,86,128,.10)!important}
 html[data-theme="light"] .tool-cluster .tool-btn{color:#61718c!important;background:transparent!important;border:1px solid transparent!important}
 html[data-theme="light"] #themeBtn{
@@ -4831,8 +4798,7 @@ html[data-theme="neon"] #themeBtn:active{background:linear-gradient(135deg,rgba(
     width:32px!important;min-width:32px!important;max-width:32px!important;
     height:32px!important;min-height:32px!important;max-height:32px!important;border-radius:8px!important
   }
-#manageBtn{width:auto!important;min-width:62px!important;max-width:76px!important;height:32px!important;min-height:32px!important;max-height:32px!important;padding:0 6px!important;font-size:10.5px!important}
-#manageBtn .tool-glyph{display:none!important}}
+#manageBtn{width:auto!important;min-width:62px!important;max-width:76px!important;height:32px!important;min-height:32px!important;max-height:32px!important;padding:0 6px!important;font-size:10.5px!important}}
 @media (max-width:650px){.compact-actions .compact-action{color:var(--muted)!important}
 html[data-theme="light"] #compactThemeBtn{color:#7a67d8!important;background:rgba(113,137,255,.08)!important}
 html[data-theme="dark"] #compactThemeBtn{color:#aebcff!important;background:rgba(116,135,255,.08)!important}
@@ -5295,12 +5261,10 @@ html.theme-switching{scroll-behavior:auto!important}
 .calendar-ref-v1838 .calendar-day{height:24px!important;font-size:11px!important;border-radius:8px!important}
 .calendar-ref-v1838 .calendar-ref-bottom{grid-template-columns:minmax(118px,.68fr) minmax(0,1.32fr)!important;gap:12px!important;align-items:stretch!important;margin-top:12px!important}
 .calendar-ref-v1838 .calendar-ref-progress{padding-right:2px!important}
-.calendar-ref-v1838 .calendar-ref-progress-head span{font-size:10px!important}
 .calendar-ref-v1838 .calendar-ref-progress-head b{font-size:18px!important}
 .calendar-ref-v1838 .calendar-ref-progress-meta{font-size:8.5px!important}
 .calendar-ref-v1838 .calendar-ref-selected{grid-template-columns:36px minmax(0,1fr) 50px!important;gap:10px!important;padding:11px 10px 11px 12px!important;border-radius:16px!important;min-width:0!important}
 .calendar-ref-v1838 .calendar-ref-selected-icon{width:36px!important;height:36px!important;border-radius:11px!important}
-.calendar-ref-v1838 .calendar-ref-selected-icon svg{width:18px!important;height:18px!important}
 .calendar-ref-v1838 .calendar-ref-selected-copy{min-width:0!important;overflow:hidden!important}
 .calendar-ref-v1838 .calendar-ref-selected-copy strong{font-size:15px!important;line-height:1.08!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 .calendar-ref-v1838 .calendar-ref-selected-copy span{margin-top:2px!important;font-size:8.4px!important;line-height:1.18!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
@@ -5341,7 +5305,7 @@ html.theme-switching{scroll-behavior:auto!important}
 .calendar-ref-v1838 .calendar-ref-selected-copy span{margin-top:2px!important;font-size:8px!important;line-height:1.22!important;white-space:normal!important;display:-webkit-box!important;line-clamp:2!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;text-overflow:clip!important}
 .calendar-ref-v1838 .calendar-ref-selected-copy small{margin-top:2px!important;font-size:7.4px!important;line-height:1.12!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 .calendar-ref-v1838 .datetime-today{width:44px!important;min-width:44px!important;height:32px!important;border-radius:10px!important;font-size:9px!important}}
-@media  (min-width:1080px) and (max-width:1380px){.home-layout{grid-template-columns:minmax(0,1fr) 372px!important}
+@media  (min-width:1080px) and (max-width:1380px){
 .calendar-ref-v1838 .calendar-ref-top{grid-template-columns:82px minmax(0,1fr) 72px!important}}
 @media  (max-width:1079px){.calendar-ref-v1838 .calendar-ref-bottom::before{display:none!important}}
 .calendar-ref-v1838 .calendar-ref-top{align-items:center!important}
@@ -5459,7 +5423,6 @@ html[data-theme="neon"] .calendar-ref-v1838 .calendar-ref-bottom::before{backgro
 html[data-theme="neon"] .calendar-ref-v1838 .calendar-ref-progress-track{background:rgba(255,255,255,.08)!important}
 html[data-theme="neon"] .calendar-ref-v1838 .calendar-ref-progress-track i{background:linear-gradient(90deg,#40dcff,#6e86ff 48%,#d76dff)!important;box-shadow:0 0 16px rgba(64,220,255,.24)!important}
 html[data-theme="neon"] .calendar-ref-v1838 .calendar-day.today{background:linear-gradient(135deg,#ff836e,#ff6b95)!important;box-shadow:0 8px 18px rgba(255,118,110,.24)!important}
-html[data-theme="neon"] .calendar-ref-v1838 .calendar-day.selected:not(.today){background:rgba(73,222,255,.13)!important;box-shadow:inset 0 0 0 1px rgba(73,222,255,.22)!important;color:#f7fbff!important}
 html[data-theme="neon"] .calendar-ref-v1838 .calendar-ref-selected-icon{background:linear-gradient(145deg,rgba(73,222,255,.16),rgba(216,112,255,.10))!important;border-color:rgba(73,222,255,.24)!important;color:#49deff!important;box-shadow:0 0 20px rgba(73,222,255,.08)!important}
 html[data-theme="neon"] .calendar-ref-v1838 .datetime-today{background:rgba(255,255,255,.03)!important;border-color:rgba(73,222,255,.16)!important;color:#dfe9ff!important}
 html[data-theme="light"] .calendar-ref-v1838 .calendar-ref-meta>strong,
@@ -5999,9 +5962,9 @@ html[data-theme="frosted"] .site-icon,
 html[data-theme="frosted"] .custom-mini-icon{background:rgba(250,250,247,.88)!important;border-color:rgba(255,255,255,.20)!important;box-shadow:0 5px 14px rgba(0,0,0,.10)!important}
 html[data-theme="frosted"] .site-name{color:#f8f8f6!important}
 html[data-theme="frosted"] .site-domain{color:#bdbcb8!important}
-@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card:hover{background:linear-gradient(145deg,rgba(62,63,66,.60),rgba(43,44,47,.54))!important;border-color:rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 15px 32px rgba(0,0,0,.13)!important}
-html[data-theme="frosted"] .card:hover .site-name{color:#fff!important}
-html[data-theme="frosted"] .card:hover .site-domain{color:#d2d1cd!important}}
+@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card.fx-card-hover{background:linear-gradient(145deg,rgba(62,63,66,.60),rgba(43,44,47,.54))!important;border-color:rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 15px 32px rgba(0,0,0,.13)!important}
+html[data-theme="frosted"] .card.fx-card-hover .site-name{color:#fff!important}
+html[data-theme="frosted"] .card.fx-card-hover .site-domain{color:#d2d1cd!important}}
 html[data-theme="frosted"] .calendar-ref-v1838{
   --cal-accent:#f4f4f0!important;
   --cal-accent2:#b9bec7!important;
@@ -6209,7 +6172,7 @@ html[data-theme="frosted"] .card.glass{
   border-color:rgba(241,240,238,.10)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 10px 22px rgba(0,0,0,.10)!important;
 }
-@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card:hover{
+@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card.fx-card-hover{
     background:linear-gradient(145deg,rgba(118,119,122,.42),rgba(39,40,43,.66))!important;
     border-color:rgba(241,240,238,.18)!important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 15px 32px rgba(0,0,0,.18)!important;
@@ -6395,13 +6358,13 @@ html[data-theme="frosted"] .card.glass{
   background:linear-gradient(145deg,rgba(47,47,50,.62),rgba(22,22,24,.72))!important;
   border-color:rgba(239,239,237,.10)!important;
 }
-@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card:hover{
+@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card.fx-card-hover{
     background:linear-gradient(145deg,rgba(101,101,104,.54),rgba(48,48,51,.70))!important;
     border-color:rgba(239,239,237,.19)!important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 15px 32px rgba(0,0,0,.19)!important;
   }
-html[data-theme="frosted"] .card:hover::before{opacity:.52!important}
-html[data-theme="frosted"] .card:hover .site-icon{
+html[data-theme="frosted"] .card.fx-card-hover::before{opacity:.52!important}
+html[data-theme="frosted"] .card.fx-card-hover .site-icon{
     border-color:rgba(255,255,255,.46)!important;
     box-shadow:0 8px 18px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.44)!important;
   }}
@@ -6606,7 +6569,7 @@ html[data-theme="frosted"] .card.glass{
   border-color:rgba(255,255,255,.08)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 10px 26px rgba(0,0,0,.16)!important;
 }
-@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card:hover{
+@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card.fx-card-hover{
     background:linear-gradient(145deg,rgba(50,51,54,.64),rgba(18,19,22,.84))!important;
     border-color:rgba(255,255,255,.15)!important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.065),0 16px 34px rgba(0,0,0,.26)!important;
@@ -6699,7 +6662,7 @@ html[data-theme="frosted"] .custom-mini-icon{
 }
 html[data-theme="frosted"] .site-name{color:#fbfaf8!important}
 html[data-theme="frosted"] .site-domain{color:#c7c6c2!important}
-@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card.glass:hover{
+@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card.glass.fx-card-hover{
     background:linear-gradient(105deg,var(--frost-card-hover-a) 0%,var(--frost-card-hover-b) 58%,rgba(42,43,46,.52) 100%)!important;
     border-color:rgba(255,255,255,.12)!important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 15px 30px rgba(0,0,0,.16)!important;
@@ -6790,7 +6753,7 @@ html[data-theme="frosted"] .card.glass{
 html[data-theme="frosted"] .card::before{
   background:radial-gradient(220px 120px at var(--mx,18%) var(--my,18%),rgba(255,255,255,.045),transparent 70%)!important;
 }
-@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card:hover{
+@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card.fx-card-hover{
     background:linear-gradient(155deg,rgba(22,22,23,.96),rgba(13,13,14,.97))!important;
     border-color:rgba(255,255,255,.12)!important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 14px 30px rgba(0,0,0,.30)!important;
@@ -6918,7 +6881,6 @@ html[data-theme="frosted"] .manager-tab.active{
 .console-wave .wave-fill-mid{stop-color:var(--wave-b);stop-opacity:.14}
 .console-wave .wave-fill-zero{stop-color:var(--wave-b);stop-opacity:0}
 @keyframes consoleWaveFlow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.console-wave-track{animation:none!important}}
 html[data-theme="light"] .system-console{background:rgba(255,255,255,.82);border-color:rgba(64,86,128,.10);box-shadow:0 8px 24px rgba(73,89,119,.065);--wave-a:#4d8dff;--wave-b:#9b6cff}
 html[data-theme="light"] .console-brand-copy b,html[data-theme="light"] .console-item strong{color:#15213a}
 html[data-theme="light"] .console-brand-copy small,html[data-theme="light"] .console-item,html[data-theme="light"] .console-item .k,html[data-theme="light"] .console-activity .k{color:#73829b}
@@ -7303,7 +7265,6 @@ body.sort-mode .card-more{display:none!important}
 }
 .mobile-calendar-toggle span{display:inline-block;margin-left:5px;transition:transform .16s ease}
 @media (max-width:980px){.card-more{display:flex}
-.card .star{right:43px!important}
 .card-link{padding-right:78px!important}
 .nav-btn,.tool-btn,.compact-action,.calendar-nav,.datetime-today{min-height:42px}
 .mobile-menu{min-width:42px!important;min-height:42px!important}}
@@ -8104,10 +8065,9 @@ html[data-theme="light"] .custom-mini-icon{
   mask-composite:exclude;
   transition:opacity .18s ease;
 }
-@media  (hover:hover) and (pointer:fine){.card:hover::after{opacity:.62;}
-.card:hover{background-color:color-mix(in srgb,var(--glass) 96%,#8b5cf6 4%)!important;}}
-html.is-scrolling:where(:not([data-theme="liquid"])) .card::after,html.is-scrolling:where([data-theme="liquid"]) .card:hover::after,
-html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover::after{opacity:0!important;}
+@media  (hover:hover) and (pointer:fine){.card.fx-card-hover::after{opacity:.62;}
+.card.fx-card-hover{background-color:color-mix(in srgb,var(--glass) 96%,#8b5cf6 4%)!important;}}
+html.is-scrolling:where(:not([data-theme="liquid"])) .card::after,html.is-scrolling:where([data-theme="liquid"]) .card.fx-card-hover::after{opacity:0!important;}
 
 
 
@@ -8119,8 +8079,8 @@ html[data-theme="liquid"] .card.fx-liquid-scroll-quiet:hover::after{opacity:0!im
   top:calc(50% - 2px)!important;
   transform:translateY(-50%)!important;
 }
-@media  (hover:hover) and (pointer:fine){.card:hover .star{transform:translateY(-50%) scale(1.08)!important;}}
-body.density-compact .card:hover .star{transform:translateY(-50%)!important;}
+@media  (hover:hover) and (pointer:fine){.card.fx-card-hover .star{transform:translateY(-50%) scale(1.08)!important;}}
+body.density-compact .card.fx-card-hover .star{transform:translateY(-50%)!important;}
 .console-item strong,.console-item .k,.system-console .version-tag,
 .manager-current-tag,.manager-backup-row b,.manager-backup-row small,
 .nav-count,.manager-tab-badge,.metric-value{
@@ -8197,9 +8157,9 @@ body.density-compact .card:hover .star{transform:translateY(-50%)!important;}
   line-height:1!important;
   transform:translateY(calc(-50% - 4px))!important;
 }
-@media  (hover:hover) and (pointer:fine){.card:hover .star{transform:translateY(calc(-50% - 4px)) scale(1.08)!important;}}
+@media  (hover:hover) and (pointer:fine){.card.fx-card-hover .star{transform:translateY(calc(-50% - 4px)) scale(1.08)!important;}}
 body.density-compact .star,
-body.density-compact .card:hover .star{
+body.density-compact .card.fx-card-hover .star{
   top:50%!important;
   transform:translateY(calc(-50% - 3px))!important;
 }
@@ -8251,8 +8211,8 @@ html[data-theme="frosted"] .site-icon img,
 html[data-theme="frosted"] .custom-mini-icon img{
   object-fit:contain!important;
 }
-@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card:hover .site-icon,
-  html[data-theme="frosted"] .card:hover .custom-mini-icon{
+@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card.fx-card-hover .site-icon,
+  html[data-theme="frosted"] .card.fx-card-hover .custom-mini-icon{
     background:
       radial-gradient(circle at 50% 28%,rgba(255,255,255,.075),transparent 64%),
       linear-gradient(145deg,rgba(255,255,255,.068),rgba(255,255,255,.03))!important;
@@ -8432,7 +8392,6 @@ html[data-theme] body .login-submit{
   color:#fff!important;
   border-radius:13px!important;
 }
-html[data-theme="frosted"] body .login-submit{color:#212326!important;}
 html[data-theme] body .login-submit:hover{filter:brightness(1.07);}
 html[data-theme] body .login-error{color:#ff94a5!important;}
 html[data-theme="light"] body .login-error{color:#bb2b55!important;}
@@ -8911,7 +8870,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.72</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.74</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9071,7 +9030,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.72 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.74 版本</div>
   </main>
 </div>
 
@@ -13034,19 +12993,46 @@ refreshCompactThresholdV171();
 window.addEventListener("resize",()=>requestAnimationFrame(refreshCompactThresholdV171),{passive:true});
 
 let __fxScrollRAF=0;
-let __liquidScrolling2168=false,__liquidHover2168=null,__liquidQuiet2168=new Set();
+let __liquidScrolling2168=false,__liquidQuiet2168=new Set();
 const pageScrollActive2171=()=>__liquidScrolling2168;
 const liquidScrollActive2168=()=>pageScrollActive2171()&&spyLiquidV2167();
+const cardHoverArea=document.getElementById('content');
+let hoveredCard=null,pointerPosition=null;
+function setCardHover(card){
+ if(card===hoveredCard)return;
+ const previous=hoveredCard;hoveredCard=card;
+ previous?.classList.remove('fx-card-hover');card?.classList.add('fx-card-hover');
+ if(spyLiquidV2167())cardHoverArea.dispatchEvent(new CustomEvent('fxnav-card-hover',{detail:{previous,card}}));
+}
+function restoreCardHover(){
+ if(!pointerPosition||document.hidden)return;
+ const hit=document.elementFromPoint(pointerPosition[0],pointerPosition[1]);
+ const card=hit?.closest('.card');setCardHover(card&&cardHoverArea.contains(card)?card:null);
+}
+function trackCardPointer(e){
+ if(e.pointerType==='touch')return;
+ pointerPosition=[e.clientX,e.clientY];
+ if(pageScrollActive2171())return;
+ const card=e.target.closest?.('.card');setCardHover(card&&cardHoverArea.contains(card)?card:null);
+}
+cardHoverArea.addEventListener('pointerover',trackCardPointer,{passive:true});
+cardHoverArea.addEventListener('pointermove',trackCardPointer,{passive:true});
+cardHoverArea.addEventListener('pointerout',e=>{
+ if(e.pointerType==='touch')return;
+ pointerPosition=[e.clientX,e.clientY];
+ if(pageScrollActive2171())return;
+ const next=e.relatedTarget?.closest?.('.card');setCardHover(next&&cardHoverArea.contains(next)?next:null);
+},{passive:true});
+cardHoverArea.addEventListener('pointerleave',()=>{pointerPosition=null;setCardHover(null);},{passive:true});
 function quietLiquidNode2168(node){if(!node||__liquidQuiet2168.has(node))return;node.classList.add('fx-liquid-scroll-quiet');__liquidQuiet2168.add(node);}
 function clearLiquidQuiet2168(){for(const node of __liquidQuiet2168)node.classList.remove('fx-liquid-scroll-quiet');__liquidQuiet2168.clear();}
 function setLiquidScrolling2168(on){
  if(__liquidScrolling2168===on)return;__liquidScrolling2168=on;
- if(on){quietLiquidNode2168(__liquidHover2168);for(const node of document.querySelectorAll('.tool-btn,.compact-action'))quietLiquidNode2168(node);}
+ if(on){setCardHover(null);for(const node of document.querySelectorAll('.tool-btn,.compact-action'))quietLiquidNode2168(node);}
  else clearLiquidQuiet2168();
  if(spyLiquidV2167())document.dispatchEvent(new Event('fxnav-liquid-scroll-state'));
+ if(!on)restoreCardHover();
 }
-document.addEventListener('pointerover',e=>{const node=e.target.closest?.('.card');if(node){__liquidHover2168=node;if(pageScrollActive2171())quietLiquidNode2168(node);}}, {passive:true});
-document.addEventListener('pointerout',e=>{const node=e.target.closest?.('.card');if(!node||node.contains(e.relatedTarget))return;if(__liquidHover2168===node)__liquidHover2168=null;if(__liquidQuiet2168.delete(node))node.classList.remove('fx-liquid-scroll-quiet');},{passive:true});
 new MutationObserver(()=>{setLiquidScrolling2168(false);document.documentElement.classList.remove('is-scrolling');}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 let __fxScrollIdleTimer=0;
 let __fxScrollIdleDeadlineV2136=0;
@@ -15387,26 +15373,27 @@ updateAccessUIV178();
 
   function updateClock(){
     const now=new Date();
+    const put=(el,value)=>{const text=String(value);if(el&&el.textContent!==text)el.textContent=text;};
     const hm=$id("clockHourMinute");
     const sec=$id("clockSecond");
     const date=$id("clockDateText");
     const zone=$id("clockZoneText");
 
-    if(hm)hm.textContent=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
-    if(sec)sec.textContent=pad(now.getSeconds());
+    if(hm)put(hm,`${pad(now.getHours())}:${pad(now.getMinutes())}`);
+    if(sec)put(sec,pad(now.getSeconds()));
     if(date){
       const holiday=holidayInfo(now);
-      date.textContent=`${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 · ${weekdayLong[now.getDay()]}${holiday?" · "+holiday.name:""}`;
+      put(date,`${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 · ${weekdayLong[now.getDay()]}${holiday?" · "+holiday.name:""}`);
     }
 
     const dayBig=$id("currentDayBig");
     const monthShort=$id("currentMonthShort");
     const yearText=$id("currentYearText");
     const weekdayText=$id("currentWeekdayText");
-    if(dayBig)dayBig.textContent=pad(now.getDate());
-    if(monthShort)monthShort.textContent=`${now.getMonth()+1}月`;
-    if(yearText)yearText.textContent=now.getFullYear();
-    if(weekdayText)weekdayText.textContent=weekdayLong[now.getDay()];
+    if(dayBig)put(dayBig,pad(now.getDate()));
+    if(monthShort)put(monthShort,`${now.getMonth()+1}月`);
+    if(yearText)put(yearText,now.getFullYear());
+    if(weekdayText)put(weekdayText,weekdayLong[now.getDay()]);
 
     const hourDeg=((now.getHours()%12)+(now.getMinutes()/60))*30;
     const minuteDeg=(now.getMinutes()+(now.getSeconds()/60))*6;
@@ -15420,7 +15407,7 @@ updateAccessUIV178();
     const progress=Math.max(0,Math.min(100,elapsed*100));
     const progressBar=$id("dayProgressBar"), progressText=$id("dayProgressText");
     if(progressBar)progressBar.style.width=`${progress.toFixed(2)}%`;
-    if(progressText)progressText.textContent=`${Math.round(progress)}%`;
+    if(progressText)put(progressText,`${Math.round(progress)}%`);
 
     const zk=`${now.getTimezoneOffset()}|${Intl.DateTimeFormat().resolvedOptions().timeZone||""}`;
     if(zone && zk!==lastZoneKey){
@@ -15444,9 +15431,10 @@ updateAccessUIV178();
     }
   }
 
+  let clockVisible2173=true;
   function scheduleTick(){
-    clearTimeout(tickTimer);
-    if(document.hidden)return;
+    clearTimeout(tickTimer);tickTimer=0;
+    if(document.hidden||!clockVisible2173)return;
     updateClock();
     const delay=1000-(Date.now()%1000)+8;
     tickTimer=setTimeout(scheduleTick,delay);
@@ -15618,6 +15606,15 @@ updateAccessUIV178();
   calendarCursor=new Date(now.getFullYear(),now.getMonth(),1);
   lastDateKey=dateKey(now);
   renderCalendar(false);
+  const clockHost2173=document.querySelector('.home-layout>.hero-datetime');
+  if(clockHost2173&&typeof IntersectionObserver==='function'){
+    const observer=new IntersectionObserver(entries=>{
+      const visible=entries[entries.length-1].isIntersecting;
+      if(visible===clockVisible2173)return;
+      clockVisible2173=visible;
+      if(visible)scheduleTick();else{clearTimeout(tickTimer);tickTimer=0;}
+    });observer.observe(clockHost2173);
+  }
   scheduleTick();
 })();
 
@@ -16105,11 +16102,13 @@ updateAccessUIV178();
     if(area&&area.getAttribute('d')!==wave.area)area.setAttribute('d',wave.area);
     ['consoleWaveLineB','consoleWaveAreaB'].forEach(id=>{const el=$(id);if(el&&el.getAttribute('d')!=='')el.setAttribute('d','')});
   };
+  let consoleVisible2173=true;
   const render=()=>{
     const rev=Math.max(0,Number(window.V17?.revision)||0);
     const sync=Number(localStorage.getItem(SYNC_KEY)||window.V17?.lastPullAt||0);
     const signal=window.__fxnavGetD1SignalV2002?.()||{healthy:false,label:"PRIVATE NAV · CONNECTING",code:"connecting"};
     window.__fxnavReconcileD1BadgeV2002?.(signal);
+    if(!consoleVisible2173)return;
     const healthy=signal.healthy;
     if($('consoleRevision'))$('consoleRevision').textContent=window.V17?.ready?String(rev):'—';
     if($('consoleSync'))$('consoleSync').textContent=fmtTime(sync);
@@ -16125,6 +16124,16 @@ updateAccessUIV178();
     drawWave();
   };
   const bind=()=>{
+    const host=$('systemConsole');
+    if(host&&typeof IntersectionObserver==='function'){
+      const observer=new IntersectionObserver(entries=>{
+        const visible=entries[entries.length-1].isIntersecting;
+        if(visible===consoleVisible2173)return;
+        consoleVisible2173=visible;
+        host.classList.toggle('fx-console-offscreen',!visible);
+        if(visible)render();
+      });observer.observe(host);
+    }
     render();
     window.addEventListener('fxnav:d1-status-change',render,{passive:true});
     window.addEventListener('online',render,{passive:true});
@@ -16331,7 +16340,6 @@ updateAccessUIV178();
 #drawer .manager-data-card{width:100%;}
 #drawer .manager-site-toolbar{grid-template-columns:minmax(0,1fr) minmax(108px,132px)!important;gap:7px;}
 #drawer .manager-site-toolbar input,#drawer .manager-site-toolbar select{min-width:0;width:100%;}
-#drawer .manager-batch-bar{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
 #drawer .manager-batch-bar>*{min-width:0;}
 #drawer .manager-batch-bar select{width:100%;}
 #drawer .manager-activity-wrap{grid-template-columns:1fr!important;}
@@ -16387,14 +16395,14 @@ html[data-theme="frosted"] .nav-btn.scroll-active .nav-count{
   border-color:rgba(239,239,237,.13)!important;
   box-shadow:none!important;
 }
-@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card:hover{
+@media  (hover:hover) and (pointer:fine){html[data-theme="frosted"] .card.fx-card-hover{
     background:
       linear-gradient(145deg,rgba(255,255,255,.060),rgba(255,255,255,.022)),
       linear-gradient(145deg,rgba(47,47,50,.54),rgba(22,22,24,.66))!important;
     border-color:rgba(239,239,237,.16)!important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.075),0 12px 26px rgba(0,0,0,.15)!important;
   }
-html[data-theme="frosted"] .card:hover::before{opacity:.32!important}}
+html[data-theme="frosted"] .card.fx-card-hover::before{opacity:.32!important}}
 html[data-theme="light"] .nav-btn.active,
 html[data-theme="light"] .nav-btn.scroll-active{
   background:linear-gradient(100deg,rgba(105,125,255,.115),rgba(166,92,246,.070))!important;
@@ -17009,14 +17017,13 @@ html[data-theme="liquid"] body .card.glass{
 }
 html[data-theme="liquid"] body .card.glass::after{display:none!important;content:none!important;}
 @media(hover:hover) and (pointer:fine){
- html[data-theme="liquid"] body .card.glass:hover{
+ html[data-theme="liquid"] body .card.glass.fx-card-hover{
   transform:translateY(-2px)!important;
   background:var(--lg-sheen) padding-box,linear-gradient(132deg,rgba(44,50,60,var(--lg-card-alpha,.282)),rgba(30,37,45,var(--lg-card-alpha,.282)) 55%,rgba(27,35,45,var(--lg-card-alpha,.282))) padding-box,var(--lg-edge) border-box!important;
   box-shadow:0 9px 19px rgba(3,15,25,.17),inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(1,7,15,.13)!important;
  }
 }
-html.is-scrolling[data-theme="liquid"] body .card.glass:hover,
-html[data-theme="liquid"] .card.glass.fx-liquid-scroll-quiet:hover{transform:none!important;}
+html.is-scrolling[data-theme="liquid"] body .card.glass.fx-card-hover{transform:none!important;}
 html[data-theme="liquid"] body :is(.card-title,.section-title){color:#fcfdff!important;text-shadow:0 1px 2px rgba(0,0,0,.22)!important;}
 /* Category heading and count: improve contrast on both light and dark wallpaper areas. */
 html[data-theme="liquid"] body .section-heading-line h2{color:#fbfdff!important;text-shadow:0 1px 3px rgba(6,14,25,.40)!important;}
@@ -18758,7 +18765,7 @@ html[data-theme="liquid"]:not(.fx-glass-fallback) body #hero .search-row{border-
 html[data-theme="liquid"]:not(.fx-glass-fallback) body #hero .search-row:focus-within{outline:1px solid rgba(255,255,255,.34)!important;outline-offset:2px!important;}
 html[data-theme="liquid"]:not(.fx-glass-fallback) body #hero .search-info .pill{background:rgba(0,0,0,calc(var(--lg-pane-alpha) * .35))!important;}
 html[data-theme="liquid"]:not(.fx-glass-fallback) body #content .card.glass,
-html[data-theme="liquid"]:not(.fx-glass-fallback) body #content .card.glass:hover{
+html[data-theme="liquid"]:not(.fx-glass-fallback) body #content .card.glass.fx-card-hover{
   background:var(--lg-sheen),rgba(0,0,0,var(--lg-card-alpha))!important;
   border-color:rgba(255,255,255,.13) rgba(255,255,255,.045) rgba(0,0,0,.18)!important;box-shadow:var(--lg-small-depth)!important;
 }
@@ -18817,7 +18824,7 @@ html[data-theme="liquid"]:not(.fx-glass-fallback) body :is(.sidebar,#hero,.syste
 html[data-theme="liquid"]:not(.fx-glass-fallback) body .sidebar{background:var(--ng-pane-film),rgba(0,0,0,var(--lg-side-alpha))!important;}
 html[data-theme="liquid"]:not(.fx-glass-fallback) body .home-layout>.hero-datetime{background:var(--ng-pane-film),rgba(0,0,0,var(--lg-calendar-alpha))!important;}
 html[data-theme="liquid"]:not(.fx-glass-fallback) body #content .card.glass,
-html[data-theme="liquid"]:not(.fx-glass-fallback) body #content .card.glass:hover{
+html[data-theme="liquid"]:not(.fx-glass-fallback) body #content .card.glass.fx-card-hover{
  background:var(--ng-card-film),rgba(0,0,0,calc(var(--lg-card-alpha) + var(--lg-local-shade,0)))!important;
  border-color:#ffffff17 #ffffff0a #00000020 #ffffff0e!important;box-shadow:var(--ng-card-depth)!important;
 }
@@ -18861,7 +18868,7 @@ html[data-theme="liquid"]:not(.fx-glass-fallback){
  --pv-edge:#ffffff38 #ffffff13 #ffffff28 #ffffff22;
  --pv-blur:blur(var(--lg-card-blur,3px));
 }
-html[data-theme="liquid"]:not(.fx-glass-fallback) body :is(.sidebar,#hero,.system-console,.tool-cluster,.home-layout>.hero-datetime,.compact-bar,#content .card.glass,#content .card.glass:hover,#hero .search-row,.compact-search,.calendar-ref-v1838 .calendar-ref-monthbox,.calendar-ref-progress,.calendar-ref-selected,#liquidGlassSettings .liquid-glass-tuning-preview-card){
+html[data-theme="liquid"]:not(.fx-glass-fallback) body :is(.sidebar,#hero,.system-console,.tool-cluster,.home-layout>.hero-datetime,.compact-bar,#content .card.glass,#content .card.glass.fx-card-hover,#hero .search-row,.compact-search,.calendar-ref-v1838 .calendar-ref-monthbox,.calendar-ref-progress,.calendar-ref-selected,#liquidGlassSettings .liquid-glass-tuning-preview-card){
  background:var(--pv-surface)!important;
  border-color:var(--pv-edge)!important;
  box-shadow:var(--pv-depth)!important;
@@ -18883,7 +18890,7 @@ html[data-theme="liquid"]:not(.fx-glass-fallback) body #hero .search-row:focus-w
    the unframed category layout. No per-card luminance tint or extra shader. */
 html[data-theme="liquid"]:not(.fx-glass-fallback)[data-liquid-clear="1"] body :is(.sidebar,#hero,.system-console,.tool-cluster,.home-layout>.hero-datetime,.compact-bar,#content .card.glass.fx-lg-near,#liquidGlassSettings .liquid-glass-tuning-preview-card){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
 @media(prefers-reduced-transparency:reduce){
- html[data-theme="liquid"]:not(.fx-glass-fallback) body :is(.sidebar,#hero,.system-console,.tool-cluster,.home-layout>.hero-datetime,.compact-bar,#content .card.glass,#content .card.glass:hover,#hero .search-row,.compact-search,.calendar-ref-v1838 .calendar-ref-monthbox,.calendar-ref-progress,.calendar-ref-selected,#liquidGlassSettings .liquid-glass-tuning-preview-card){background:#282828!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+ html[data-theme="liquid"]:not(.fx-glass-fallback) body :is(.sidebar,#hero,.system-console,.tool-cluster,.home-layout>.hero-datetime,.compact-bar,#content .card.glass,#content .card.glass.fx-card-hover,#hero .search-row,.compact-search,.calendar-ref-v1838 .calendar-ref-monthbox,.calendar-ref-progress,.calendar-ref-selected,#liquidGlassSettings .liquid-glass-tuning-preview-card){background:#282828!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
 }
 </style>
 
@@ -19178,10 +19185,8 @@ html[data-theme] body .home-layout #hero .hero-primary .search-wrap .search-pane
 #fx-card-frost-plane-v2026{display:none;position:fixed;inset:0;top:0;left:0;width:100vw;height:100vh;pointer-events:none!important;z-index:0;opacity:1;transform:none!important;filter:none!important;contain:strict!important;will-change:transform;}
 #fx-frost-document-mask{display:none;position:absolute;left:0;top:0;width:100%;height:0;z-index:0;pointer-events:none;overflow:visible;}
 html[data-theme="liquid"].fx-card-frost-canvas-v2026 #fx-frost-document-mask,html[data-theme="liquid"].fx-card-frost-canvas-v2026 #fx-card-frost-plane-v2026{display:block;}
-html[data-theme="liquid"].fx-card-frost-canvas-v2026 #content .section{content-visibility:visible!important;contain-intrinsic-size:none!important;}
 
-html[data-theme="liquid"].fx-card-frost-canvas-v2026.is-scrolling #content .card.glass:hover,
-html[data-theme="liquid"].fx-card-frost-canvas-v2026 #content .card.glass.fx-liquid-scroll-quiet:hover{transition-property:box-shadow,background!important;}
+html[data-theme="liquid"].fx-card-frost-canvas-v2026.is-scrolling #content .card.glass.fx-card-hover{transition-property:box-shadow,background!important;}
 
 html[data-theme="liquid"].fx-card-frost-canvas-v2026 body>.app{position:relative;z-index:1;}
 /* V21.66: one stationary compositor wallpaper, rather than a fixed
@@ -19195,7 +19200,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026 body>.app{position:relative
    one viewport-to-wallpaper transform. No per-card backdrop GPU surface. */
 html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) body #content .card.glass,
 html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) body #content .card.glass.fx-lg-near,
-html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) body #content .card.glass:hover{
+html[data-theme="liquid"].fx-card-frost-canvas-v2026:not(.fx-glass-fallback) body #content .card.glass.fx-card-hover{
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
 
@@ -19224,7 +19229,6 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
   let width=0,height=0,ratio=1,usedBlur=-1,redrawPending=false,rebuildPending=false;
   // Geometry changes only on layout, drag structure or hover transitions.
   let sectionDirty=true,hovered=null,hoverUntil=0;
-  const hoverGroups=new Set();
   const sectionOf=node=>node?.closest?.('.section')||null;
 
   const getSource=()=>{
@@ -19247,8 +19251,8 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
   function invalidateSection(section){markGeometry();}
   function disable(){
     if(!ready&&!root.classList.contains('fx-card-frost-canvas-v2026')&&!canvas.width)return;
-    sidebarGeneration++;root.classList.remove('fx-sidebar-cache-v2166');if(sidebarBitmap)URL.revokeObjectURL(sidebarBitmap);sidebarBitmap='';const side=document.getElementById('sidebar');for(const key of ['--fx-sidebar-frost-v2166','--fx-sidebar-size-v2166','--fx-sidebar-pos-v2166'])side?.style.removeProperty(key);ready=false;area.classList.remove('fx-frost-cull-v2164');root.classList.remove('fx-card-frost-canvas-v2026');
-    hoverGroups.clear();hovered=null;hoverUntil=0;markGeometry();
+    sidebarGeneration++;root.classList.remove('fx-sidebar-cache-v2166');if(sidebarBitmap)URL.revokeObjectURL(sidebarBitmap);sidebarBitmap='';const side=document.getElementById('sidebar');for(const key of ['--fx-sidebar-frost-v2166','--fx-sidebar-size-v2166','--fx-sidebar-pos-v2166'])side?.style.removeProperty(key);ready=false;root.classList.remove('fx-card-frost-canvas-v2026');
+    hovered=null;hoverUntil=0;markGeometry();
     if(canvas.width&&canvas.height)ctx.clearRect(0,0,canvas.width,canvas.height);
     canvas.style.display='none';mask.style.maskImage='none';mask.style.clipPath='';mask.style.height='0';lastPath='';slots=[];movingCards.clear();canvas.width=0;canvas.height=0;blurred=null;
   }
@@ -19266,7 +19270,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
     if(fresh){root.classList.add('fx-card-frost-canvas-v2026');canvas.style.display='block';sectionDirty=true;}
     const origin=mask.getBoundingClientRect();
     if(sectionDirty){
-      area.classList.remove('fx-frost-cull-v2164');
+      
       const sorting=document.body.classList.contains('sort-drag-active');
       slots=Array.from(area.querySelectorAll(sorting?'.card.glass,.sort-placeholder':'.card.glass'),card=>{
         const r=card.getBoundingClientRect();let dx=0,dy=0;
@@ -19277,7 +19281,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
     const motion=!liquidScrollActive2168()&&!document.body.classList.contains('sort-mode');
     writeMask(slots.map(s=>{if(!motion||!movingCards.has(s.card))return s.p;const r=s.card.getBoundingClientRect();return rectPath(r.left-origin.left,r.top-origin.top,r.width,r.height)}).join(' '));
     if(motion&&performance.now()<hoverUntil)scheduleDraw();
-    else{hoverUntil=0;hoverGroups.clear();for(const c of movingCards)if(!motion||!c.matches(':hover'))movingCards.delete(c);}
+    else{hoverUntil=0;for(const c of movingCards)if(!motion||!c.classList.contains('fx-card-hover'))movingCards.delete(c);}
   }
   function scheduleDraw(){
     if(!ready||!enabled()||document.hidden)return;
@@ -19358,24 +19362,17 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
     hoverUntil=performance.now()+240;
     scheduleDraw();
   }
-  area.addEventListener('pointerover',e=>{
-    const card=e.target.closest?.('.card.glass');
-    const from=e.relatedTarget?.closest?.('.card.glass');
-    if(!card||card===from||liquidScrollActive2168()||!enabled())return;
-    hovered=card;movingCards.add(card);const group=sectionOf(card);if(group&&enabled()&&!document.body.classList.contains('sort-mode'))hoverGroups.add(group);followHover();
-  },{passive:true});
-  area.addEventListener('pointerout',e=>{
-    const card=e.target.closest?.('.card.glass');
-    const to=e.relatedTarget?.closest?.('.card.glass');
-    if(!card||card===to||liquidScrollActive2168()||!enabled())return;
-    if(hovered===card)hovered=null;movingCards.add(card);
-    const group=sectionOf(card);if(group&&enabled()&&!document.body.classList.contains('sort-mode'))hoverGroups.add(group);
-    followHover();
-  },{passive:true});
+  area.addEventListener('fxnav-card-hover',e=>{
+    if(!enabled()||!ready||liquidScrollActive2168())return;
+    const {previous,card}=e.detail||{};
+    if(previous&&area.contains(previous))movingCards.add(previous);
+    if(card&&area.contains(card))movingCards.add(card);
+    hovered=card||null;followHover();
+  });
   let lastMode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;
   const opticalKey=()=>['--liquid-bg-image','--lg-card-blur'].map(k=>root.style.getPropertyValue(k)).join('|');
   let lastOptical=opticalKey(),lastScroll=liquidScrollActive2168();
-  const onFrostState2168=()=>{const scrolling=liquidScrollActive2168();if(root.dataset.theme!=='liquid'){lastScroll=scrolling;const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;lastMode=mode;if(ready||root.classList.contains('fx-card-frost-canvas-v2026'))disable();return;}if(scrolling!==lastScroll){lastScroll=scrolling;if(scrolling){if(movingCards.size||hoverUntil){movingCards.clear();hoverUntil=0;lastPath="";scheduleDraw();}}else{const c=area.querySelector('.card.glass:hover');if(c){movingCards.add(c);followHover();}}}const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;const changed=mode!==lastMode;lastMode=mode;const optical=opticalKey(),opticalChanged=optical!==lastOptical;lastOptical=optical;if(changed){markGeometry();scheduleRebuild();}else if(enabled()&&opticalChanged)scheduleRebuild();};new MutationObserver(onFrostState2168).observe(root,{attributes:true,attributeFilter:['data-theme','class','style','data-liquid-clear']});document.addEventListener('fxnav-liquid-scroll-state',onFrostState2168);
+  const onFrostState2168=()=>{const scrolling=liquidScrollActive2168();if(root.dataset.theme!=='liquid'){lastScroll=scrolling;const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;lastMode=mode;if(ready||root.classList.contains('fx-card-frost-canvas-v2026'))disable();return;}if(scrolling!==lastScroll){lastScroll=scrolling;if(scrolling){if(movingCards.size||hoverUntil){movingCards.clear();hoverUntil=0;lastPath="";scheduleDraw();}}else{const c=area.querySelector('.card.glass.fx-card-hover');if(c){movingCards.add(c);followHover();}}}const mode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;const changed=mode!==lastMode;lastMode=mode;const optical=opticalKey(),opticalChanged=optical!==lastOptical;lastOptical=optical;if(changed){markGeometry();scheduleRebuild();}else if(enabled()&&opticalChanged)scheduleRebuild();};new MutationObserver(onFrostState2168).observe(root,{attributes:true,attributeFilter:['data-theme','class','style','data-liquid-clear']});document.addEventListener('fxnav-liquid-scroll-state',onFrostState2168);
   const affectsCards=node=>node.nodeType===1&&(
     node.matches('.card.glass,.section,.sort-placeholder')||!!node.querySelector('.card.glass,.section,.sort-placeholder')
   );
@@ -19433,7 +19430,7 @@ html[data-theme="light"] body #content .card.glass :is(.card-title,.site-name){c
 html[data-theme="light"] body #content .card.glass .site-icon{background:#fff!important;border-color:#e1e2e6!important;box-shadow:0 2px 6px #242c4509!important}
 html[data-theme="light"] body #content .section-title{color:#1b1c21!important}
 html[data-theme="light"] body #content :is(.card-url,.section-desc,.section-sub){color:#666a76!important}
-@media(hover:hover) and (pointer:fine){html[data-theme="light"] body #content .card.glass:hover{background:#fff!important;border-color:#b4b3e2!important;box-shadow:0 6px 16px #5756c713!important}}
+@media(hover:hover) and (pointer:fine){html[data-theme="light"] body #content .card.glass.fx-card-hover{background:#fff!important;border-color:#b4b3e2!important;box-shadow:0 6px 16px #5756c713!important}}
 html[data-theme="light"] body .system-console{--wave-a:#5756c7;--wave-b:#a3a3ff}
 html[data-theme="light"] body .system-console :is(.console-brand-copy b,.console-item strong){color:#292b34!important}
 html[data-theme="light"] body .system-console :is(.console-brand-copy small,.console-item .k,.console-activity .k){color:#666a76!important}
@@ -19508,7 +19505,7 @@ html[data-theme="frosted"] body #content .card.glass :is(.card-title,.site-name)
 html[data-theme="frosted"] body #content .card.glass .site-icon{background:#22242a!important;border-color:#33353d!important;box-shadow:0 2px 6px #242c4509!important}
 html[data-theme="frosted"] body #content .section-title{color:#f1f1f4!important}
 html[data-theme="frosted"] body #content :is(.card-url,.section-desc,.section-sub){color:#a1a4ae!important}
-@media(hover:hover) and (pointer:fine){html[data-theme="frosted"] body #content .card.glass:hover{background:#22242a!important;border-color:#64628a!important;box-shadow:0 6px 16px #5756c713!important}}
+@media(hover:hover) and (pointer:fine){html[data-theme="frosted"] body #content .card.glass.fx-card-hover{background:#22242a!important;border-color:#64628a!important;box-shadow:0 6px 16px #5756c713!important}}
 html[data-theme="frosted"] body .system-console{--wave-a:#a3a3ff;--wave-b:#c0baff}
 html[data-theme="frosted"] body .system-console :is(.console-brand-copy b,.console-item strong){color:#f1f1f4!important}
 html[data-theme="frosted"] body .system-console :is(.console-brand-copy small,.console-item .k,.console-activity .k){color:#a1a4ae!important}
@@ -19537,7 +19534,7 @@ html[data-theme="frosted"] body,html.theme-booting[data-theme="frosted"],html.th
 html[data-theme="frosted"] body::before,html[data-theme="frosted"] body .ambient-scene,html[data-theme="frosted"] body .hero-art{display:none!important}
 html[data-theme="frosted"] body :is(#sidebar.sidebar,.system-console,.tool-cluster,.compact-bar,.home-layout>.hero-datetime.calendar-ref-v1838){background:#1c1d22!important;border-color:#33353d!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html[data-theme="frosted"] body #content .card.glass{background:#1c1d22!important;border-color:#33353d!important;box-shadow:none!important}
-html[data-theme="frosted"] body #content .card.glass:hover{background:#22242a!important;border-color:#64628a!important}
+html[data-theme="frosted"] body #content .card.glass.fx-card-hover{background:#22242a!important;border-color:#64628a!important}
 /* V21.49: restore the existing pointer-follow glow, without new listeners. */
 html[data-theme="frosted"] body #content .card.glass::before{
   opacity:0!important;
@@ -19545,7 +19542,7 @@ html[data-theme="frosted"] body #content .card.glass::before{
   transition:opacity .18s ease!important;
 }
 @media(hover:hover) and (pointer:fine){
-  html[data-theme="frosted"]:not(.is-scrolling) body:not(.sort-mode):not(.sort-drag-active) #content .card.glass:not(.fx-liquid-scroll-quiet):hover::before{opacity:1!important}
+  html[data-theme="frosted"]:not(.is-scrolling) body:not(.sort-mode):not(.sort-drag-active) #content .card.glass:not(.fx-liquid-scroll-quiet).fx-card-hover::before{opacity:1!important}
 }
 @media(prefers-reduced-motion:reduce){html[data-theme="frosted"] body #content .card.glass::before{transition:none!important}}
 html[data-theme="frosted"] body #content .card.glass :is(.site-icon,.custom-mini-icon){background:#292b33!important;border-color:#383a44!important;box-shadow:none!important}
@@ -19824,7 +19821,7 @@ html[data-theme] body #drawer#drawer#drawer#drawer{
  box-shadow:-10px 0 36px rgba(0,0,0,.16)!important;
  transition:transform .22s cubic-bezier(.2,.75,.25,1),opacity .18s ease,visibility .22s!important;
 }
-/* V21.72: compact header, six equal text-only destinations. */
+/* V21.74: compact header, six equal text-only destinations. */
 html[data-theme] body #drawer#drawer#drawer#drawer .drawer-head{padding:12px 16px 8px!important;}
 html[data-theme] body #drawer#drawer#drawer#drawer .drawer-head-row{padding:0!important;gap:12px;}
 html[data-theme] body #drawer#drawer#drawer#drawer .mgr69-heading{display:flex;align-items:center;gap:10px;min-width:0;}
@@ -20044,14 +20041,7 @@ html[data-theme] body #drawer#drawer#drawer#drawer .manager-panel.active > .mana
 html:not([data-theme="liquid"]) :is(.card,.nav-btn,.tool-btn,.compact-action).fx-liquid-scroll-quiet,
 html:not([data-theme="liquid"]) :is(.card,.nav-btn).fx-liquid-scroll-quiet *,
 html:not([data-theme="liquid"]) :is(.tool-btn,.compact-action).fx-liquid-scroll-quiet::after{transition:none!important;animation:none!important;}
-html:not([data-theme="liquid"]) .card.fx-liquid-scroll-quiet:hover,
-html:not([data-theme="liquid"]) .card.fx-liquid-scroll-quiet:hover :is(.site-icon,.site-name,.site-domain,.star),
 html:not([data-theme="liquid"]) :is(.tool-btn,.compact-action).fx-liquid-scroll-quiet{transform:none!important;}
-html:not([data-theme="liquid"]) .card.fx-liquid-scroll-quiet:hover{box-shadow:none!important;border-color:var(--line)!important;}
-html:not([data-theme="liquid"]) .card.glass.fx-liquid-scroll-quiet:hover::before,
-html:not([data-theme="liquid"]) .card.fx-liquid-scroll-quiet:hover::after,
-html:not([data-theme="liquid"]) .card.fx-liquid-scroll-quiet:hover .site-icon::after,
-html:not([data-theme="liquid"]) .card.fx-liquid-scroll-quiet:hover .star:not(.on){opacity:0!important;}
 </style>
 <style id="v2172-stable-scroll-selection">
 html[data-theme] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn,
@@ -20060,5 +20050,6 @@ html[data-theme] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-bt
 html[data-theme] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn::after{transition:none!important;animation:none!important;}
 html[data-theme] body #content .section{content-visibility:visible!important;contain-intrinsic-size:none!important;}
 </style>
+<style id="v2173-offscreen-wave">#systemConsole.fx-console-offscreen .console-wave-track{animation-play-state:paused!important;will-change:auto!important;}</style>
 </body>
 </html>
