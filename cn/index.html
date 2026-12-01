@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V21.74</title>
+<title>私人导航工具箱 · V21.75</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.74",build:"V21.74",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.75",build:"V21.75",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -1124,51 +1124,6 @@ html[data-theme="light"] .tool-cluster{background:rgba(255,255,255,.79);box-shad
 .search-panel{padding:10px!important;border-radius:20px!important;}
 .search-row{height:56px!important;}
 .search-info{margin-top:9px!important;}
-.hero-recent{
-  min-height:238px;
-  align-self:stretch;
-  display:flex;
-  flex-direction:column;
-  padding:17px;
-  border:1px solid rgba(116,135,255,.13);
-  border-radius:21px;
-  background:rgba(9,17,31,.37);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
-}
-.hero-recent-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;}
-.hero-recent-head strong{display:block;margin-top:3px;font-size:14px;letter-spacing:-.01em;}
-.hero-recent-kicker{font-size:8.5px;letter-spacing:.15em;color:var(--muted2);font-weight:850;}
-.hero-recent-more{border:0;background:transparent;color:var(--muted);font-size:10px;padding:4px 2px;border-radius:8px;}
-.hero-recent-more:hover{color:var(--text);}
-.hero-recent-list{display:grid;gap:7px;min-height:0;}
-.hero-quick{
-  position:relative;
-  width:100%;
-  min-width:0;
-  display:grid;
-  grid-template-columns:auto minmax(0,1fr) auto;
-  align-items:center;
-  gap:9px;
-  padding:8px 9px;
-  border:1px solid transparent;
-  border-radius:13px;
-  background:rgba(255,255,255,.025);
-  color:var(--text);
-  text-align:left;
-  transition:transform .15s var(--ui-ease),background .15s ease,border-color .15s ease;
-}
-.hero-quick:hover{transform:translateX(2px);background:rgba(116,135,255,.075);border-color:rgba(116,135,255,.11);}
-.hero-quick .custom-mini-icon{width:34px;height:34px;flex-basis:34px;border-radius:10px;}
-.hero-quick .custom-mini-icon img{width:22px!important;height:22px!important;}
-.hero-quick-copy{min-width:0;}
-.hero-quick-name{display:block;font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.hero-quick-domain{display:block;margin-top:3px;color:var(--muted);font-size:8.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.hero-quick-arrow{color:var(--muted2);font-size:12px;transition:transform .15s ease,color .15s ease;}
-.hero-quick:hover .hero-quick-arrow{transform:translateX(2px);color:var(--muted);}
-.hero-recent-empty{display:grid;place-items:center;flex:1;min-height:150px;text-align:center;color:var(--muted2);font-size:11px;line-height:1.7;}
-html[data-theme="light"] .hero-recent{background:rgba(255,255,255,.47);border-color:rgba(70,88,123,.075);}
-html[data-theme="light"] .hero-quick{background:rgba(255,255,255,.44);}
-html[data-theme="light"] .hero-quick:hover{background:rgba(116,135,255,.07);}
 .compact-bar{
   position:fixed;
   z-index:43;
@@ -1202,22 +1157,6 @@ html[data-theme="light"] .hero-quick:hover{background:rgba(116,135,255,.07);}
 html[data-theme="light"] .compact-bar{background:rgba(249,251,255,.94);box-shadow:0 14px 34px rgba(75,91,126,.13);}
 html[data-theme="light"] .compact-search{background:rgba(255,255,255,.78);}
 .sidebar{isolation:isolate;}
-.nav-active-indicator{
-  position:absolute;
-  z-index:4;
-  left:6px;
-  top:0;
-  width:3px;
-  height:36px;
-  border-radius:999px;
-  background:linear-gradient(180deg,#8c78ff,#a95cf4);
-  box-shadow:0 0 14px rgba(137,103,246,.42);
-  opacity:0;
-  pointer-events:none;
-  transform:translate3d(0,0,0);
-  transition:transform .25s var(--ui-ease),height .22s var(--ui-ease),opacity .16s ease;
-}
-.nav-active-indicator.ready{opacity:1;}
 .nav-btn{position:relative;}
 .nav-btn.active{background:linear-gradient(90deg,rgba(116,135,255,.155),rgba(164,92,246,.075))!important;}
 #content.view-transition-in{animation:v153ContentIn .16s var(--ui-ease) both;}
@@ -1253,7 +1192,6 @@ body.page-ready .hero{opacity:1;transform:none;transition:opacity .26s ease,tran
 @media (max-width:1100px){.hero-layout{grid-template-columns:minmax(0,1fr) minmax(250px,285px);gap:22px;}}
 @media (max-width:980px){.hero{padding:24px 18px 19px!important;margin-bottom:23px!important;}
 .hero-layout{display:block;}
-.hero-recent{display:none;}
 .hero h1{font-size:clamp(34px,8vw,44px)!important;margin:14px 0 7px!important;}
 .hero p{margin-bottom:16px!important;}
 .compact-bar{left:14px;right:14px;top:10px;}
@@ -1636,7 +1574,7 @@ body.density-compact{--card-min:100%;}
 .section-desc{max-width:250px;}
 .command-backdrop{padding:58px 10px 84px;}
 .command-panel{border-radius:20px;max-height:calc(100vh - 150px);}}
-.card,.nav-btn,.tool-btn,.compact-action,.hero-quick,.command-item{
+.card,.nav-btn,.tool-btn,.compact-action,.command-item{
   -webkit-tap-highlight-color:transparent;
 }
 @media (prefers-reduced-motion:reduce){.command-backdrop,.command-panel{transition:none!important;}}
@@ -1792,14 +1730,6 @@ body.scroll-spy-active .nav-btn[data-filter="all"].active .nav-count{
   border-color:var(--line)!important;
   background:var(--soft)!important;
   box-shadow:none!important;
-}
-.nav-active-indicator{
-  width:3px!important;
-  left:5px!important;
-  background:linear-gradient(180deg,#7f76ff 0%,#a65ff5 100%)!important;
-  box-shadow:
-    0 0 12px rgba(132,104,246,.48),
-    0 0 24px rgba(132,104,246,.20)!important;
 }
 html[data-theme="light"] .nav-btn::after{
   background:
@@ -2536,11 +2466,6 @@ html[data-theme="light"] .command-backdrop{background:rgba(50,64,93,.30)!importa
   height:29px!important;
   border-radius:8px!important;
   object-fit:contain!important;
-}
-.hero-quick .custom-mini-icon[data-icon-quality="custom"] img{
-  width:27px!important;
-  height:27px!important;
-  border-radius:7px!important;
 }
 .command-item .custom-mini-icon[data-icon-quality="custom"] img{
   width:28px!important;
@@ -3990,8 +3915,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V21.74-20261201">
-<meta name="x-app-version" content="21.74">
+<meta name="x-build" content="V21.75-20261201">
+<meta name="x-app-version" content="21.75">
 
 <style data-module="style-03.css">
 :root{
@@ -6285,10 +6210,6 @@ html[data-theme="frosted"] #hero,
 html[data-theme="frosted"] .home-layout>.hero-datetime{
   background:linear-gradient(135deg,rgba(24,24,26,.88) 0%,rgba(43,43,46,.80) 54%,rgba(58,58,61,.72) 100%)!important;
 }
-html[data-theme="frosted"] .nav-active-indicator{
-  background:linear-gradient(180deg,#f1f1ef,#a9a9a7)!important;
-  box-shadow:0 0 10px rgba(255,255,255,.16)!important;
-}
 html[data-theme="frosted"] .nav-btn::before{
   background:linear-gradient(180deg,#f1f1ef,#a8a8a6)!important;
   box-shadow:0 0 10px rgba(255,255,255,.15)!important;
@@ -7172,41 +7093,6 @@ html[data-theme="frosted"] body.scroll-spy-active .sidebar .nav-btn[data-filter=
   background:rgba(255,255,255,.045)!important;
   border-color:rgba(255,255,255,.075)!important;
   color:var(--text)!important;
-}
-body #sidebar.sidebar-is-scrolling .nav-btn:not(.active):not(.scroll-active):hover,
-body.scroll-spy-active #sidebar.sidebar-is-scrolling .nav-btn[data-filter="all"].active:hover{
-  background:transparent!important;
-  border-color:transparent!important;
-  box-shadow:none!important;
-  transform:none!important;
-}
-body #sidebar.sidebar-is-scrolling .nav-btn:not(.active):not(.scroll-active):hover::before,
-body #sidebar.sidebar-is-scrolling .nav-btn:not(.active):not(.scroll-active):hover::after,
-body.scroll-spy-active #sidebar.sidebar-is-scrolling .nav-btn[data-filter="all"].active:hover::before,
-body.scroll-spy-active #sidebar.sidebar-is-scrolling .nav-btn[data-filter="all"].active:hover::after{
-  opacity:0!important;
-}
-body #sidebar.sidebar-is-scrolling .nav-btn:not(.active):not(.scroll-active):hover .nav-icon,
-body.scroll-spy-active #sidebar.sidebar-is-scrolling .nav-btn[data-filter="all"].active:hover .nav-icon{
-  transform:none!important;
-  color:var(--text)!important;
-  background:var(--soft)!important;
-  border-color:var(--line)!important;
-  box-shadow:none!important;
-}
-body #sidebar.sidebar-is-scrolling .nav-btn:not(.active):not(.scroll-active):hover .nav-name,
-body.scroll-spy-active #sidebar.sidebar-is-scrolling .nav-btn[data-filter="all"].active:hover .nav-name{
-  transform:none!important;
-  color:var(--text)!important;
-  text-shadow:none!important;
-}
-body #sidebar.sidebar-is-scrolling .nav-btn:not(.active):not(.scroll-active):hover .nav-count,
-body.scroll-spy-active #sidebar.sidebar-is-scrolling .nav-btn[data-filter="all"].active:hover .nav-count{
-  transform:none!important;
-  color:var(--muted)!important;
-  background:var(--soft)!important;
-  border-color:var(--line)!important;
-  box-shadow:none!important;
 }
 </style>
 
@@ -8848,7 +8734,6 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
     <button type="button" class="nav-btn" data-filter="recent"><span class="nav-icon">↺</span><span class="nav-name">最近访问</span><span class="nav-count" id="recentCount">0</span></button>
 
     </div><!-- /sidebar-pinned -->
-    <span class="nav-active-indicator" id="navActiveIndicator" aria-hidden="true"></span>
     <div class="sidebar-categories" id="sidebarCategories">
     <div id="categoryNav"></div>
     <div class="sidebar-bottom">私人导航工具箱<br><span id="accessModeText">访客 · 只读模式</span><br>收藏不再散落，常用内容一处抵达。</div>
@@ -8870,7 +8755,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.74</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V21.75</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -9030,7 +8915,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V21.74 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V21.75 版本</div>
   </main>
 </div>
 
@@ -9332,7 +9217,6 @@ function parseStored(key,fallback){
   if(raw===null)return fallback;
   try{return JSON.parse(raw)}catch{return fallback}
 }
-function cloneJSON(v){return JSON.parse(JSON.stringify(v))}
 function validHttpUrl(value){
   try{const u=new URL(String(value||"").trim());return /^https?:$/.test(u.protocol)?u:null}catch{return null}
 }
@@ -9682,7 +9566,7 @@ function recordRecent(id){
   }else if(!guest&&window.__fxCloudSchedulePush){
     setTimeout(()=>window.__fxCloudSchedulePush?.(),0);
   }
-  requestAnimationFrame(()=>{updateCounts();renderHeroRecent()});
+  requestAnimationFrame(updateCounts);
 }
 function toggleFavorite(id){
   const wasFavorite=state.favorites.has(id);
@@ -9817,8 +9701,7 @@ function fxEditDistanceAtMostOneV192(a,b){
 }
 function fxSearchTokenScoreV192(token,fields){
   let best=0;
-  for(const raw of fields){
-    const field=fxSearchNormalizeV192(raw);
+  for(const field of fields){
     if(!field)continue;
     if(field===token)best=Math.max(best,34);
     else if(field.startsWith(token))best=Math.max(best,26);
@@ -9833,16 +9716,18 @@ function fxSearchTokenScoreV192(token,fields){
   }
   return best;
 }
-function fxSmartSearchScoreV192(site,query){
-  const usage=typeof getUsageStatsV157==="function"?(getUsageStatsV157()[site.id]||{}):{};
+function searchQueryV192(value){
+  const text=fxSearchNormalizeV192(value);
+  return {text,tokens:text.split(" ").filter(Boolean)};
+}
+function fxSmartSearchScoreV192(site,{text:q,tokens},usageStats){
+  const usage=usageStats[site.id]||{};
   const recency=Array.isArray(state.recents)?state.recents.indexOf(site.id):-1;
   let score=Math.log2((Number(usage.count)||0)+1)*4+(state.favorites?.has(site.id)?7:0)+(recency>=0?Math.max(0,8-recency*.35):0);
-  const q=fxSearchNormalizeV192(query);
   if(!q)return score;
   const category=effectiveCategory(site);
   const alias=FX_SEARCH_CATEGORY_ALIASES_V192[category]||"";
-  const fields=[site.name,site.domain||safeDomain(site.url),site.fullTitle,category,site.url,alias];
-  const tokens=q.split(" ").filter(Boolean);
+  const fields=[site.name,site.domain||safeDomain(site.url),site.fullTitle,category,site.url,alias].map(fxSearchNormalizeV192);
   let tokenTotal=0;
   for(const token of tokens){
     const part=fxSearchTokenScoreV192(token,fields);
@@ -9850,7 +9735,7 @@ function fxSmartSearchScoreV192(site,query){
     tokenTotal+=part;
   }
   score+=tokenTotal;
-  const name=fxSearchNormalizeV192(site.name),domain=fxSearchNormalizeV192(site.domain||safeDomain(site.url)),title=fxSearchNormalizeV192(site.fullTitle);
+  const [name,domain,title]=fields;
   if(name===q)score+=120;
   else if(name.startsWith(q))score+=85;
   else if(name.includes(q))score+=58;
@@ -9882,7 +9767,8 @@ function filteredSites(){
   else if(state.filter!=="all"){const snapshot=categorySnapshotV2136();arr=arr.filter(site=>snapshot.of(site)===state.filter)}
   const query=String(state.query||"").trim();
   if(query){
-    arr=arr.map(site=>({site,score:fxSmartSearchScoreV192(site,query)}))
+    const search=searchQueryV192(query),usageStats=getUsageStatsV157();
+    arr=arr.map(site=>({site,score:fxSmartSearchScoreV192(site,search,usageStats)}))
       .filter(item=>item.score>-9000)
       .sort((a,b)=>b.score-a.score)
       .map(item=>item.site);
@@ -10021,18 +9907,11 @@ function restoreSelectedCategory(){
 
 
 /* ===================== V10 · 前台右键分类 ===================== */
-let contextSiteId="";
-
-function contextSite(){
-  return allSites().find(site=>site.id===contextSiteId)||null;
-}
-
 function closeCategoryContext(){
   const menu=$("#categoryContext");
   if(!menu)return;
   menu.classList.remove("show");
   menu.setAttribute("aria-hidden","true");
-  contextSiteId="";
 }
 
 function positionCategoryContext(menu,x,y){
@@ -10061,7 +9940,6 @@ function positionCategoryContext(menu,x,y){
 
 function openCategoryContext(e,site){
   try{
-    contextSiteId=site.id;
     const menu=$("#categoryContext");
     buildCategoryContext(site);
     menu.setAttribute("aria-hidden","false");
@@ -10736,69 +10614,6 @@ function getUsageStatsV157(){
   const raw=parseStored("fxnav_usage_stats_v157",{});
   return raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{};
 }
-function getHeroRecentSites(){
-  const pool=allSites().filter(site=>!state.hiddenSites.has(site.id));
-  const usage=getUsageStatsV157();
-  const recentRank=new Map(state.recents.map((id,i)=>[id,i]));
-  const now=Date.now();
-
-  return [...pool].sort((a,b)=>{
-    const score=site=>{
-      const u=usage[site.id]||{};
-      const count=Math.max(0,Number(u.count)||0);
-      const age=Math.max(0,now-(Number(u.last)||0));
-      const freshness=u.last?Math.max(0,18-age/86400000):0;
-      const recent=recentRank.has(site.id)?Math.max(0,28-recentRank.get(site.id)*1.6):0;
-      const favorite=state.favorites.has(site.id)?16:0;
-      return Math.log2(count+1)*9+freshness+recent+favorite;
-    };
-    return score(b)-score(a);
-  }).slice(0,4);
-}
-
-function renderHeroRecent(){
-  const box=$("#heroRecentList");if(!box)return;
-  box.innerHTML="";
-  const title=$("#heroRecentTitle"),more=$("#heroRecentMore");
-  const hasRecent=state.recents.some(id=>rawSites().some(s=>s.id===id&&!state.hiddenSites.has(id)));
-  const hasFavorite=[...state.favorites].some(id=>rawSites().some(s=>s.id===id&&!state.hiddenSites.has(id)));
-  const mode=hasRecent?"recent":hasFavorite?"favorite":"quick";
-  if(title)title.textContent=mode==="recent"?"最近使用":mode==="favorite"?"我的收藏":"快捷入口";
-  if(more){more.dataset.mode=mode;more.textContent=mode==="quick"?"全部网站":"查看全部"}
-  const sites=getHeroRecentSites();
-  if(!sites.length){const empty=document.createElement("div");empty.className="hero-recent-empty";empty.textContent="访问过的网站会出现在这里";box.append(empty);return}
-  sites.forEach(site=>{
-    const btn=document.createElement("button");btn.type="button";btn.className="hero-quick";btn.title=site.name;
-    btn.append(createSiteIcon(site,"custom-mini-icon"));
-    const copy=document.createElement("span");copy.className="hero-quick-copy";
-    const name=document.createElement("span");name.className="hero-quick-name";name.textContent=site.name;
-    const domain=document.createElement("span");domain.className="hero-quick-domain";domain.textContent=site.domain||safeDomain(site.url);
-    copy.append(name,domain);
-    const arrow=document.createElement("span");arrow.className="hero-quick-arrow";arrow.textContent="↗";
-    btn.append(copy,arrow);
-    btn.onclick=()=>{recordRecent(site.id);window.open(site.url,"_blank","noopener")};
-    box.append(btn);
-  });
-}
-
-function updateNavIndicator(){
-  if(["light","dark","liquid","neon","frosted"].includes(document.documentElement.dataset.theme))return; // legacy rail is hidden in all five supported themes
-  const indicator=$("#navActiveIndicator"),sidebar=$("#sidebar"),list=$("#sidebarCategories");
-  const active=(state.filter==="all"&&!state.query.trim()?$(".nav-btn.scroll-active")||$(".nav-btn.active"):$(".nav-btn.active"));
-  if(!indicator||!active||!sidebar)return;
-  // V20.20: all current themes hide the legacy rail; skip its layout work.
-  if(getComputedStyle(indicator).display==="none")return;
-  const outer=sidebar.getBoundingClientRect(),r=active.getBoundingClientRect();
-  if(list&&list.contains(active)){
-    const clip=list.getBoundingClientRect();
-    if(r.bottom<=clip.top||r.top>=clip.bottom){indicator.classList.remove("ready");return;}
-  }
-  const y=r.top-outer.top+(r.height-36)/2;
-  indicator.style.height="36px";
-  indicator.style.transform=`translate3d(0,${Math.round(y)}px,0)`;
-  indicator.classList.add("ready");
-}
-
 let __contentAnimRAF=0;
 function animateContentIn(){
   const content=$("#content");if(!content)return;
@@ -10840,14 +10655,15 @@ function syncCompactControls(){
 let __sectionSpyTimer=0, __sectionSpyRAF=0, __sectionSpyBound=false;
 let __lastSidebarAutoCategory="", __lastSidebarAutoButton=null;
 let __sidebarFollowDirtyV2166=true;
-document.getElementById("sidebarCategories")?.addEventListener("scroll",()=>{__sidebarFollowDirtyV2166=true},{passive:true});
+const sidebarCategories=document.getElementById("sidebarCategories");
+let sidebarRevealObserver=null,sidebarRevealTarget=null;
+sidebarCategories?.addEventListener("scroll",()=>{__sidebarFollowDirtyV2166=true},{passive:true});
 let __spySectionsV2136=null, __spyOffsetsV2155=null, __spyMaxV2166=0;
 let __spySectionResizeV2166=null, __spyObservedV2166=new Set();
 const spyLiquidV2167=()=>document.documentElement.dataset.theme==='liquid';
 function releaseSpyObserversV2167(){__spySectionResizeV2166?.disconnect();__spyObservedV2166.clear();}
-let spyRootResizeV2167=null;
 function syncSpyObserversV2167(){
- invalidateSpyGeometryV2155();releaseSpyObserversV2167();spyRootResizeV2167?.disconnect();
+ invalidateSpyGeometryV2155();releaseSpyObserversV2167();
  if(typeof IntersectionObserver==='function')bindLiquidSpy2168();
 }
 function observeSpySectionsV2166(sections){
@@ -10891,11 +10707,20 @@ function clearSectionSpy(){
   if(wasFollowing)$$(".nav-btn.scroll-active").forEach(btn=>btn.classList.remove("scroll-active"));
   document.body.classList.remove("scroll-spy-active");
   __lastSidebarAutoCategory="";__lastSidebarAutoButton=null;
-  if(wasFollowing)requestAnimationFrame(updateNavIndicator);
+  if(sidebarRevealTarget)sidebarRevealObserver.unobserve(sidebarRevealTarget);
+  sidebarRevealTarget=null;
 }
 function revealSidebarCategory(btn){
-  const list=document.getElementById("sidebarCategories");
+  const list=sidebarCategories;
   if(!list||!btn||!list.contains(btn)||window.innerWidth<=980)return;
+  if(sidebarRevealObserver){
+    if(sidebarRevealTarget===btn)return;
+    if(sidebarRevealTarget)sidebarRevealObserver.unobserve(sidebarRevealTarget);
+    sidebarRevealObserver.takeRecords();
+    sidebarRevealTarget=btn;
+    sidebarRevealObserver.observe(btn);
+    return;
+  }
   const bounds=list.getBoundingClientRect(),item=btn.getBoundingClientRect();
   if(bounds.height<=0||item.height<=0)return;
   // Natural follow: reveal only when necessary, NEVER centre each row.
@@ -10907,7 +10732,20 @@ function revealSidebarCategory(btn){
   if(!delta)return;
   const max=Math.max(0,list.scrollHeight-list.clientHeight);
   const next=Math.max(0,Math.min(max,list.scrollTop+delta));
-  if(Math.abs(next-list.scrollTop)>1){list.scrollTop=next;requestAnimationFrame(updateNavIndicator);}
+  if(Math.abs(next-list.scrollTop)>1)list.scrollTop=next;
+}
+
+if(sidebarCategories&&typeof IntersectionObserver==="function"){
+  sidebarRevealObserver=new IntersectionObserver(entries=>{
+    const entry=entries.find(item=>item.target===sidebarRevealTarget);
+    if(!entry)return;
+    sidebarRevealObserver.unobserve(entry.target);
+    sidebarRevealTarget=null;
+    const bounds=entry.rootBounds,item=entry.boundingClientRect;
+    if(entry.target!==__lastSidebarAutoButton||!entry.target.isConnected||!bounds?.height||!item.height)return;
+    const delta=item.top<bounds.top?item.top-bounds.top:Math.max(0,item.bottom-bounds.bottom);
+    if(Math.abs(delta)>1)sidebarCategories.scrollBy({top:delta,behavior:"auto"});
+  },{root:sidebarCategories,rootMargin:"-12px 0px",threshold:1});
 }
 
 function setScrollSpyCategory(cat){
@@ -10925,8 +10763,7 @@ function setScrollSpyCategory(cat){
     if(document.body.classList.contains("scroll-spy-active")!==!!selected)document.body.classList.toggle("scroll-spy-active",!!selected);
     __lastSidebarAutoButton=selected;__lastSidebarAutoCategory=selected?cat:"";
     __sidebarFollowDirtyV2166=false;
-    // Reveal on a later frame, after browser has applied the class changes.
-    if(selected){const target=selected;requestAnimationFrame(()=>{if(target===__lastSidebarAutoButton&&target.isConnected)revealSidebarCategory(target)});}
+    if(selected)revealSidebarCategory(selected);
     return;
   }
   $$(".nav-btn").forEach(btn=>{
@@ -10938,16 +10775,13 @@ function setScrollSpyCategory(cat){
   __lastSidebarAutoButton=selected;
   if(selected){
     __sidebarFollowDirtyV2166=false;
-    const changed=cat!==__lastSidebarAutoCategory;
     __lastSidebarAutoCategory=cat;
     // Also recover when a highlighted category has drifted outside the visible region.
     revealSidebarCategory(selected);
-    if(changed)requestAnimationFrame(updateNavIndicator);
   }
 }
-function updateSectionSpyByScroll(verify=false){
+function updateSectionSpyByScroll(){
   if(state.filter!=="all"||state.query.trim()){clearSectionSpy();return}
-  if(!verify&&typeof IntersectionObserver==="function"){if(!__spyIO2168)bindLiquidSpy2168();return;}
   if(!__spySectionsV2136){__spySectionsV2136=$$("#content .section[data-category]").filter(s=>s.dataset.category);observeSpySectionsV2166(__spySectionsV2136);}
   const sections=__spySectionsV2136;
   if(!sections.length){clearSectionSpy();return}
@@ -10956,7 +10790,7 @@ function updateSectionSpyByScroll(verify=false){
   // The three pinned shortcuts are never moved; only the category pane scrolls.
   const marker=Math.min(window.innerHeight*.34,290);
   const scrollY=window.scrollY;
-  const liquid=spyLiquidV2167()&&!verify;
+  const liquid=spyLiquidV2167();
   if(liquid&&!__spyOffsetsV2155){__spyOffsetsV2155=sections.map(s=>s.getBoundingClientRect().top+scrollY);__spyMaxV2166=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);}
   const maxScroll=liquid?__spyMaxV2166:Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
   // Sections are in document order. Binary search preserves the same marker
@@ -10982,15 +10816,16 @@ function scheduleSectionSpy(){
   __sectionSpyTimer=requestAnimationFrame(()=>{
     if(!__sectionSpyBound){
       __sectionSpyBound=true;
-      window.addEventListener('scroll',()=>{
-        if(typeof IntersectionObserver==='function')return;
-        if(__sectionSpyRAF)return;
-        __sectionSpyRAF=requestAnimationFrame(()=>{__sectionSpyRAF=0;updateSectionSpyByScroll()});
-      },{passive:true});
+      if(typeof IntersectionObserver!=='function'){
+        window.addEventListener('scroll',()=>{
+          if(__sectionSpyRAF)return;
+          __sectionSpyRAF=requestAnimationFrame(()=>{__sectionSpyRAF=0;updateSectionSpyByScroll()});
+        },{passive:true});
+      }
       window.addEventListener('resize',()=>{invalidateSpyGeometryV2155();if(typeof IntersectionObserver==='function')bindLiquidSpy2168();else updateSectionSpyByScroll()},{passive:true});
     }
     if(typeof IntersectionObserver==="function")bindLiquidSpy2168();
-    updateSectionSpyByScroll();
+    else updateSectionSpyByScroll();
   });
 }
 const V157_DENSITY_KEY="fxnav_density_v157";
@@ -11113,13 +10948,13 @@ function render(opts={}){
     for(const site of visible){const cat=snapshot.of(site);if(!groups.has(cat))groups.set(cat,[]);groups.get(cat).push(site)}
     for(const c of snapshot.cats){const g=groups.get(c.name);if(g?.length)content.append(sectionBlock(c.name,g,c.icon))}
   }
-  document.body.classList.toggle("sort-mode",!!state.sortMode);syncSortButtonV2159($("#sortModeBtn"));updateCounts();renderHeroRecent();syncCompactControls();scheduleSectionSpy();syncMobileBottomBar();if(opts.animate)animateContentIn();
+  document.body.classList.toggle("sort-mode",!!state.sortMode);syncSortButtonV2159($("#sortModeBtn"));updateCounts();syncCompactControls();scheduleSectionSpy();syncMobileBottomBar();if(opts.animate)animateContentIn();
 }
 function buildNav(){
   const box=$("#categoryNav");box.innerHTML="";
   const snapshot=categorySnapshotV2136(),counts=categoryCountsV2136(allSites(),snapshot);
   snapshot.cats.forEach(c=>{const b=document.createElement("button");b.className="nav-btn";b.dataset.filter=c.name;const i=document.createElement("span");i.className="nav-icon";renderCategoryIcon(i,c.icon||"•");const n=document.createElement("span");n.className="nav-name";n.textContent=c.name;const count=document.createElement("span");count.className="nav-count";count.textContent=counts.get(c.name)||0;b.append(i,n,count);box.append(b)});
-  $$(".nav-btn").forEach(btn=>btn.onclick=()=>{state.filter=btn.dataset.filter;state.query="";$("#searchInput").value="";const compact=$("#compactSearchInput");if(compact)compact.value="";$("#clearSearch").classList.remove("show");document.body.classList.remove("searching");syncNavActive();render({animate:true});$("#sidebar").classList.remove("show");window.scrollTo({top:0,behavior:"smooth"});setTimeout(updateNavIndicator,20)});syncNavActive();requestAnimationFrame(updateNavIndicator);
+  $$(".nav-btn").forEach(btn=>btn.onclick=()=>{state.filter=btn.dataset.filter;state.query="";$("#searchInput").value="";const compact=$("#compactSearchInput");if(compact)compact.value="";$("#clearSearch").classList.remove("show");document.body.classList.remove("searching");syncNavActive();render({animate:true});$("#sidebar").classList.remove("show");window.scrollTo({top:0,behavior:"smooth"})});syncNavActive();
 }
 function fillCategorySelect(sel,current=""){if(!sel)return;sel.innerHTML="";allCategories().forEach(c=>{const o=document.createElement("option");o.value=c.name;o.textContent=c.name;sel.append(o)});if(current&&categoryByName(current))sel.value=current}
 function buildCategorySelect(){fillCategorySelect($("#newCategory"))}
@@ -11172,7 +11007,6 @@ function updateCounts(){
   put("#deletedCount",state.hiddenSites.size+" 个");if($("#movedCount"))put("#movedCount",movedCount()+" 个已调整");
   put("#categoryManageCount",catCount+" 个分类");put("#compactSiteCount",count);
   updateNavCounts(categoryCountsV2136(sites,snapshot));
-  requestAnimationFrame(updateNavIndicator);
 }
 
 /* V21.61 · Shared manager pagination helpers */
@@ -11378,7 +11212,6 @@ ${affected.length} 个网站（包括隐藏的网站）将迁移到「${window.c
   toast(`分类已移除，${affected.length} 个网站转到保留分类；D1 保存中`);
 }
 function refreshCategoryUI(){buildNav();buildCategorySelect();buildMoveCategorySelect();buildMoveSiteOptions();renderCategoryManager();render();renderCustomList();if(editingSiteId){const s=rawSites().find(x=>x.id===editingSiteId);if(s)fillCategorySelect($("#editSiteCategory"),effectiveCategory(s))}}
-function moveCategoryStep(name,delta){const order=allCategories().map(c=>c.name),i=order.indexOf(name),j=i+delta;if(i<0||j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];state.categoryOrder=order;if(!save())return;refreshCategoryUI()}
 function bindCategoryDrag(row){
   row.addEventListener("dragstart",e=>{draggedCategoryName=row.dataset.category;row.classList.add("dragging");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",draggedCategoryName)});
   row.addEventListener("dragend",()=>{row.classList.remove("dragging");draggedCategoryName=""});
@@ -11480,14 +11313,6 @@ function writeLiquidPrefsV1927(value,refresh=true){
   try{localStorage.setItem(LIQUID_UI_LOCAL_KEY,JSON.stringify(clean))}catch{}
   if(refresh)window.__fxLiquidRefreshV1927?.();
 }
-function saveLocalLiquidToStatsV1927(){
-  const prefs=localLiquidPrefsV1927();if(!prefs)return;
-  const stats=getUsageStatsV157();
-  delete stats[LIQUID_UI_LEGACY_SYNC_KEY];
-  stats[LIQUID_UI_SYNC_KEY]=prefs;
-  try{STORE.set('fxnav_usage_stats_v157',JSON.stringify(stats))}catch{}
-}
-
 /* V19.84: Save the two visible glass sliders as administrator D1 UI settings.
  * Legacy per-browser keys migrate once; an existing cloud value wins over legacy
  * values because older versions never recorded edit timestamps. */
@@ -11877,13 +11702,6 @@ function savePendingV1985(snap){
   if(!saved)setCloudStatus("error","本机保护失败","浏览器未能保存待同步快照（可能是本地存储空间不足）。已暂停云端写入，避免无法恢复的修改。");
   return saved;
 }
-function clearPendingIfSyncedV1985(){
-  const pending=parseStored(V17_PENDING_KEY_V1985,null);
-  if(!pending)return;
-  // Never clear unsaved edits queued while a request was being processed.
-  if(JSON.stringify(makeV17Snapshot())===V17.lastSnapshot)STORE.remove(V17_PENDING_KEY_V1985);
-}
-
 function pendingSyncRecordV1981(snap,kind,error,serverRevision){
   const record={createdAt:new Date().toISOString(),baseRevision:Number(snap.baseRevision)||0,
     serverRevision:Number(serverRevision)||0,snapshot:snap,kind,error:String(error||"").slice(0,300),
@@ -12109,7 +11927,6 @@ async function recoverV17OnResumeV206({forcePull=false,forceAuth=false}={}){
     return await requestV17Refresh({quiet:true,force:forcePull});
   }finally{V17.resumeInFlight=false}
 }
-async function reconcileV17OnResume({forcePull=false}={}){return recoverV17OnResumeV206({forcePull,forceAuth:true})}
 function handleV17WindowFocus(){recoverV17OnResumeV206({forceAuth:false})}
 function handleV17VisibilityChange(){if(document.visibilityState==="visible")recoverV17OnResumeV206({forceAuth:false})}
 function handleV17Online(){setTimeout(()=>recoverV17OnResumeV206({forcePull:true,forceAuth:true}),120)}
@@ -12258,36 +12075,6 @@ function hideLoginGateV161(){
   $("#logoutBtn")?.removeAttribute("hidden");
 }
 
-async function checkAuthV161(){
-  if(AUTH_V161.checking)return false;
-  AUTH_V161.checking=true;
-  try{
-    const result=await authFetchV161("me");
-    AUTH_V161.authenticated=!!result.authenticated;
-    AUTH_V161.username=result.username||"";
-    if(AUTH_V161.authenticated){
-      hideLoginGateV161();
-      return true;
-    }
-    showLoginGateV161();
-    return false;
-  }catch(err){
-    AUTH_V161.authenticated=false;
-    if(err.status===401){
-      showLoginGateV161();
-    }else if(err.status===500){
-      showLoginGateV161("服务器登录变量还没配置完成。");
-      setCloudStatus("error","登录未配置","请在 Cloudflare Pages 中配置 NAV_USERNAME / NAV_PASSWORD / SESSION_SECRET");
-    }else{
-      showLoginGateV161("暂时无法连接登录接口，请稍后重试。");
-      setCloudStatus("error","登录接口异常",err.message||"登录接口异常");
-    }
-    return false;
-  }finally{
-    AUTH_V161.checking=false;
-  }
-}
-
 async function doLoginV161(username,password){
   const btn=$("#loginSubmit"),error=$("#loginError");
   if(btn){btn.disabled=true;btn.textContent="正在登录…"}
@@ -12316,27 +12103,6 @@ async function doLoginV161(username,password){
   }
 }
 
-async function logoutV161(){
-  try{await authFetchV161("logout","POST",{})}catch{}
-  AUTH_V161.authenticated=false;
-  AUTH_V161.username="";
-  V17.ready=false;
-  clearTimeout(V17.pushTimer);
-  clearInterval(V17.pullTimer);
-  setCloudStatus("offline","未登录","已退出私人导航");
-  showLoginGateV161("你已退出登录。");
-  $("#loginPassword").value="";
-}
-
-async function initAuthV161(){
-  setCloudStatus("syncing","检查登录…","正在验证私人导航会话");
-  const ok=await checkAuthV161();
-  if(ok){
-    setCloudStatus("syncing","连接云端…","登录有效，正在连接 D1");
-    await initDataDrivenV17();
-  }
-}
-
 $("#loginForm")?.addEventListener("submit",e=>{
   e.preventDefault();
   const username=$("#loginUsername").value.trim();
@@ -12357,10 +12123,6 @@ $("#toggleLoginPassword")?.addEventListener("click",()=>{
     ? '<svg class="password-eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2A10.7 10.7 0 0 1 12 6c6.1 0 9.5 6 9.5 6a16 16 0 0 1-3.1 3.7M6.2 6.2C3.8 7.8 2.5 12 2.5 12s3.4 6 9.5 6c1.1 0 2.1-.2 3-.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>'
     : '<svg class="password-eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>';
   input.focus();
-});
-
-$("#logoutBtn")?.addEventListener("click",async()=>{
-  if(await uiConfirmV1821("退出私人导航登录？"))logoutV161();
 });
 
 /* ===================== V18.7 · Cloud Status ===================== */
@@ -12997,7 +12759,7 @@ let __liquidScrolling2168=false,__liquidQuiet2168=new Set();
 const pageScrollActive2171=()=>__liquidScrolling2168;
 const liquidScrollActive2168=()=>pageScrollActive2171()&&spyLiquidV2167();
 const cardHoverArea=document.getElementById('content');
-let hoveredCard=null,pointerPosition=null;
+let hoveredCard=null,pointerPosition=null,hoverRestoreFrame=0;
 function setCardHover(card){
  if(card===hoveredCard)return;
  const previous=hoveredCard;hoveredCard=card;
@@ -13008,6 +12770,15 @@ function restoreCardHover(){
  if(!pointerPosition||document.hidden)return;
  const hit=document.elementFromPoint(pointerPosition[0],pointerPosition[1]);
  const card=hit?.closest('.card');setCardHover(card&&cardHoverArea.contains(card)?card:null);
+}
+function scheduleCardHoverRestore(){
+ if(!pointerPosition||document.hidden)return;
+ hoverRestoreFrame=requestAnimationFrame(()=>{
+   hoverRestoreFrame=requestAnimationFrame(()=>{
+     hoverRestoreFrame=0;
+     if(!pageScrollActive2171())restoreCardHover();
+   });
+ });
 }
 function trackCardPointer(e){
  if(e.pointerType==='touch')return;
@@ -13028,10 +12799,15 @@ function quietLiquidNode2168(node){if(!node||__liquidQuiet2168.has(node))return;
 function clearLiquidQuiet2168(){for(const node of __liquidQuiet2168)node.classList.remove('fx-liquid-scroll-quiet');__liquidQuiet2168.clear();}
 function setLiquidScrolling2168(on){
  if(__liquidScrolling2168===on)return;__liquidScrolling2168=on;
- if(on){setCardHover(null);for(const node of document.querySelectorAll('.tool-btn,.compact-action'))quietLiquidNode2168(node);}
- else clearLiquidQuiet2168();
+ if(on){
+   cancelAnimationFrame(hoverRestoreFrame);hoverRestoreFrame=0;
+   setCardHover(null);
+   for(const node of document.querySelectorAll('.tool-btn,.compact-action'))quietLiquidNode2168(node);
+ }else{
+   clearLiquidQuiet2168();
+   scheduleCardHoverRestore();
+ }
  if(spyLiquidV2167())document.dispatchEvent(new Event('fxnav-liquid-scroll-state'));
- if(!on)restoreCardHover();
 }
 new MutationObserver(()=>{setLiquidScrolling2168(false);document.documentElement.classList.remove('is-scrolling');}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 let __fxScrollIdleTimer=0;
@@ -13159,23 +12935,21 @@ if(window.matchMedia?.("(hover:hover) and (pointer:fine)").matches){
   },{passive:true});
 }
 
-window.addEventListener("resize",()=>requestAnimationFrame(updateNavIndicator),{passive:true});
-requestAnimationFrame(()=>{document.body.classList.add("page-ready");renderHeroRecent();syncCompactControls();updateNavIndicator()});
+requestAnimationFrame(()=>{document.body.classList.add("page-ready");syncCompactControls()});
 
 
 /* ===================== V15.7 · Command Launcher ===================== */
 let __commandIndex=0,__commandItems=[];
 
-function launcherScoreSite(site,q){return fxSmartSearchScoreV192(site,q);}
 function getLauncherResults(q){
   const query=String(q||"").trim();
-  const sites=allSites().map(site=>({type:"site",site,score:launcherScoreSite(site,query)}))
+  const search=searchQueryV192(query),usageStats=getUsageStatsV157();
+  const sites=allSites().map(site=>({type:"site",site,score:fxSmartSearchScoreV192(site,search,usageStats)}))
     .filter(item=>item.score>-9000).sort((a,b)=>b.score-a.score).slice(0,9);
-  const normalized=fxSearchNormalizeV192(query);
   const cats=query?allCategories().map(category=>{
     const aliases=FX_SEARCH_CATEGORY_ALIASES_V192[category.name]||"";
-    const fields=[category.name,aliases];
-    const parts=normalized.split(" ").filter(Boolean).map(token=>fxSearchTokenScoreV192(token,fields));
+    const fields=[category.name,aliases].map(fxSearchNormalizeV192);
+    const parts=search.tokens.map(token=>fxSearchTokenScoreV192(token,fields));
     return {type:"category",category,score:parts.length&&parts.every(Boolean)?70+parts.reduce((a,b)=>a+b,0): -9999};
   }).filter(item=>item.score>-9000).sort((a,b)=>b.score-a.score).slice(0,3):[];
   const results=[...cats,...sites];
@@ -13267,7 +13041,7 @@ function activateCommandSelection(){
     state.filter=item.category.name;state.query="";
     $("#searchInput").value="";$("#compactSearchInput").value="";
     document.body.classList.remove("searching");syncNavActive();render({animate:true});
-    closeCommandLauncher();window.scrollTo({top:0,behavior:"smooth"});setTimeout(updateNavIndicator,30);
+    closeCommandLauncher();window.scrollTo({top:0,behavior:"smooth"});
   }else if(item.type==="url"){
     window.open(item.url,"_blank","noopener,noreferrer");closeCommandLauncher();
   }else{
@@ -13334,42 +13108,6 @@ if(__sidebarV158){
   });
 }
 
-/* ===================== V15.8 · Sync Architecture =====================
-   V13 数据结构保留。
-   这里增加统一同步入口，后端 API 接入后无需重构页面。
-*/
-const FX_SYNC={
-  version:(window.FXNAV_APP?.build||"V19.32"),
-  enabled:false,
-  user:null,
-  endpoint:"",
-  getPayload(){
-    return {
-      version:this.version,
-      time:Date.now(),
-      favorites:[...state.favorites],
-      recents:state.recents,
-      custom:state.custom,
-      categoryOverrides:state.categoryOverrides,
-      iconOverrides:state.iconOverrides,
-      hiddenSites:[...state.hiddenSites],
-      siteEdits:state.siteEdits,
-      customCategories:state.customCategories,
-      categoryOrder:state.categoryOrder,
-      categoryIconOverrides:state.categoryIconOverrides,
-      siteOrder:state.siteOrder
-    };
-  },
-  async push(){
-    if(!this.enabled||!this.endpoint)return false;
-    return false;
-  },
-  async pull(){
-    if(!this.enabled||!this.endpoint)return false;
-    return false;
-  }
-};
-
 
 /* ===================== V16.2 · Smart Manager Logic Upgrade ===================== */
 (function(){
@@ -13397,7 +13135,6 @@ const FX_SYNC={
       const su=validHttpUrl(site.url);
       if(!su)return false;
       const scanon=canonicalUrl(su.href);
-      const sroot=rootDomainFromHost(su.hostname);
       return scanon===canon;
     })||null;
   }
@@ -13942,7 +13679,7 @@ doLoginV161=async function(username,password){
   const btn=$("#loginSubmit");if(btn&&!btn.disabled)btn.textContent="登录管理";
   return ok;
 };
-logoutV161=async function(){
+async function logoutV161(){
   try{await authFetchV161("logout","POST",{})}catch{}
   AUTH_V161.authenticated=false;AUTH_V161.username="";V17.ready=false;
   promotePendingV206();
@@ -13951,7 +13688,7 @@ logoutV161=async function(){
   await refreshV17FromServer({quiet:true});
   updateAccessUIV178();
   toast("已退出管理员模式，当前为访客只读");
-};
+}
 
 $("#closeLoginGate")?.addEventListener("click",closeLoginGateV178);
 $("#loginGate")?.addEventListener("pointerdown",e=>{if(e.target===$("#loginGate"))closeLoginGateV178()});
@@ -15222,7 +14959,6 @@ updateAccessUIV178();
   const $id=id=>document.getElementById(id);
   const pad=n=>String(n).padStart(2,"0");
   const weekdayLong=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
-  const weekdayShort=["日","一","二","三","四","五","六"];
 
   let calendarCursor=new Date();
   let calendarSelected=new Date();
@@ -15232,7 +14968,6 @@ updateAccessUIV178();
   let lastZoneKey="";
 
   const dateKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-  const monthKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
 
   function sameDate(a,b){
     return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
@@ -15840,19 +15575,6 @@ updateAccessUIV178();
 
 
 
-<script  id="v1823-toolbar-compat"  data-module="script-09.js">
-
-/* Remove text-emoji presentation from mobile toolbar controls without changing behavior. */
-(()=>{
-  const normalize=()=>{
-    const logout=document.getElementById('logoutBtn');if(logout)logout.setAttribute('aria-label','退出登录');
-    const theme=document.getElementById('themeBtn');if(theme)theme.dataset.fxIcon='theme';
-    const compactTheme=document.getElementById('compactThemeBtn');if(compactTheme)compactTheme.dataset.fxIcon='theme';
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',normalize,{once:true});else normalize();
-})();
-
-</script>
 
 
 
@@ -15979,7 +15701,7 @@ updateAccessUIV178();
     const maint=maintenance(),dup=duplicateState(),hidden=Number(state?.hiddenSites?.size)||0,sites=typeof allSites==='function'?allSites().length:0,icons=Number(maint?.kv?.customKeys);const iconCount=Number.isFinite(icons)?icons:localIconCount();
     const orphan=maint?.kv?.enabled?Math.max(0,Number(maint?.kv?.orphanCustomKeys)||0):null;
     const backups=maint?.d1?Math.max(0,Number(maint.d1.backups)||0):null,keep=Math.max(1,Number(maint?.policy?.backupKeep)||20),overBackups=backups===null?null:Math.max(0,backups-keep);
-    const issues=(dup.scanned?dup.count:0)+(orphan||0)+(overBackups||0);const fullyChecked=dup.scanned&&!!maint;const healthText=issues>0?`${issues} 项待处理`:fullyChecked?'良好':'待检查';const healthClass=issues>0?'warn':fullyChecked?'ok':'idle';
+    const issues=(dup.scanned?dup.count:0)+(orphan||0)+(overBackups||0);const fullyChecked=dup.scanned&&!!maint;const healthText=issues>0?`${issues} 项待处理`:fullyChecked?'良好':'待检查';
     const syncAt=Number(localStorage.getItem(SYNC_KEY)||0),backupAt=Number(localStorage.getItem(BACKUP_KEY)||0),rows=dashboardActivityRows(),days=sevenDays(rows),weekTotal=days.reduce((a,b)=>a+b.count,0),recent=rows.slice(-6).reverse();
     const activityCaption=!AUTH_V161?.authenticated?"管理员登录后查看 D1 云端记录":!cloudActivityLoaded?(cloudActivityError?"D1 读取失败 · 未使用本机数据":"正在读取 D1 云端记录"):cloudActivityError?"D1 最近成功读取 · 待同步操作已保留":!online?"最近一次 D1 云端记录 · 当前离线":"D1 云端记录 · 多设备共享";
     const activityEmpty=!AUTH_V161?.authenticated?"请先登录管理员账号，查看 D1 云端活动记录。":!cloudActivityLoaded?(cloudActivityError?"D1 云端活动读取失败。恢复网络或重新登录后会自动重试；本机缓存不会冒充云端记录。":"正在读取 D1 云端活动记录…"):"D1 云端近 7 天暂无管理操作记录。";
@@ -17097,8 +16819,6 @@ html[data-theme="liquid"] body #categoryNav .nav-btn:is(.active,.scroll-active):
   transform:none!important;
 
 }
-/* Preserve the standalone side rail; remove ONLY the redundant stripe INSIDE category buttons. */
-html[data-theme="liquid"] body .nav-active-indicator{display:block!important;}
 html[data-theme="liquid"] body .nav-btn::after{content:none!important;display:none!important;}
 html[data-theme="liquid"] body #categoryNav .nav-btn::before,
 html[data-theme="liquid"] body #categoryNav .nav-btn:hover::before{content:none!important;display:none!important;}
@@ -17277,7 +16997,6 @@ html:not([data-theme="liquid"]) body .compact-actions #compactLiquidBgBtn{displa
 }
 #sidebar .sidebar-categories::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;}
 #sidebar .sidebar-categories .sidebar-bottom{padding:16px 10px 5px;}
-#sidebar .nav-active-indicator{position:absolute;z-index:5;pointer-events:none;}
 @media(max-width:980px){#sidebar .sidebar-categories{touch-action:pan-y!important;}}
 /* Three LEFT toolbar actions: same height, rounded hover and highlight as the right three. */
 .tool-cluster :is(#sortModeBtn,#manageBtn,#densityBtn),
@@ -17337,20 +17056,17 @@ html[data-theme="liquid"]{
 
 /* V19.46: pinned All Sites has a real hover even while the section spy is active.
    Prevent the older scroll-spy and scroll-feedback rules from suppressing it. */
-#sidebar .sidebar-pinned .nav-btn[data-filter="all"]:hover,
-body.scroll-spy-active #sidebar.sidebar-is-scrolling .sidebar-pinned .nav-btn[data-filter="all"]:hover{
+#sidebar .sidebar-pinned .nav-btn[data-filter="all"]:hover{
   background:linear-gradient(105deg,rgba(67,174,255,.83),rgba(102,93,241,.82) 54%,rgba(183,75,210,.80))!important;
   color:#fff!important;
   border-color:rgba(245,251,255,.32)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 5px 13px rgba(44,56,96,.11)!important;
   border-radius:14px!important;clip-path:inset(0 round 14px)!important;transform:none!important;
 }
-#sidebar .sidebar-pinned .nav-btn[data-filter="all"]:hover :is(.nav-icon,.nav-count,.nav-name),
-body.scroll-spy-active #sidebar.sidebar-is-scrolling .sidebar-pinned .nav-btn[data-filter="all"]:hover :is(.nav-icon,.nav-count,.nav-name){
+#sidebar .sidebar-pinned .nav-btn[data-filter="all"]:hover :is(.nav-icon,.nav-count,.nav-name){
  color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;
 }
-#sidebar .sidebar-pinned .nav-btn[data-filter="all"]:hover .nav-icon,
-body.scroll-spy-active #sidebar.sidebar-is-scrolling .sidebar-pinned .nav-btn[data-filter="all"]:hover .nav-icon{
+#sidebar .sidebar-pinned .nav-btn[data-filter="all"]:hover .nav-icon{
  background:rgba(248,251,255,.19)!important;border-color:rgba(255,255,255,.32)!important;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.19)!important;
 }
@@ -18945,7 +18661,6 @@ html[data-theme="liquid"] body.scroll-spy-active #sidebar .nav-btn[data-filter="
 html[data-theme="liquid"] body #sidebar .nav-btn:focus-visible .nav-count{color:#fff!important;-webkit-text-fill-color:#fff!important;}
 html[data-theme="liquid"] body #sidebar .nav-btn:focus-visible .nav-count::after{content:none;}
 html[data-theme="liquid"] body #sidebar .nav-btn:focus-visible{outline:2px solid #ffffff80!important;outline-offset:-3px!important;}
-html[data-theme="liquid"] body #sidebar .nav-active-indicator,
 html[data-theme="liquid"] body #sidebar .nav-btn::before{display:none!important;content:none!important;}
 html[data-theme="liquid"] body #sidebar .sidebar-categories{border-top:1px solid rgba(255,255,255,.10);margin-top:8px;padding-top:0!important;}
 html[data-theme="liquid"] body #sidebar .sidebar-categories::before{content:"网站分类";display:block;padding:11px 12px 5px;font-size:10px;line-height:14px;letter-spacing:.08em;color:rgba(255,255,255,.58);font-weight:500;}
@@ -19011,7 +18726,6 @@ html[data-theme="liquid"] body.scroll-spy-active #sidebar.sidebar :is(.sidebar-p
 html[data-theme="liquid"] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn::before,
 html[data-theme="liquid"] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn::after,
 html[data-theme="liquid"] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn .nav-count::after{content:none!important;display:none!important;}
-html[data-theme="liquid"] body #sidebar.sidebar #navActiveIndicator{display:none!important;}
 /* Light, compact glass icon tile, independent from the selected row edge. */
 html[data-theme="liquid"] body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn .nav-icon{
  box-sizing:border-box!important;display:grid!important;place-items:center!important;
@@ -19079,7 +18793,6 @@ html[data-theme]:not([data-theme="liquid"]) body #sidebar.sidebar :is(.sidebar-p
 html[data-theme]:not([data-theme="liquid"]) body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn:is(.active,.scroll-active){background:var(--nav18-active) border-box!important;border-color:transparent!important;box-shadow:inset 0 1px 0 #ffffff14!important;}
 html[data-theme]:not([data-theme="liquid"]) body.scroll-spy-active #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn[data-filter="all"].active:not(.scroll-active){background:transparent!important;border-color:transparent!important;box-shadow:none!important;}
 html[data-theme]:not([data-theme="liquid"]) body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn::before,html[data-theme]:not([data-theme="liquid"]) body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn::after,html[data-theme]:not([data-theme="liquid"]) body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn .nav-count::after{content:none!important;display:none!important;}
-html[data-theme]:not([data-theme="liquid"]) body #sidebar.sidebar #navActiveIndicator{display:none!important;}
 html[data-theme]:not([data-theme="liquid"]) body #sidebar.sidebar :is(.sidebar-pinned,#categoryNav) .nav-btn .nav-icon{
  box-sizing:border-box!important;display:grid!important;place-items:center!important;
  width:29px!important;height:29px!important;flex:0 0 29px!important;
@@ -19226,10 +18939,9 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
   const desktop=()=>window.innerWidth>1100&&finePointer.matches;
   const enabled=()=>root.dataset.theme==='liquid'&&!root.classList.contains('fx-glass-fallback')&&desktop()&&!root.classList.contains('theme-booting')&&!root.classList.contains('liquid-wallpaper-pending')&&!matchMedia('(prefers-reduced-transparency:reduce)').matches;
   let source='',image=null,blurred=null,ready=false,loadVersion=0;
-  let width=0,height=0,ratio=1,usedBlur=-1,redrawPending=false,rebuildPending=false;
+  let width=0,height=0,usedBlur=-1,redrawPending=false,rebuildPending=false;
   // Geometry changes only on layout, drag structure or hover transitions.
-  let sectionDirty=true,hovered=null,hoverUntil=0;
-  const sectionOf=node=>node?.closest?.('.section')||null;
+  let sectionDirty=true,hoverUntil=0;
 
   const getSource=()=>{
     const plane=document.querySelector('body>.fx-responsive-wallpaper');
@@ -19245,14 +18957,13 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
     const value=parseFloat(getComputedStyle(root).getPropertyValue('--lg-card-blur'));
     return Number.isFinite(value)?Math.max(0,Math.min(value,30)):3;
   };
-  function markGeometry(reset=true){
+  function markGeometry(){
     sectionDirty=true;
   }
-  function invalidateSection(section){markGeometry();}
   function disable(){
     if(!ready&&!root.classList.contains('fx-card-frost-canvas-v2026')&&!canvas.width)return;
     sidebarGeneration++;root.classList.remove('fx-sidebar-cache-v2166');if(sidebarBitmap)URL.revokeObjectURL(sidebarBitmap);sidebarBitmap='';const side=document.getElementById('sidebar');for(const key of ['--fx-sidebar-frost-v2166','--fx-sidebar-size-v2166','--fx-sidebar-pos-v2166'])side?.style.removeProperty(key);ready=false;root.classList.remove('fx-card-frost-canvas-v2026');
-    hovered=null;hoverUntil=0;markGeometry();
+    hoverUntil=0;markGeometry();
     if(canvas.width&&canvas.height)ctx.clearRect(0,0,canvas.width,canvas.height);
     canvas.style.display='none';mask.style.maskImage='none';mask.style.clipPath='';mask.style.height='0';lastPath='';slots=[];movingCards.clear();canvas.width=0;canvas.height=0;blurred=null;
   }
@@ -19293,7 +19004,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
     if(!enabled()||!image||!image.complete||!image.naturalWidth){disable();return;}
     const vw=window.innerWidth,vh=window.innerHeight,dpr=Math.min(1.5,window.devicePixelRatio||1);
     if(vw<1||vh<1)return;
-    width=vw;height=vh;ratio=dpr;
+    width=vw;height=vh;
     const scratch=document.createElement('canvas');
     scratch.width=Math.ceil(vw*dpr);scratch.height=Math.ceil(vh*dpr);
     const sc=scratch.getContext('2d',{alpha:false});
@@ -19339,15 +19050,16 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
     else scheduleDraw();
   }
   finePointer.addEventListener?.('change',scheduleRebuild);
-  document.addEventListener('fxnav-sort-grid-changed',e=>{
-    const groups=e.detail?.groups;if(Array.isArray(groups)&&groups.length){for(const grid of groups)invalidateSection(sectionOf(grid));}else markGeometry();scheduleDraw();
+  document.addEventListener('fxnav-sort-grid-changed',()=>{
+    markGeometry();
+    scheduleDraw();
   });
   // No scroll-driven paint or geometry work in the frost engine.
   window.addEventListener('resize',()=>{markGeometry();scheduleRebuild();},{passive:true});
   window.addEventListener('load',()=>{markGeometry();scheduleDraw();},{once:true,passive:true});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleRebuild();});
   if(typeof ResizeObserver==='function'){
-    const observer=new ResizeObserver(()=>{markGeometry(false);scheduleDraw();});
+    const observer=new ResizeObserver(()=>{markGeometry();scheduleDraw();});
     observer.observe(area);
     const home=document.querySelector('.home-layout');if(home)observer.observe(home);
   }
@@ -19367,7 +19079,7 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
     const {previous,card}=e.detail||{};
     if(previous&&area.contains(previous))movingCards.add(previous);
     if(card&&area.contains(card))movingCards.add(card);
-    hovered=card||null;followHover();
+    followHover();
   });
   let lastMode=root.dataset.theme+'|'+root.classList.contains('fx-glass-fallback')+'|'+root.classList.contains('liquid-wallpaper-pending')+'|'+root.classList.contains('theme-booting')+'|'+root.dataset.liquidClear;
   const opticalKey=()=>['--liquid-bg-image','--lg-card-blur'].map(k=>root.style.getPropertyValue(k)).join('|');
@@ -19378,16 +19090,13 @@ html[data-theme="liquid"].fx-card-frost-canvas-v2026.fx-sidebar-cache-v2166:not(
   );
   new MutationObserver(records=>{
     if(root.dataset.theme!=='liquid')return;
-    let changed=false;
-    for(const record of records){
-      if(record.type!=='childList')continue;
-      if(![...record.addedNodes,...record.removedNodes].some(affectsCards))continue;
-      if(hovered&&!area.contains(hovered))hovered=null;
-      const section=sectionOf(record.target);
-      if(section)invalidateSection(section);else markGeometry();
-      changed=true;
+    const changed=records.some(record=>record.type==='childList'&&
+      [...record.addedNodes,...record.removedNodes].some(affectsCards)
+    );
+    if(changed){
+      markGeometry();
+      scheduleDraw();
     }
-    if(changed)scheduleDraw();
   }).observe(area,{childList:true,subtree:true});
   sync();
 })();
