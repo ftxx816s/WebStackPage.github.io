@@ -4,7 +4,18 @@ import {json,requireAuth,sameOrigin,verifySession,normalizeUsername} from "../_s
 
 const BACKUP_KEEP=20,MAX_ICON_BYTES=1024*1024,AUTO_MAINTENANCE_MS=7*24*60*60*1000,KV_ORPHAN_DELETE_LIMIT=100,MAX_PURGE_SITES_V1964=500;
 
-function normalizeUrl(value){try{const u=new URL(String(value));if(!/^https?:$/.test(u.protocol))return "";u.hash="";u.hostname=u.hostname.toLowerCase();if(u.pathname!=="/")u.pathname=u.pathname.replace(/\/+$/,"");return u.href}catch{return ""}}
+function bookmarkUrls(value){
+  try{
+    const parsed=new URL(String(value));
+    if(!/^https?:$/.test(parsed.protocol))return null;
+    const {href:url,origin}=parsed;
+    parsed.hash="";
+    parsed.hostname=parsed.hostname.toLowerCase();
+    if(parsed.pathname!=="/")parsed.pathname=parsed.pathname.replace(/\/+$/,"");
+    return {url,normalizedUrl:parsed.href,origin};
+  }catch{return null}
+}
+function normalizeUrl(value){return bookmarkUrls(value)?.normalizedUrl||""}
 function domainOf(value){try{return new URL(value).hostname.toLowerCase().replace(/^www\./,"")}catch{return ""}}
 function rootDomain(host){const clean=String(host||"").toLowerCase().replace(/^www\./,"");const p=clean.split(".").filter(Boolean);if(p.length<=2)return clean;const s=p.slice(-2).join("."),special=new Set(["com.cn","net.cn","org.cn","gov.cn","edu.cn","ac.cn","co.uk","org.uk","gov.uk","ac.uk","com.au","net.au","org.au","co.jp","ne.jp","or.jp","com.hk","com.tw","com.sg","com.br"]);return special.has(s)&&p.length>=3?p.slice(-3).join("."):p.slice(-2).join(".")}
 // Only a completed synchronous flag is retained; never retain a request-owned Promise.
@@ -58,9 +69,29 @@ async function commitRevisionMutationV1987(env,owner,build,{retries=3}={}){
   }
   throw lastConflict||new Error("D1 revision changed repeatedly; retry the operation.");
 }
-async function seedIfNeeded(env){const row=await env.DB.prepare(`SELECT 1 AS present FROM sites_v17 LIMIT 1`).first();if(row)return false;
-  // A previously initialized empty database is intentional: never resurrect purged seed sites.
-  if(await getSetting(env,normalizeUsername(env.NAV_USERNAME||"admin"),"revision")!==null)return false;const catStatements=V17_CATEGORIES.map(c=>env.DB.prepare(`INSERT OR IGNORE INTO categories_v17(name,icon,sort_order,is_builtin) VALUES(?,?,?,1)`).bind(c.name,c.icon,c.sort));await env.DB.batch(catStatements);const siteStatements=V17_SITES.map(s=>{const n=normalizeUrl(s.url),d=domainOf(s.url);return env.DB.prepare(`INSERT OR IGNORE INTO sites_v17(id,name,url,normalized_url,domain,root_domain,full_title,category_name,sort_order,is_custom) VALUES(?,?,?,?,?,?,?,?,?,0)`).bind(s.id,s.name,s.url,n,d,rootDomain(d),s.fullTitle,s.category,s.sort)});for(let i=0;i<siteStatements.length;i+=70)await env.DB.batch(siteStatements.slice(i,i+70));return true}
+async function seedIfNeeded(env,owner){
+  const row=await env.DB.prepare(`SELECT 1 AS present FROM sites_v17 LIMIT 1`).first();
+  if(row||await getSetting(env,owner,"revision")!==null)return;
+
+  const sites=V17_SITES.map(site=>{
+    const domain=domainOf(site.url);
+    return {...site,normalizedUrl:normalizeUrl(site.url),domain,rootDomain:rootDomain(domain)};
+  });
+  const statements=[
+    env.DB.prepare(`INSERT OR IGNORE INTO categories_v17(name,icon,sort_order,is_builtin)
+      SELECT json_extract(value,'$.name'),json_extract(value,'$.icon'),json_extract(value,'$.sort'),1
+      FROM json_each(?)`).bind(JSON.stringify(V17_CATEGORIES)),
+    env.DB.prepare(`INSERT OR IGNORE INTO sites_v17(id,name,url,normalized_url,domain,root_domain,full_title,category_name,sort_order,is_custom)
+      SELECT json_extract(value,'$.id'),json_extract(value,'$.name'),json_extract(value,'$.url'),
+        json_extract(value,'$.normalizedUrl'),json_extract(value,'$.domain'),json_extract(value,'$.rootDomain'),
+        json_extract(value,'$.fullTitle'),json_extract(value,'$.category'),json_extract(value,'$.sort'),0
+      FROM json_each(?)`).bind(JSON.stringify(sites)),
+    env.DB.prepare(`INSERT INTO settings_v17(owner,key,value) VALUES(?,'revision','1')`).bind(owner)
+  ];
+  // Publish the seed and its initial revision together so readers never see a partial catalog.
+  try{await commitAtomicV1968(env,owner,0,statements)}
+  catch(error){if(error?.status!==409)throw error}
+}
 function dataUrlParts(v){const m=String(v||"").match(/^data:(image\/(?:png|jpeg|jpg|webp|gif|x-icon|vnd\.microsoft\.icon));base64,(.+)$/i);if(!m)return null;try{const raw=atob(m[2]),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));return {type:m[1].replace("image/jpg","image/jpeg"),bytes}}catch{return null}}
 async function migrateFromV16(env,owner){
   if(await getSetting(env,owner,"migrated_v16"))return "already";
@@ -80,16 +111,16 @@ async function migrateFromV16(env,owner){
     }
     if(Array.isArray(d.custom)){
       for(const site of d.custom){
-        const n=normalizeUrl(site?.url);if(!n)continue;
-        const domain=domainOf(n),cat=String(d.categoryOverrides?.[site.id]||site.category||V17_CATEGORIES[0].name);
-        await env.DB.prepare(`INSERT OR IGNORE INTO sites_v17(id,name,url,normalized_url,domain,root_domain,full_title,category_name,sort_order,is_custom,icon_url) VALUES(?,?,?,?,?,?,?,?,?,1,?)`).bind(String(site.id),String(site.name||domain),n,n,domain,rootDomain(domain),String(site.fullTitle||site.name||domain),cat,999,String(site.iconUrl||"")).run();
+        const urls=bookmarkUrls(site?.url);if(!urls)continue;
+        const domain=domainOf(urls.url),cat=String(d.categoryOverrides?.[site.id]||site.category||V17_CATEGORIES[0].name);
+        await env.DB.prepare(`INSERT OR IGNORE INTO sites_v17(id,name,url,normalized_url,domain,root_domain,full_title,category_name,sort_order,is_custom,icon_url) VALUES(?,?,?,?,?,?,?,?,?,1,?)`).bind(String(site.id),String(site.name||domain),urls.url,urls.normalizedUrl,domain,rootDomain(domain),String(site.fullTitle||site.name||domain),cat,999,String(site.iconUrl||"")).run();
       }
     }
     if(d.siteEdits&&typeof d.siteEdits==="object"&&!Array.isArray(d.siteEdits)){
       for(const [id,e] of Object.entries(d.siteEdits)){
-        const n=normalizeUrl(e?.url);if(!n)continue;
-        const domain=domainOf(n);
-        await env.DB.prepare(`UPDATE sites_v17 SET name=?,url=?,normalized_url=?,domain=?,root_domain=?,full_title=?,icon_url=?,updated_at=CURRENT_TIMESTAMP WHERE id=?`).bind(String(e?.name||domain),n,n,domain,rootDomain(domain),String(e?.name||domain),String(e?.iconUrl||""),id).run();
+        const urls=bookmarkUrls(e?.url);if(!urls)continue;
+        const domain=domainOf(urls.url);
+        await env.DB.prepare(`UPDATE sites_v17 SET name=?,url=?,normalized_url=?,domain=?,root_domain=?,full_title=?,icon_url=?,updated_at=CURRENT_TIMESTAMP WHERE id=?`).bind(String(e?.name||domain),urls.url,urls.normalizedUrl,domain,rootDomain(domain),String(e?.name||domain),String(e?.iconUrl||""),id).run();
       }
     }
     if(d.categoryOverrides&&typeof d.categoryOverrides==="object"&&!Array.isArray(d.categoryOverrides)){
@@ -352,7 +383,18 @@ function validateSnapshot(body){
   return {cats,sites,dups,error:""};
 }
 function incomingCategory(c){const name=String(c?.name||"").trim();if(!name)return null;return {name,icon:String(c?.icon||"•"),sort_order:Number(c?.sortOrder??c?.sort_order)||0,is_builtin:(c?.isBuiltin??c?.is_builtin)?1:0}}
-function incomingSite(s){const id=String(s?.id||"").trim(),n=normalizeUrl(s?.url);if(!id||!n)return null;const d=domainOf(n),deleted=(s?.isDeleted??s?.is_deleted)?1:0;return {id,name:String(s?.name||d),url:n,normalized_url:deleted?`deleted:${id}`:n,domain:d,root_domain:rootDomain(d),full_title:String(s?.fullTitle??s?.full_title??s?.name??d),category_name:String(s?.category_name??s?.category??V17_CATEGORIES[0].name),sort_order:Number(s?.sortOrder??s?.sort_order)||0,is_favorite:(s?.isFavorite??s?.is_favorite)?1:0,is_deleted:deleted,is_custom:(s?.isCustom??s?.is_custom)?1:0,icon_url:String(s?.iconUrl??s?.icon_url??"")}}
+function incomingSite(s){
+  const id=String(s?.id||"").trim(),urls=bookmarkUrls(s?.url);
+  if(!id||!urls)return null;
+  const domain=domainOf(urls.url),deleted=(s?.isDeleted??s?.is_deleted)?1:0;
+  return {
+    id,name:String(s?.name||domain),url:urls.url,normalized_url:deleted?`deleted:${id}`:urls.normalizedUrl,
+    domain,root_domain:rootDomain(domain),full_title:String(s?.fullTitle??s?.full_title??s?.name??domain),
+    category_name:String(s?.category_name??s?.category??V17_CATEGORIES[0].name),
+    sort_order:Number(s?.sortOrder??s?.sort_order)||0,is_favorite:(s?.isFavorite??s?.is_favorite)?1:0,
+    is_deleted:deleted,is_custom:(s?.isCustom??s?.is_custom)?1:0,icon_url:String(s?.iconUrl??s?.icon_url??"")
+  };
+}
 function sameCategory(a,b){return !!a&&String(a.icon||"•")===b.icon&&Number(a.sort_order||0)===b.sort_order&&Number(a.is_builtin||0)===b.is_builtin}
 function sameSite(a,b){return !!a&&String(a.name||"")===b.name&&String(a.url||"")===b.url&&String(a.normalized_url||"")===b.normalized_url&&String(a.domain||"")===b.domain&&String(a.root_domain||"")===b.root_domain&&String(a.full_title||"")===b.full_title&&String(a.category_name||"")===b.category_name&&Number(a.sort_order||0)===b.sort_order&&Number(a.is_favorite||0)===b.is_favorite&&Number(a.is_deleted||0)===b.is_deleted&&Number(a.is_custom||0)===b.is_custom&&String(a.icon_url||"")===b.icon_url}
 // V19.68: an optimistic revision gate executes inside the SAME D1 batch as all writes.
@@ -678,8 +720,9 @@ async function serveIcon(env,site,{bypassCache=false}={}){
   if(site.icon_url&&/^https?:\/\//i.test(site.icon_url)){
     try{const u=new URL(site.icon_url);if(checkedRemoteUrl(u.href))sources.push(u.href)}catch{}
   }
+  const origin=bookmarkUrls(site.url)?.origin;
+  if(origin)sources.push(`https://www.google.com/s2/favicons?sz=256&domain_url=${encodeURIComponent(origin)}`);
   sources.push(
-    `https://www.google.com/s2/favicons?sz=256&domain_url=${encodeURIComponent(site.url)}`,
     `https://icon.horse/icon/${encodeURIComponent(host||site.domain)}`,
     `https://icons.duckduckgo.com/ip3/${encodeURIComponent(host||site.domain)}.ico`
   );
@@ -884,9 +927,9 @@ export async function onRequest(context){const {request,env}=context;try{const u
   await ensureSchema(env);const owner=normalizeUsername(env.NAV_USERNAME||"admin");
   // Public read endpoints: no password required.
   if(mode==="bootstrap"&&request.method==="GET"){
-    const seeded=await seedIfNeeded(env);let session=null;try{session=await verifySession(request,env)}catch{}
-    if(session){const source=await migrateFromV16(env,owner);if(seeded&&!await getSetting(env,owner,"revision"))await setSetting(env,owner,"revision","1");const payload=await buildBootstrap(env,owner,source,{publicView:false});await maybeAutoMaintenance(context,env,owner);return json(payload)}
-    if(seeded&&!await getSetting(env,owner,"revision"))await setSetting(env,owner,"revision","1");return json(await buildBootstrap(env,owner,"public",{publicView:true}));
+    await seedIfNeeded(env,owner);let session=null;try{session=await verifySession(request,env)}catch{}
+    if(session){const source=await migrateFromV16(env,owner);const payload=await buildBootstrap(env,owner,source,{publicView:false});await maybeAutoMaintenance(context,env,owner);return json(payload)}
+    return json(await buildBootstrap(env,owner,"public",{publicView:true}));
   }
   if(mode==="icon"&&request.method==="GET"){
     const id=String(url.searchParams.get("site")||"");const site=await env.DB.prepare(`SELECT * FROM sites_v17 WHERE id=? LIMIT 1`).bind(id).first();if(!site)return json({ok:false,error:"Site not found."},404);return await serveIcon(env,site)
@@ -923,13 +966,13 @@ export async function onRequest(context){const {request,env}=context;try{const u
   if(mode==="add-studio-link"&&request.method==="POST"){
     if(!sameOrigin(request))return json({ok:false,error:"Invalid origin."},403);
     const body=await readBoundedJsonV1972(request,16*1024);
-    const raw=typeof body?.url==="string"?body.url.trim():"",name=typeof body?.name==="string"?body.name.trim():"",category=typeof body?.category==="string"?body.category.trim():"",n=normalizeUrl(raw);
-    if(!n||raw.length>2000||!name||name.length>120||!category||category.length>64)return json({ok:false,error:"网站名称、网址或分类无效。"},400);
+    const raw=typeof body?.url==="string"?body.url.trim():"",name=typeof body?.name==="string"?body.name.trim():"",category=typeof body?.category==="string"?body.category.trim():"",urls=bookmarkUrls(raw);
+    if(!urls||raw.length>2000||!name||name.length>120||!category||category.length>64)return json({ok:false,error:"网站名称、网址或分类无效。"},400);
     const committed=await commitRevisionMutationV1987(env,auth.owner,async()=>{
-      const existing=await env.DB.prepare(`SELECT id,name,category_name FROM sites_v17 WHERE normalized_url=? AND is_deleted=0`).bind(n).first();
+      const existing=await env.DB.prepare(`SELECT id,name,category_name FROM sites_v17 WHERE normalized_url=? AND is_deleted=0`).bind(urls.normalizedUrl).first();
       if(existing)return {unchanged:true,result:{status:"exists",site:existing}};
       const deleted=(await env.DB.prepare(`SELECT id,name,url,category_name FROM sites_v17 WHERE is_deleted=1`).all()).results||[];
-      const recycled=deleted.find(row=>normalizeUrl(row.url)===n);
+      const recycled=deleted.find(row=>normalizeUrl(row.url)===urls.normalizedUrl);
       if(recycled)return {unchanged:true,result:{status:"recycled",site:{id:recycled.id,name:recycled.name,category_name:recycled.category_name}}};
       if(!await env.DB.prepare(`SELECT name FROM categories_v17 WHERE name=?`).bind(category).first())throw Object.assign(new Error("分类已不存在，请刷新后重新选择。"),{status:409});
       const count=await env.DB.prepare(`SELECT COUNT(*) AS n FROM sites_v17`).first();
@@ -937,8 +980,8 @@ export async function onRequest(context){const {request,env}=context;try{const u
       const row=await env.DB.prepare(`SELECT COALESCE(MAX(sort_order),-1) AS last FROM sites_v17 WHERE category_name=? AND is_deleted=0`).bind(category).first();
       const sort=Number(row?.last??-1)+1;
       if(!Number.isFinite(sort)||sort>1000000)throw Object.assign(new Error("分类排序已达上限，请先整理分类。"),{status:409});
-      const id="custom_"+crypto.randomUUID(),domain=domainOf(n);
-      return {statements:[env.DB.prepare(`INSERT INTO sites_v17(id,name,url,normalized_url,domain,root_domain,full_title,category_name,sort_order,is_custom) VALUES(?,?,?,?,?,?,?,?,?,1)`).bind(id,name,n,n,domain,rootDomain(domain),name,category,sort)],result:{status:"added",site:{id,name,category_name:category}}};
+      const id="custom_"+crypto.randomUUID(),domain=domainOf(urls.url);
+      return {statements:[env.DB.prepare(`INSERT INTO sites_v17(id,name,url,normalized_url,domain,root_domain,full_title,category_name,sort_order,is_custom) VALUES(?,?,?,?,?,?,?,?,?,1)`).bind(id,name,urls.url,urls.normalizedUrl,domain,rootDomain(domain),name,category,sort)],result:{status:"added",site:{id,name,category_name:category}}};
     });
     return json({ok:true,...committed});
   }

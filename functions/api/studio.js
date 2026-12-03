@@ -45,13 +45,46 @@ async function transferItems(db,owner,b){
  const changed=result.results||[];if(changed.filter(x=>x.kind===targetKind&&!x.deleted).length!==rows.length)return bad('分类或条目已被其他设备修改，请刷新后重试。',409);
  return json({ok:true,items:requested.map(x=>({id:x.id,newId:x.newId})),changed});
 }
+const PUBLISHED_RECORD = "kind='record' AND deleted=0 AND json_type(body,'$.public')='true'";
+const CATALOG_KINDS = "kind IN ('tool','resource','palette')";
+const PUBLIC_PREFERENCES = {
+ categories_tool:'categories', categories_resource:'categories',
+ categories_palette:'categories', categories_record:'categories',
+ order_tool:'ids', order_resource:'ids', home_shortcuts:'shortcuts'
+};
+const PUBLIC_PREFERENCE_IDS = Object.keys(PUBLIC_PREFERENCES).map(id=>"'"+id+"'").join(',');
+const PUBLIC_FIELDS = ['title','url','category','description','cover','label','license','font'];
+const PUBLIC_KIND_FIELDS = {
+ palette:['colors','stops','angle','paletteStyle'],
+ record:['date','public','projectVersion','tags','gallery','visual']
+};
+function publicSnapshot(rows,deferred){
+ const recordCategories=new Set();
+ const items=rows.map(r=>{
+  const item={kind:r.kind,id:r.id,version:r.version,deleted:!!r.deleted};
+  if(item.deleted)return item;
+  const source=deferred?deferredRow(r,true):JSON.parse(r.body);
+  const fields=r.kind==='preference'?[PUBLIC_PREFERENCES[r.id]]:[...PUBLIC_FIELDS,...(PUBLIC_KIND_FIELDS[r.kind]||[])];
+  item.data=Object.fromEntries(fields.filter(k=>Object.hasOwn(source,k)).map(k=>[k,source[k]]));
+  if(r.kind==='record')recordCategories.add(item.data.category);
+  return item;
+ });
+ const recordPref=items.find(r=>r.kind==='preference'&&r.id==='categories_record');
+ if(recordPref)recordPref.data.categories=(Array.isArray(recordPref.data.categories)?recordPref.data.categories:[]).filter(c=>recordCategories.has(c));
+ return items;
+}
 let studioSchemaReady=false;
 async function ensureStudioSchema(env){if(studioSchemaReady)return;await env.DB.prepare('CREATE TABLE IF NOT EXISTS studio_items_v2100(owner TEXT NOT NULL, kind TEXT NOT NULL, id TEXT NOT NULL, body TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1, deleted INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(owner,kind,id))').run();studioSchemaReady=true;}
-export async function onRequest({request,env}){try{const params=new URL(request.url).searchParams,coverRead=request.method==='GET'&&params.get('mode')==='cover',publicRead=request.method==='GET'&&(params.get('mode')==='public'||(coverRead&&params.get('access')==='public')),deferred=params.get('covers')==='deferred';let owner;if(publicRead){if(!env.DB||!env.NAV_USERNAME)return json({ok:false,error:'Server bindings are not configured.'},500);owner=normalizeUsername(env.NAV_USERNAME)}else{const auth=await requireAuth(request,env);if(auth.error)return auth.error;owner=auth.owner}await ensureStudioSchema(env);const db=typeof env.DB.withSession==='function'?env.DB.withSession('first-primary'):env.DB;
-if(coverRead){const kind=params.get('kind'),id=params.get('id'),version=Number(params.get('v'));if(!['record','resource','palette','tool'].includes(kind)||!id||!ID.test(id)||!Number.isSafeInteger(version)||version<1||(publicRead&&kind!=='record'))return json({ok:false,error:'封面不存在'},404);const row=await db.prepare("SELECT json_extract(body,'$.cover') AS cover FROM studio_items_v2100 WHERE owner=? AND kind=? AND id=? AND version=? AND deleted=0"+(publicRead?" AND json_extract(body,'$.public')=1":"")).bind(owner,kind,id,version).first();const image=decodeCover(row?.cover);if(!image)return json({ok:false,error:'封面不存在'},404);return new Response(image.bytes,{headers:{'Content-Type':image.type,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'}})}
+export async function onRequest({request,env}){try{const params=new URL(request.url).searchParams,coverRead=request.method==='GET'&&params.get('mode')==='cover',catalogRead=request.method==='GET'&&params.get('mode')==='catalog',publicRead=catalogRead||(request.method==='GET'&&(params.get('mode')==='public'||(coverRead&&params.get('access')==='public'))),deferred=params.get('covers')==='deferred';let owner;if(publicRead){if(!env.DB||!env.NAV_USERNAME)return json({ok:false,error:'Server bindings are not configured.'},500);owner=normalizeUsername(env.NAV_USERNAME)}else{const auth=await requireAuth(request,env);if(auth.error)return auth.error;owner=auth.owner}await ensureStudioSchema(env);const db=typeof env.DB.withSession==='function'?env.DB.withSession('first-primary'):env.DB;
+if(coverRead){const kind=params.get('kind'),id=params.get('id'),version=Number(params.get('v'));if(!['record','resource','palette','tool'].includes(kind)||!id||!ID.test(id)||!Number.isSafeInteger(version)||version<1)return json({ok:false,error:'封面不存在'},404);const row=await db.prepare("SELECT json_extract(body,'$.cover') AS cover FROM studio_items_v2100 WHERE owner=? AND kind=? AND id=? AND version=? AND deleted=0"+(publicRead?` AND (${CATALOG_KINDS} OR (${PUBLISHED_RECORD}))`:"")).bind(owner,kind,id,version).first();const image=decodeCover(row?.cover);if(!image)return json({ok:false,error:'封面不存在'},404);return new Response(image.bytes,{headers:{'Content-Type':image.type,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'}})}
 // Strip embedded cover text in SQLite before serializing D1 list results; no schema migration.
 const projection=deferred?`CASE WHEN kind IN ('record','resource','palette','tool') AND (json_extract(body,'$.cover') GLOB 'data:image/jpeg;base64,*' OR json_extract(body,'$.cover') GLOB 'data:image/png;base64,*' OR json_extract(body,'$.cover') GLOB 'data:image/webp;base64,*') THEN json_remove(body,'$.cover') ELSE body END AS body, CASE WHEN kind IN ('record','resource','palette','tool') AND (json_extract(body,'$.cover') GLOB 'data:image/jpeg;base64,*' OR json_extract(body,'$.cover') GLOB 'data:image/png;base64,*' OR json_extract(body,'$.cover') GLOB 'data:image/webp;base64,*') THEN 1 ELSE 0 END AS has_deferred_cover`:'body';
-if(publicRead){const rows=(await db.prepare(`SELECT kind,id,${projection},version FROM studio_items_v2100 WHERE owner=? AND kind='record' AND deleted=0 AND json_extract(body,'$.public')=1 ORDER BY updated_at DESC`).bind(owner).all()).results||[];return json({ok:true,items:rows.map(r=>({kind:r.kind,id:r.id,version:r.version,deleted:false,data:deferred?deferredRow(r,publicRead):JSON.parse(r.body)})).filter(r=>r.data.public===true)})}
+if(publicRead){
+ // Catalog tombstones suppress bundled cards. Private records and account preferences stay out of this snapshot.
+ const scope=catalogRead?`${CATALOG_KINDS} OR (${PUBLISHED_RECORD}) OR (kind='preference' AND deleted=0 AND id IN (${PUBLIC_PREFERENCE_IDS}))`:PUBLISHED_RECORD;
+ const rows=(await db.prepare(`SELECT kind,id,${projection},version,deleted FROM studio_items_v2100 WHERE owner=? AND (${scope}) ORDER BY updated_at DESC`).bind(owner).all()).results||[];
+ return json({ok:true,items:publicSnapshot(rows,deferred)});
+}
 if(request.method==='GET'&&params.get('mode')==='appearance'){const row=await db.prepare("SELECT version,deleted,body FROM studio_items_v2100 WHERE owner=? AND kind='preference' AND id='nav_appearance'").bind(owner).first();return json({ok:true,item:row?{version:row.version,deleted:!!row.deleted,data:JSON.parse(row.body)}:null})}
 if(request.method==='GET'){const rows=(await db.prepare(`SELECT kind,id,${projection},version,deleted FROM studio_items_v2100 WHERE owner=? ORDER BY updated_at DESC`).bind(owner).all()).results||[];return json({ok:true,username:owner,items:rows.map(r=>({kind:r.kind,id:r.id,version:r.version,deleted:!!r.deleted,...(!r.deleted?{data:deferred?deferredRow(r,publicRead):JSON.parse(r.body)}:{})}))})}
 if(request.method!=='POST')return json({ok:false,error:'Method not allowed'},405);if(!sameOrigin(request))return json({ok:false,error:'Invalid origin'},403);const b=await readBody(request);if(b?.op==='move')return await moveItems(db,owner,b);if(b?.op==='transfer')return await transferItems(db,owner,b);const kind=b?.kind,id=b?.id,expected=b?.version;if(!KINDS.has(kind)||(kind==='preference'&&id!=='home_shortcuts'&&id!=='nav_appearance'&&!/^categories_(tool|resource|palette|record)$/.test(id)&&!/^order_(tool|resource)$/.test(id))||typeof id!=='string'||!ID.test(id)||!Number.isInteger(expected)||expected<0||!['save','delete'].includes(b.op))return json({ok:false,error:'Invalid parameters'},400);const deleted=b.op==='delete'?1:0;let data=deleted?{}:clean(kind,b.data,id);if(!deleted&&expected>0&&['record','resource','palette','tool'].includes(kind)){const prior=await db.prepare('SELECT body FROM studio_items_v2100 WHERE owner=? AND kind=? AND id=? AND version=? AND deleted=0').bind(owner,kind,id,expected).first();if(prior)data={...JSON.parse(prior.body),...data}}const body=JSON.stringify(data);let r;if(expected===0){r=await db.prepare('INSERT OR IGNORE INTO studio_items_v2100(owner,kind,id,body,version,deleted) VALUES(?,?,?,?,1,?)').bind(owner,kind,id,body,deleted).run()}else{r=await db.prepare('UPDATE studio_items_v2100 SET body=?,version=version+1,deleted=?,updated_at=CURRENT_TIMESTAMP WHERE owner=? AND kind=? AND id=? AND version=?').bind(body,deleted,owner,kind,id,expected).run()}if(Number(r.meta?.changes)!==1)return json({ok:false,error:'其他设备已修改该条目，请刷新后重试。'},409);return json({ok:true,item:{kind,id,version:expected+1,deleted:!!deleted,data}})}catch(e){return json({ok:false,error:e.status?e.message:'创意工作台数据服务暂不可用'},e.status||500)}}
