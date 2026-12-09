@@ -109,9 +109,14 @@ function initSlides(){
   }
   return layer;
  }
+ function updateSlideWindow(){
+  const n=slides.length;
+  const windowIndices=n>2?[(idx+n-1)%n,idx,(idx+1)%n]:slides.map((_,i)=>i);
+  $$('[data-slide]',controlBox).forEach((b,j)=>{const i=windowIndices[j];if(i===undefined)return;b.dataset.slide=String(i);b.classList.toggle('on',idx===i);b.setAttribute('aria-pressed',String(idx===i));b.setAttribute('aria-label',`展示 ${i+1}：${slides[i].title}`)});
+ }
  function syncControls(){
   count.textContent=String(idx+1).padStart(2,'0');label.textContent=shown.label;
-  $$('[data-slide]',controlBox).forEach((b,j)=>{b.classList.toggle('on',idx===j);b.setAttribute('aria-pressed',String(idx===j))});
+  updateSlideWindow();
   const bars=$$('.visual-progress span',progress);bars.forEach((b,j)=>{b.classList.toggle('past',j<idx);b.classList.toggle('current',j===idx)});
   if(motion.matches||slides.length<2)return;
   animation=bars[idx].firstElementChild.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration,easing:'linear',fill:'forwards'});
@@ -163,16 +168,17 @@ function initSlides(){
   // Release obsolete images and never retain a cover across a permission change.
   const sources=new Set(slides.map(s=>s.image));for(const src of cache.keys())if(!sources.has(src)||shownScope!==scope)cache.delete(src);
   if(shownScope!==scope||!slides.some(s=>s.key===previous))clearCard('正在同步封面…');
-  controlBox.innerHTML=slides.map((s,i)=>`<button type="button" data-slide="${i}" aria-label="展示 ${i+1}：${esc(s.title)}" aria-pressed="false"></button>`).join('');
+  const arrow=step=>`<button type="button" class="slide-arrow" data-slide-step="${step}" aria-label="${step<0?'上一张':'下一张'}"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${step<0?'M10 3.5 5.5 8 10 12.5':'M6 3.5 10.5 8 6 12.5'}"/></svg></button>`;
+  controlBox.innerHTML=slides.length>1?arrow(-1)+slides.slice(0,3).map((_,i)=>`<button type="button" class="slide-dot" data-slide="${i}" aria-pressed="false"></button>`).join('')+arrow(1):'';
   progress.innerHTML=slides.map(()=>'<span><i></i></span>').join('');total.textContent='/ '+String(slides.length).padStart(2,'0');
   if(!slides.length){clearCard(scope!=='none'?'暂无设计工具或创意资源':cloudState==='offline'?'云端暂不可用':'等待同步工作台封面');return;}
   const retained=slides.findIndex(s=>s.key===previous);const target=retained<0?0:retained;
   // Start the requested cover first, then warm all remaining covers once per snapshot.
   preload(slides[target].image);for(const s of slides)preload(s.image);
-  if(shown){idx=target;count.textContent=String(idx+1).padStart(2,'0');$$('[data-slide]',controlBox).forEach((b,j)=>{b.classList.toggle('on',idx===j);b.setAttribute('aria-pressed',String(idx===j))});}
+  idx=target;updateSlideWindow();if(shown)count.textContent=String(idx+1).padStart(2,'0');
   go(target);
  };
- controlBox.addEventListener('click',e=>{const b=e.target.closest('[data-slide]');if(b)go(Number(b.dataset.slide))});
+ controlBox.addEventListener('click',e=>{const step=e.target.closest('[data-slide-step]');if(step){go(idx+Number(step.dataset.slideStep));return}const b=e.target.closest('[data-slide]');if(b)go(Number(b.dataset.slide))});
  visual.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){pointerHeld=true;syncPause()}});
  visual.addEventListener('pointerleave',()=>{pointerHeld=false;syncPause()});
  visual.addEventListener('focusin',e=>{focusHeld=e.target.matches(':focus-visible');syncPause()});
@@ -182,7 +188,7 @@ function initSlides(){
  refreshHomeSlides();
 }
 const pageNames={utilities:['UTILITIES / LINKS','设计工具','收藏常用设计网站，点击直达。'],time:['DESIGN / ARCHIVE','记录线','让每一次创作，都成为可回顾的足迹。'],colors:['COLORS / COLOR SPACE','色彩实验室','发现、收藏与创造属于你的色彩。'],resource:['RESOURCES / CREATIVE LIBRARY','创意资源','从字体到规范，从灵感到实用资源。']};
-function pageShell(){const [en,title,sub]=pageNames[page];document.title=title+' · 私人导航 V21.83';$('#main').className='page';$('#main').innerHTML=`<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar"><div class="left"><span class="count" id="count"></span><button class="btn" data-action="favorites" id="fav-filter">${icon('star')} 我的收藏</button></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="notice" class="notice"></div><div id="grid"></div>`;const field=$('#page-search');let pendingFrame=0;const update=()=>{const next=field.value;if(next===query)return;query=next;moveSelection.clear();if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;if(field.isConnected)renderGrid()})};field.addEventListener('input',e=>{if(!e.isComposing)update()});field.addEventListener('compositionend',update);renderGrid()}
+function pageShell(){const [en,title,sub]=pageNames[page];document.title=title+' · 私人导航 V21.90';$('#main').className='page';$('#main').innerHTML=`<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar"><div class="left"><span class="count" id="count"></span><button class="btn" data-action="favorites" id="fav-filter">${icon('star')} 我的收藏</button></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="notice" class="notice"></div><div id="grid"></div>`;const field=$('#page-search');let pendingFrame=0;const update=()=>{const next=field.value;if(next===query)return;query=next;moveSelection.clear();if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;if(field.isConnected)renderGrid()})};field.addEventListener('input',e=>{if(!e.isComposing)update()});field.addEventListener('compositionend',update);renderGrid()}
 function customCategories(k=kind){const categories=visiblePreference('categories_'+k)?.categories;return (Array.isArray(categories)?categories:[]).filter(c=>typeof c==='string'&&c&&c!=='全部')}
 async function saveCategories(list,k=kind,expected){return mutate('preference','categories_'+k,{categories:list},'save',expected)}
 function categoryManager(){if(!admin||!cloud){account();return}const k=kind;let list=[...customCategories(k)];const version=items.find(x=>x.kind==='preference'&&x.id==='categories_'+k)?.version||0;dialog('分类管理',`<form id="category-form" class="category-editor"><p class="notice">只显示自己创建的分类。移除分类不会删除其中的网址或历史内容，仍可在“全部”查看。</p><div class="row"><input type="text" id="category-name" maxlength="40" placeholder="输入分类名称" aria-label="分类名称"><button type="button" class="btn" id="category-add">${icon('plus')} 添加</button></div><div id="category-list"></div><p id="category-error" class="notice" role="alert"></p><div class="row link-editor-actions"><button type="button" class="btn" data-action="close">取消</button><button class="btn primary" type="submit">保存分类</button></div></form>`,'link-editor');const form=$('#category-form'),error=$('#category-error',form),field=$('#category-name',form);function render(){$('#category-list',form).innerHTML=list.length?list.map((c,i)=>`<div class="category-row"><span>${esc(c)}</span><button type="button" class="iconbtn" data-cat-remove="${i}" aria-label="移除 ${esc(c)}">${icon('trash')}</button></div>`).join(''):'<div class="empty">还没有自定义分类</div>';$$('[data-cat-remove]',form).forEach(b=>b.onclick=()=>{list.splice(+b.dataset.catRemove,1);render()})}function add(){const name=field.value.trim();if(!name||name==='全部'||list.includes(name)||list.length>=60){error.textContent='请输入未重复的分类名称（最多60个）。';return}list.push(name);field.value='';error.textContent='';render()}$('#category-add',form).onclick=add;field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();add()}};form.onsubmit=async e=>{e.preventDefault();const b=$('[type=submit]',form);b.disabled=true;try{await saveCategories(list,k,version);closeDialog();renderTabs();renderGrid();notify('分类已保存')}catch(err){error.textContent=err.message}finally{b.disabled=false}};render()}
