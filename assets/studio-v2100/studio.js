@@ -109,14 +109,31 @@ function initSlides(){
   }
   return layer;
  }
- function updateSlideWindow(){
-  const n=slides.length;
+ function updateSlideWindow(direction=0){
+  const n=slides.length,buttons=$$('[data-slide]',controlBox);
   const windowIndices=n>2?[(idx+n-1)%n,idx,(idx+1)%n]:slides.map((_,i)=>i);
-  $$('[data-slide]',controlBox).forEach((b,j)=>{const i=windowIndices[j];if(i===undefined)return;b.dataset.slide=String(i);b.classList.toggle('on',idx===i);b.setAttribute('aria-pressed',String(idx===i));b.setAttribute('aria-label',`展示 ${i+1}：${slides[i].title}`)});
+  const animate=direction!==0&&!motion.matches&&!document.hidden&&controlBox.getClientRects().length>0;
+  const previous=buttons.map(b=>({index:Number(b.dataset.slide),active:b.classList.contains('on'),color:getComputedStyle(b.firstElementChild).backgroundColor}));
+  buttons.forEach((b,j)=>{const i=windowIndices[j];if(i===undefined)return;
+   const mark=b.firstElementChild;mark.getAnimations().forEach(a=>a.cancel());
+   b.dataset.slide=String(i);b.classList.toggle('on',idx===i);b.setAttribute('aria-pressed',String(idx===i));b.setAttribute('aria-label',`展示 ${i+1}：${slides[i].title}`);
+   if(!animate)return;
+   // The previous/next marks enter from the correct side; the old active capsule
+   // shrinks into its neighbouring dot while the new dot grows into the capsule.
+   const from=n>2?j+direction:j,old=previous[from],matched=old?.index===i;
+   const endActive=i===idx,endWidth=endActive?18:7;
+   const startWidth=matched&&old.active?18:7;
+   const shift=n>2?direction*25:0;
+   const endColor=getComputedStyle(mark).backgroundColor;
+   mark.animate([
+    {transform:`translateX(${shift}px) scaleX(${startWidth/endWidth})`,opacity:matched?(old.active?1:.45):0,backgroundColor:matched?old.color:endColor},
+    {transform:'translateX(0) scaleX(1)',opacity:endActive?1:.45,backgroundColor:endColor}
+   ],{duration:580,easing:'cubic-bezier(.22,.75,.22,1)'});
+  });
  }
- function syncControls(){
+ function syncControls(direction=0){
   count.textContent=String(idx+1).padStart(2,'0');label.textContent=shown.label;
-  updateSlideWindow();
+  updateSlideWindow(direction);
   const bars=$$('.visual-progress span',progress);bars.forEach((b,j)=>{b.classList.toggle('past',j<idx);b.classList.toggle('current',j===idx)});
   if(motion.matches||slides.length<2)return;
   animation=bars[idx].firstElementChild.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration,easing:'linear',fill:'forwards'});
@@ -160,7 +177,8 @@ function initSlides(){
    if(restoreFocus){card.tabIndex=0;card.focus({preventScroll:true});card.removeAttribute('tabindex')}
   }
   card.href=s.href;card.target='_blank';card.rel='noopener noreferrer';card.setAttribute('aria-label','打开 '+s.title);
-  idx=target;shown=s;shownScope=targetScope;syncControls();
+  const direction=shown&&target!==idx?(i<0||target===(idx+slides.length-1)%slides.length&&i!==idx+1?-1:1):0;
+  idx=target;shown=s;shownScope=targetScope;syncControls(direction);
  }
  refreshHomeSlides=()=>{
   const next=homeCoverSlides(),nextScope=snapshotScope,nextSignature=JSON.stringify([nextScope,next]);if(nextSignature===signature&&next.length)return;
@@ -169,7 +187,7 @@ function initSlides(){
   const sources=new Set(slides.map(s=>s.image));for(const src of cache.keys())if(!sources.has(src)||shownScope!==scope)cache.delete(src);
   if(shownScope!==scope||!slides.some(s=>s.key===previous))clearCard('正在同步封面…');
   const arrow=step=>`<button type="button" class="slide-arrow" data-slide-step="${step}" aria-label="${step<0?'上一张':'下一张'}"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${step<0?'M10 3.5 5.5 8 10 12.5':'M6 3.5 10.5 8 6 12.5'}"/></svg></button>`;
-  controlBox.innerHTML=slides.length>1?arrow(-1)+slides.slice(0,3).map((_,i)=>`<button type="button" class="slide-dot" data-slide="${i}" aria-pressed="false"></button>`).join('')+arrow(1):'';
+  controlBox.innerHTML=slides.length>1?arrow(-1)+'<div class="slide-track">'+slides.slice(0,3).map((_,i)=>`<button type="button" class="slide-dot" data-slide="${i}" aria-pressed="false"><span class="slide-mark" aria-hidden="true"></span></button>`).join('')+'</div>'+arrow(1):'';
   progress.innerHTML=slides.map(()=>'<span><i></i></span>').join('');total.textContent='/ '+String(slides.length).padStart(2,'0');
   if(!slides.length){clearCard(scope!=='none'?'暂无设计工具或创意资源':cloudState==='offline'?'云端暂不可用':'等待同步工作台封面');return;}
   const retained=slides.findIndex(s=>s.key===previous);const target=retained<0?0:retained;
@@ -188,7 +206,7 @@ function initSlides(){
  refreshHomeSlides();
 }
 const pageNames={utilities:['UTILITIES / LINKS','设计工具','收藏常用设计网站，点击直达。'],time:['DESIGN / ARCHIVE','记录线','让每一次创作，都成为可回顾的足迹。'],colors:['COLORS / COLOR SPACE','色彩实验室','发现、收藏与创造属于你的色彩。'],resource:['RESOURCES / CREATIVE LIBRARY','创意资源','从字体到规范，从灵感到实用资源。']};
-function pageShell(){const [en,title,sub]=pageNames[page];document.title=title+' · 私人导航 V21.90';$('#main').className='page';$('#main').innerHTML=`<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar"><div class="left"><span class="count" id="count"></span><button class="btn" data-action="favorites" id="fav-filter">${icon('star')} 我的收藏</button></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="notice" class="notice"></div><div id="grid"></div>`;const field=$('#page-search');let pendingFrame=0;const update=()=>{const next=field.value;if(next===query)return;query=next;moveSelection.clear();if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;if(field.isConnected)renderGrid()})};field.addEventListener('input',e=>{if(!e.isComposing)update()});field.addEventListener('compositionend',update);renderGrid()}
+function pageShell(){const [en,title,sub]=pageNames[page];document.title=title+' · 私人导航 V21.91';$('#main').className='page';$('#main').innerHTML=`<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar"><div class="left"><span class="count" id="count"></span><button class="btn" data-action="favorites" id="fav-filter">${icon('star')} 我的收藏</button></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="notice" class="notice"></div><div id="grid"></div>`;const field=$('#page-search');let pendingFrame=0;const update=()=>{const next=field.value;if(next===query)return;query=next;moveSelection.clear();if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;if(field.isConnected)renderGrid()})};field.addEventListener('input',e=>{if(!e.isComposing)update()});field.addEventListener('compositionend',update);renderGrid()}
 function customCategories(k=kind){const categories=visiblePreference('categories_'+k)?.categories;return (Array.isArray(categories)?categories:[]).filter(c=>typeof c==='string'&&c&&c!=='全部')}
 async function saveCategories(list,k=kind,expected){return mutate('preference','categories_'+k,{categories:list},'save',expected)}
 function categoryManager(){if(!admin||!cloud){account();return}const k=kind;let list=[...customCategories(k)];const version=items.find(x=>x.kind==='preference'&&x.id==='categories_'+k)?.version||0;dialog('分类管理',`<form id="category-form" class="category-editor"><p class="notice">只显示自己创建的分类。移除分类不会删除其中的网址或历史内容，仍可在“全部”查看。</p><div class="row"><input type="text" id="category-name" maxlength="40" placeholder="输入分类名称" aria-label="分类名称"><button type="button" class="btn" id="category-add">${icon('plus')} 添加</button></div><div id="category-list"></div><p id="category-error" class="notice" role="alert"></p><div class="row link-editor-actions"><button type="button" class="btn" data-action="close">取消</button><button class="btn primary" type="submit">保存分类</button></div></form>`,'link-editor');const form=$('#category-form'),error=$('#category-error',form),field=$('#category-name',form);function render(){$('#category-list',form).innerHTML=list.length?list.map((c,i)=>`<div class="category-row"><span>${esc(c)}</span><button type="button" class="iconbtn" data-cat-remove="${i}" aria-label="移除 ${esc(c)}">${icon('trash')}</button></div>`).join(''):'<div class="empty">还没有自定义分类</div>';$$('[data-cat-remove]',form).forEach(b=>b.onclick=()=>{list.splice(+b.dataset.catRemove,1);render()})}function add(){const name=field.value.trim();if(!name||name==='全部'||list.includes(name)||list.length>=60){error.textContent='请输入未重复的分类名称（最多60个）。';return}list.push(name);field.value='';error.textContent='';render()}$('#category-add',form).onclick=add;field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();add()}};form.onsubmit=async e=>{e.preventDefault();const b=$('[type=submit]',form);b.disabled=true;try{await saveCategories(list,k,version);closeDialog();renderTabs();renderGrid();notify('分类已保存')}catch(err){error.textContent=err.message}finally{b.disabled=false}};render()}
