@@ -38,7 +38,7 @@ async function mutate(k,id,data,op='save',expected){if(!admin||!cloud||snapshotS
 async function toggleFavorite(k,id){const target=k+'_'+id,fav=favorites().has(target);try{if(admin)await mutate('favorite',target,{target},fav?'delete':'save');else{const f=favorites();fav?f.delete(target):f.add(target);if(!put('fxstudio_guest_favorites',[...f]))throw new Error('本机存储不可用')}notify(fav?'已取消收藏':admin?'已云端收藏':'已本机收藏');renderGrid()}catch(e){notify(e.message)}}
 const navItems=[['home','首页'],['utilities','设计工具'],['colors','色彩实验室'],['resource','创意资源'],['nav','私人导航']];
 function header(){const dark=document.documentElement.dataset.studioTheme==='dark';$('#header').innerHTML=`<a class="brand" href="/"><img src="/assets/runtime/brand-mark-c8629aa2.png" alt=""><div><strong>私人导航<span class="brand-divider" aria-hidden="true"></span><span class="brand-studio">创意工作台</span></strong><small>PRIVATE NAV / STUDIO</small></div></a><nav class="nav" aria-label="主导航">${navItems.map(([k,n])=>`<a href="${paths[k]}" class="${k===page?'active':''}" ${k===page?'aria-current="page"':''}>${n}</a>`).join('')}</nav><div class="actions"><span class="status" data-state="${cloudState}" role="status" title="${cloudState==='connected'?'已连接 D1，和原导航共用账号':cloudState==='checking'?'正在验证云端':cloudState==='offline'?'云端暂不可用':'访客 · 只读浏览'}"><i aria-hidden="true"></i>${({connected:'云端已连接',checking:'连接验证中',offline:'云端离线',guest:'访客只读'})[cloudState]}</span>${btn('search','global-search','全站搜索')}${btn(dark?'sun':'moon','theme','切换深浅色')}${btn('user','account',admin?'管理员账号':'管理员登录')}</div>`}
-function home(){const entries=[['utilities','UTILITIES','设计工具','常用网站 · 在线设计工具','design'],['colors','COLORS','色彩实验室','渐变 · 配色 · 灵感','palette'],['resource','RESOURCES','创意资源','字体 · 素材 · 设计资源','folder'],['nav','TOOLBOX','私人导航','网站收藏 · 效率空间','nav']];$('#main').innerHTML=`<section class="hero"><div><div class="eyebrow"><span class="dot"></span> PERSONAL CREATIVE WORKSPACE / 2026</div><h1 aria-label="Find more. Create better."><span class="headline-line first"><span class="headline-ink">Find more<i class="hero-period" aria-hidden="true"></i></span></span><br><span class="headline-line second"><span class="headline-ink">Create better<i class="hero-period" aria-hidden="true"></i></span></span></h1><p class="intro"><b>让发现更有价值，让创造更加出色。</b><br>连接灵感、设计资源与日常工作，打造属于自己的创意空间。</p><div class="hero-links"><a class="btn primary" href="/cn/">进入私人导航 ${icon('arrow')}</a><a class="btn" href="/time/">探索记录线</a></div></div><div class="visual" aria-label="互动展示"><i class="orbit"></i><i class="orbit"></i><i class="orbit"></i><a href="/colors/gradient/" class="visual-card" id="feature"><span class="micro" id="feature-top">STUDIO / COLOR SYSTEM</span><h2 id="feature-title">Color is<br>a language.</h2><span class="sub" id="feature-desc">发现属于你的色彩秩序</span><span class="ring"></span></a><div class="slide-controls" aria-label="展示卡片切换"></div><div class="visual-index" aria-label="轮播进度"><div class="visual-count"><b id="feature-index">01</b><span class="visual-total">/ 00</span></div><div id="feature-label">COLOR SYSTEM</div><div class="visual-progress" aria-hidden="true"></div></div><div id="baozi-home-slot"></div></div></section><div class="sectionline"><h2>WORKSPACE &nbsp; / &nbsp; 创意空间</h2><span>设计 · 创造 · 效率</span></div><section class="entry-grid">${entries.map(([p,en,cn,desc,i],n)=>`<a class="entry" href="${paths[p]}"><div class="entry-top">${icon(i)}<span class="entry-no">0${n+1} /</span></div><strong>${en}</strong><p><b>${cn}</b><span>${desc}</span></p><span class="arrow">↗</span></a>`).join('')}</section><div class="quickline"><div class="pills" id="home-shortcuts"></div><span class="tag">STAY CURIOUS. ALWAYS MAKING.</span></div>`;initSlides();renderShortcuts()}
+function home(){const entries=[['utilities','UTILITIES','设计工具','常用网站 · 在线设计工具','design'],['colors','COLORS','色彩实验室','渐变 · 配色 · 灵感','palette'],['resource','RESOURCES','创意资源','字体 · 素材 · 设计资源','folder'],['nav','TOOLBOX','私人导航','网站收藏 · 效率空间','nav']];$('#main').innerHTML=`<section class="hero"><div><div class="eyebrow"><span class="dot"></span> PERSONAL CREATIVE WORKSPACE / 2026</div><h1 aria-label="Find more. Create better."><span class="headline-line first"><span class="headline-ink">Find more<i class="hero-period" aria-hidden="true"></i></span></span><br><span class="headline-line second"><span class="headline-ink">Create better<i class="hero-period" aria-hidden="true"></i></span></span></h1><p class="intro"><b>让发现更有价值，让创造更加出色。</b><br>连接灵感、设计资源与日常工作，打造属于自己的创意空间。</p><div class="hero-links"><a class="btn primary" href="/cn/">进入私人导航 ${icon('arrow')}</a><a class="btn" href="/time/">探索记录线</a></div></div><div class="visual" aria-label="互动展示"><i class="orbit"></i><i class="orbit"></i><i class="orbit"></i><a class="visual-card" id="feature"><span class="micro" id="feature-top" hidden></span><h2 id="feature-title" hidden></h2><span class="sub" id="feature-desc">等待同步工作台封面</span><span class="ring" hidden></span></a><div class="slide-controls" aria-label="展示卡片切换"></div><div class="visual-index" aria-label="轮播进度"><div class="visual-count"><b id="feature-index">00</b><span class="visual-total">/ 00</span></div><div id="feature-label">PRIVATE NAV</div><div class="visual-progress" aria-hidden="true"></div></div><div id="baozi-home-slot"></div></div></section><div class="sectionline"><h2>WORKSPACE &nbsp; / &nbsp; 创意空间</h2><span>设计 · 创造 · 效率</span></div><section class="entry-grid">${entries.map(([p,en,cn,desc,i],n)=>`<a class="entry" href="${paths[p]}"><div class="entry-top">${icon(i)}<span class="entry-no">0${n+1} /</span></div><strong>${en}</strong><p><b>${cn}</b><span>${desc}</span></p><span class="arrow">↗</span></a>`).join('')}</section><div class="quickline"><div class="pills" id="home-shortcuts"></div><span class="tag">STAY CURIOUS. ALWAYS MAKING.</span></div>`;initSlides();renderShortcuts()}
 const shortcutOptions=[['print','设计工具','/design/','design'],['image','在线工具','/design/','image'],['gradient','色彩实验室','/colors/gradient/','palette'],['records','探索记录线','/time/','time'],['nav','最近访问','','time']];
 const defaultShortcuts=['nav'];
 function shortcutKeys(){const v=visiblePreference('home_shortcuts')?.shortcuts??defaultShortcuts;return Array.isArray(v)?[...new Set(v)].filter(k=>shortcutOptions.some(o=>o[0]===k)).slice(0,5):defaultShortcuts}
@@ -71,39 +71,62 @@ function homeCoverSlides(){return ['tool','resource'].flatMap(k=>ordered(k).slic
 function initSlides(){
  const visual=$('.visual'),card=$('#feature'),controlBox=$('.slide-controls'),progress=$('.visual-progress'),motion=matchMedia('(prefers-reduced-motion: reduce)');
  const top=$('#feature-top'),title=$('#feature-title'),desc=$('#feature-desc'),ring=$('.ring',card),count=$('#feature-index'),total=$('.visual-total'),label=$('#feature-label');
- const duration=6500;let slides=[],signature='',idx=0,animation=null,pointerHeld=false,focusHeld=false;
+ const duration=6500;let slides=[],signature='',idx=0,animation=null,pointerHeld=false,focusHeld=false,requestId=0,shown=null,shownScope='none',shownImage=null,scope='none',cache=new Map();
  function syncPause(){if(!animation)return;if(document.hidden||pointerHeld||focusHeld||document.documentElement.classList.contains('studio-booting')||document.documentElement.classList.contains('studio-entering'))animation.pause();else animation.play()}
  function stop(){if(animation){animation.cancel();animation=null}}
- function go(i){
-  stop();if(!slides.length)return;
-  idx=(i+slides.length)%slides.length;const s=slides[idx];
-  top.textContent=s.label;title.textContent=s.title;desc.textContent=s.category;card.href=s.href;card.target='_blank';card.rel='noopener noreferrer';card.setAttribute('aria-label','打开 '+s.title);
-  // Existing card geometry, highlight, shadows and rotation are unchanged.
-  card.style.background=s.gradient;
-  top.hidden=title.hidden=desc.hidden=ring.hidden=false;
-  if(s.image){
-   const apply=()=>{if(slides[idx]!==s)return;card.style.background=`url("${s.image}") center / cover no-repeat, ${s.gradient}`;top.hidden=title.hidden=desc.hidden=ring.hidden=true;};
-   if(!s.preload){s.preload=new Image();s.preload.onload=apply;s.preload.src=s.image;}
-   else if(s.preload.complete&&s.preload.naturalWidth)apply();else s.preload.onload=apply;
-  }
-  count.textContent=String(idx+1).padStart(2,'0');label.textContent=s.label;
-  const controls=$$('[data-slide]',controlBox),bars=$$('.visual-progress span',progress);
-  controls.forEach((b,j)=>{b.classList.toggle('on',idx===j);b.setAttribute('aria-pressed',String(idx===j))});
-  bars.forEach((b,j)=>{b.classList.toggle('past',j<idx);b.classList.toggle('current',j===idx)});
+ function preload(src){
+  if(!src)return Promise.resolve(null);
+  if(cache.has(src))return cache.get(src);
+  const task=new Promise(resolve=>{
+   const img=new Image();img.className='feature-cover-image';img.alt='';img.decoding='async';img.draggable=false;let settled=false;
+   const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);img.onload=img.onerror=null;resolve(value)};
+   const timer=setTimeout(()=>finish(null),12000);
+   img.onerror=()=>finish(null);
+   img.onload=async()=>{try{if(img.decode)await img.decode();finish(img.naturalWidth?img:null)}catch{finish(null)}};
+   img.src=src;
+  });cache.set(src,task);return task;
+ }
+ function clearCard(message){
+  shown=null;shownScope='none';shownImage?.remove();shownImage=null;
+  card.removeAttribute('href');card.removeAttribute('target');card.removeAttribute('rel');card.removeAttribute('aria-label');card.style.background='';
+  top.hidden=ring.hidden=true;title.hidden=true;desc.hidden=false;desc.textContent=message;count.textContent='00';label.textContent='PRIVATE NAV';
+ }
+ function syncControls(){
+  count.textContent=String(idx+1).padStart(2,'0');label.textContent=shown.label;
+  $$('[data-slide]',controlBox).forEach((b,j)=>{b.classList.toggle('on',idx===j);b.setAttribute('aria-pressed',String(idx===j))});
+  const bars=$$('.visual-progress span',progress);bars.forEach((b,j)=>{b.classList.toggle('past',j<idx);b.classList.toggle('current',j===idx)});
   if(motion.matches||slides.length<2)return;
   animation=bars[idx].firstElementChild.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration,easing:'linear',fill:'forwards'});
   const current=animation;current.onfinish=()=>{if(animation===current)go(idx+1)};syncPause();
  }
+ async function go(i){
+  stop();const token=++requestId;if(!slides.length)return;
+  const target=(i+slides.length)%slides.length,s=slides[target],targetScope=scope;
+  // Keep the current decoded cover on screen until the requested cover is ready.
+  const img=await preload(s.image);
+  if(token!==requestId||slides[target]!==s||scope!==targetScope||!card.isConnected)return;
+  // A single synchronous commit changes image, text, link and progress together.
+  if(shownImage!==img){if(img)card.prepend(img);shownImage?.remove();shownImage=img;}
+  card.style.background=s.gradient;
+  top.textContent=s.label;title.textContent=s.title;desc.textContent=s.category;
+  top.hidden=title.hidden=desc.hidden=ring.hidden=!!img;
+  card.href=s.href;card.target='_blank';card.rel='noopener noreferrer';card.setAttribute('aria-label','打开 '+s.title);
+  idx=target;shown=s;shownScope=targetScope;syncControls();
+ }
  refreshHomeSlides=()=>{
-  const next=homeCoverSlides(),nextSignature=JSON.stringify(next);if(nextSignature===signature&&next.length)return;
-  stop();const previous=slides[idx]?.key;slides=next;signature=nextSignature;
+  const next=homeCoverSlides(),nextScope=snapshotScope,nextSignature=JSON.stringify([nextScope,next]);if(nextSignature===signature&&next.length)return;
+  stop();++requestId;const previous=shown?.key;scope=nextScope;slides=next;signature=nextSignature;
+  // Release obsolete images and never retain a cover across a permission change.
+  const sources=new Set(slides.map(s=>s.image));for(const src of cache.keys())if(!sources.has(src)||shownScope!==scope)cache.delete(src);
+  if(shownScope!==scope||!slides.some(s=>s.key===previous))clearCard('正在同步封面…');
   controlBox.innerHTML=slides.map((s,i)=>`<button type="button" data-slide="${i}" aria-label="展示 ${i+1}：${esc(s.title)}" aria-pressed="false"></button>`).join('');
   progress.innerHTML=slides.map(()=>'<span><i></i></span>').join('');total.textContent='/ '+String(slides.length).padStart(2,'0');
-  if(!slides.length){
-   card.removeAttribute('href');card.removeAttribute('target');card.removeAttribute('rel');card.removeAttribute('aria-label');card.style.background='';
-   top.hidden=title.hidden=desc.hidden=ring.hidden=false;top.textContent='STUDIO / PRIVATE NAV';title.textContent='Find more. Create better.';desc.textContent=snapshotScope!=='none'?'暂无设计工具或创意资源':cloudState==='offline'?'云端暂不可用':'等待同步工作台封面';count.textContent='00';label.textContent='PRIVATE NAV';return;
-  }
-  const retained=slides.findIndex(s=>s.key===previous);go(retained<0?0:retained);
+  if(!slides.length){clearCard(scope!=='none'?'暂无设计工具或创意资源':cloudState==='offline'?'云端暂不可用':'等待同步工作台封面');return;}
+  const retained=slides.findIndex(s=>s.key===previous);const target=retained<0?0:retained;
+  // Start the requested cover first, then warm all remaining covers once per snapshot.
+  preload(slides[target].image);for(const s of slides)preload(s.image);
+  if(shown){idx=target;count.textContent=String(idx+1).padStart(2,'0');$$('[data-slide]',controlBox).forEach((b,j)=>{b.classList.toggle('on',idx===j);b.setAttribute('aria-pressed',String(idx===j))});}
+  go(target);
  };
  controlBox.addEventListener('click',e=>{const b=e.target.closest('[data-slide]');if(b)go(Number(b.dataset.slide))});
  visual.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){pointerHeld=true;syncPause()}});
@@ -115,7 +138,7 @@ function initSlides(){
  refreshHomeSlides();
 }
 const pageNames={utilities:['UTILITIES / LINKS','设计工具','收藏常用设计网站，点击直达。'],time:['DESIGN / ARCHIVE','记录线','让每一次创作，都成为可回顾的足迹。'],colors:['COLORS / COLOR SPACE','色彩实验室','发现、收藏与创造属于你的色彩。'],resource:['RESOURCES / CREATIVE LIBRARY','创意资源','从字体到规范，从灵感到实用资源。']};
-function pageShell(){const [en,title,sub]=pageNames[page];document.title=title+' · 私人导航 V21.79';$('#main').className='page';$('#main').innerHTML=`<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar"><div class="left"><span class="count" id="count"></span><button class="btn" data-action="favorites" id="fav-filter">${icon('star')} 我的收藏</button></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="notice" class="notice"></div><div id="grid"></div>`;const field=$('#page-search');let pendingFrame=0;const update=()=>{const next=field.value;if(next===query)return;query=next;moveSelection.clear();if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;if(field.isConnected)renderGrid()})};field.addEventListener('input',e=>{if(!e.isComposing)update()});field.addEventListener('compositionend',update);renderGrid()}
+function pageShell(){const [en,title,sub]=pageNames[page];document.title=title+' · 私人导航 V21.80';$('#main').className='page';$('#main').innerHTML=`<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar"><div class="left"><span class="count" id="count"></span><button class="btn" data-action="favorites" id="fav-filter">${icon('star')} 我的收藏</button></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="notice" class="notice"></div><div id="grid"></div>`;const field=$('#page-search');let pendingFrame=0;const update=()=>{const next=field.value;if(next===query)return;query=next;moveSelection.clear();if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;if(field.isConnected)renderGrid()})};field.addEventListener('input',e=>{if(!e.isComposing)update()});field.addEventListener('compositionend',update);renderGrid()}
 function customCategories(k=kind){const categories=visiblePreference('categories_'+k)?.categories;return (Array.isArray(categories)?categories:[]).filter(c=>typeof c==='string'&&c&&c!=='全部')}
 async function saveCategories(list,k=kind,expected){return mutate('preference','categories_'+k,{categories:list},'save',expected)}
 function categoryManager(){if(!admin||!cloud){account();return}const k=kind;let list=[...customCategories(k)];const version=items.find(x=>x.kind==='preference'&&x.id==='categories_'+k)?.version||0;dialog('分类管理',`<form id="category-form" class="category-editor"><p class="notice">只显示自己创建的分类。移除分类不会删除其中的网址或历史内容，仍可在“全部”查看。</p><div class="row"><input type="text" id="category-name" maxlength="40" placeholder="输入分类名称" aria-label="分类名称"><button type="button" class="btn" id="category-add">${icon('plus')} 添加</button></div><div id="category-list"></div><p id="category-error" class="notice" role="alert"></p><div class="row link-editor-actions"><button type="button" class="btn" data-action="close">取消</button><button class="btn primary" type="submit">保存分类</button></div></form>`,'link-editor');const form=$('#category-form'),error=$('#category-error',form),field=$('#category-name',form);function render(){$('#category-list',form).innerHTML=list.length?list.map((c,i)=>`<div class="category-row"><span>${esc(c)}</span><button type="button" class="iconbtn" data-cat-remove="${i}" aria-label="移除 ${esc(c)}">${icon('trash')}</button></div>`).join(''):'<div class="empty">还没有自定义分类</div>';$$('[data-cat-remove]',form).forEach(b=>b.onclick=()=>{list.splice(+b.dataset.catRemove,1);render()})}function add(){const name=field.value.trim();if(!name||name==='全部'||list.includes(name)||list.length>=60){error.textContent='请输入未重复的分类名称（最多60个）。';return}list.push(name);field.value='';error.textContent='';render()}$('#category-add',form).onclick=add;field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();add()}};form.onsubmit=async e=>{e.preventDefault();const b=$('[type=submit]',form);b.disabled=true;try{await saveCategories(list,k,version);closeDialog();renderTabs();renderGrid();notify('分类已保存')}catch(err){error.textContent=err.message}finally{b.disabled=false}};render()}
