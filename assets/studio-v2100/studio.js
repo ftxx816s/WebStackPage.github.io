@@ -118,35 +118,39 @@ function initSlides(){
   const focused=document.activeElement?.closest('[data-slide]')?.dataset.key;
   const buttons=slides.map((s,i)=>{
    const b=document.createElement('button');b.type='button';b.dataset.slide=String(i);b.dataset.key=s.key;b.title=s.title;b.setAttribute('aria-label','展示 '+(i+1)+'：'+s.title);b.setAttribute('aria-pressed','false');
-   const face=document.createElement('span');face.className='slide-face';face.style.setProperty('--slide-fill',s.gradient);face.setAttribute('aria-hidden','true');
+   const face=document.createElement('span');face.className='slide-face';face.style.setProperty('--slide-fill',s.gradient.replace(/#[0-9a-f]{6}/gi,h=>{const c=h.slice(1).match(/../g).map(x=>Math.round(parseInt(x,16)*.63));return '#'+c.map(x=>x.toString(16).padStart(2,'0')).join('')}));face.setAttribute('aria-hidden','true');
    const initial=document.createElement('span');initial.className='slide-initial';initial.textContent=Array.from(s.title.trim())[0]?.toUpperCase()||'?';face.append(initial);b.append(face);return b;
   });
   controlBox.replaceChildren(...buttons);
   if(focused)buttons.find(b=>b.dataset.key===focused)?.focus({preventScroll:true});
   if(!buttons.length)return;
-  // Reuse decoded covers for a thumbnail fallback without a second network request.
-  buttons.forEach((b,i)=>{
-   const s=slides[i];preload(s.image).then(img=>{
-    if(!img||generation!==selectorVersion||!b.isConnected)return;
-    try{const c=document.createElement('canvas');c.width=56;c.height=68;const g=c.getContext('2d');const scale=Math.max(c.width/img.naturalWidth,c.height/img.naturalHeight);const w=img.naturalWidth*scale,h=img.naturalHeight*scale;g.drawImage(img,(c.width-w)/2,(c.height-h)/2,w,h);const thumb=new Image();thumb.className='slide-thumb';thumb.alt='';thumb.src=c.toDataURL('image/png');$('.slide-face',b).append(thumb)}catch{}
-   });
-  });
-  // The navigation API already provides cached site icons. Match exact URL first,
-  // then hostname; never use a different subdomain's icon or expose URLs externally.
+  // Use only independent site icons. Never crop a landscape cover into a logo.
+  // No new third-party requests: use the existing same-origin navigation icon API.
   const currentScope=scope;
+  const valid=b=>generation===selectorVersion&&scope===currentScope&&b.isConnected;
+  const hostKey=h=>h.toLowerCase().replace(/^www\./,'');
+  function mountIcon(b,src){
+   if(!src||!valid(b))return;
+   const img=new Image();img.className='slide-site-icon';img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';
+   img.onload=()=>{if(!valid(b))return;const face=$('.slide-face',b);if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth/img.naturalHeight>2.1||img.naturalHeight/img.naturalWidth>2.1)return;
+    // Sample a small, one-time brand tint from the real icon, not from the cover.
+    try{const c=document.createElement('canvas');c.width=c.height=12;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,12,12);const p=g.getImageData(0,0,12,12).data;let rgb=[0,0,0],weight=0;for(let i=0;i<p.length;i+=4){const hi=Math.max(p[i],p[i+1],p[i+2]),lo=Math.min(p[i],p[i+1],p[i+2]),w=(hi-lo)*p[i+3]/255;if(w<22||hi<50)continue;for(let j=0;j<3;j++)rgb[j]+=p[i+j]*w;weight+=w}if(weight>200){const col=rgb.map(v=>Math.round(v/weight));const tint=k=>`rgb(${col.map(v=>Math.round(v*k+12)).join(',')})`;face.style.setProperty('--slide-fill',`linear-gradient(160deg,${tint(.23)},${tint(.46)})`)}}catch{}
+    face.classList.add('has-icon');face.append(img);
+   };img.src=src;
+  }
+  // A bundled icon is available for YouTube; other unmatched sites retain a clean monogram.
+  function localIcon(u){return hostKey(u.hostname)==='youtube.com'?'/assets/images/logos/youtube.png':''}
   request('/api/data?mode=bootstrap').then(payload=>{
    if(generation!==selectorVersion||scope!==currentScope)return;
    if(currentScope==='public'&&payload.authenticated===true&&payload.access==='admin')return;
    const rows=(Array.isArray(payload.sites)?payload.sites:[]).filter(r=>r&&typeof r.id==='string'&&!Number(r.is_deleted)&&url(r.url));
-   const exact=new Map(),hosts=new Map();
-   for(const r of rows){const u=new URL(url(r.url));if(!exact.has(u.href))exact.set(u.href,r);if(!hosts.has(u.hostname))hosts.set(u.hostname,r);}
+   const exact=new Map(),hosts=new Map(),aliases=new Map();
+   for(const r of rows){const u=new URL(url(r.url));if(!exact.has(u.href))exact.set(u.href,r);if(!hosts.has(u.hostname))hosts.set(u.hostname,r);const k=hostKey(u.hostname);if(!aliases.has(k))aliases.set(k,r);}
    buttons.forEach((b,i)=>{
-    if(!b.isConnected)return;const s=slides[i],u=new URL(s.href,location.origin),r=exact.get(u.href)||hosts.get(u.hostname);if(!r)return;
-    const img=new Image();img.className='slide-site-icon';img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';
-    img.onload=()=>{if(generation===selectorVersion&&b.isConnected)$('.slide-face',b).append(img)};
-    img.src='/api/data?mode=icon&site='+encodeURIComponent(r.id)+'&v='+encodeURIComponent(r.icon_version||r.updated_at||'');
+    if(!valid(b))return;const u=new URL(slides[i].href,location.origin),r=exact.get(u.href)||hosts.get(u.hostname)||aliases.get(hostKey(u.hostname));
+    mountIcon(b,r?'/api/data?mode=icon&site='+encodeURIComponent(r.id)+'&v='+encodeURIComponent(r.icon_version||r.updated_at||''):localIcon(u));
    });
-  }).catch(()=>{});
+  }).catch(()=>{buttons.forEach((b,i)=>{if(valid(b))mountIcon(b,localIcon(new URL(slides[i].href,location.origin)))})});
  }
  function syncControls(){
   count.textContent=String(idx+1).padStart(2,'0');label.textContent=shown.label;
@@ -222,7 +226,7 @@ function initSlides(){
  refreshHomeSlides();
 }
 const pageNames={utilities:['UTILITIES / LINKS','设计工具','收藏常用设计网站，点击直达。'],time:['DESIGN / ARCHIVE','记录线','让每一次创作，都成为可回顾的足迹。'],colors:['COLORS / COLOR SPACE','色彩实验室','发现、收藏与创造属于你的色彩。'],resource:['RESOURCES / CREATIVE LIBRARY','创意资源','从字体到规范，从灵感到实用资源。']};
-function pageShell(){const [en,title,sub]=pageNames[page];document.title=title+' · 私人导航 V21.84';$('#main').className='page';$('#main').innerHTML=`<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar"><div class="left"><span class="count" id="count"></span><button class="btn" data-action="favorites" id="fav-filter">${icon('star')} 我的收藏</button></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="notice" class="notice"></div><div id="grid"></div>`;const field=$('#page-search');let pendingFrame=0;const update=()=>{const next=field.value;if(next===query)return;query=next;moveSelection.clear();if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;if(field.isConnected)renderGrid()})};field.addEventListener('input',e=>{if(!e.isComposing)update()});field.addEventListener('compositionend',update);renderGrid()}
+function pageShell(){const [en,title,sub]=pageNames[page];document.title=title+' · 私人导航 V21.85';$('#main').className='page';$('#main').innerHTML=`<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar"><div class="left"><span class="count" id="count"></span><button class="btn" data-action="favorites" id="fav-filter">${icon('star')} 我的收藏</button></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="notice" class="notice"></div><div id="grid"></div>`;const field=$('#page-search');let pendingFrame=0;const update=()=>{const next=field.value;if(next===query)return;query=next;moveSelection.clear();if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;if(field.isConnected)renderGrid()})};field.addEventListener('input',e=>{if(!e.isComposing)update()});field.addEventListener('compositionend',update);renderGrid()}
 function customCategories(k=kind){const categories=visiblePreference('categories_'+k)?.categories;return (Array.isArray(categories)?categories:[]).filter(c=>typeof c==='string'&&c&&c!=='全部')}
 async function saveCategories(list,k=kind,expected){return mutate('preference','categories_'+k,{categories:list},'save',expected)}
 function categoryManager(){if(!admin||!cloud){account();return}const k=kind;let list=[...customCategories(k)];const version=items.find(x=>x.kind==='preference'&&x.id==='categories_'+k)?.version||0;dialog('分类管理',`<form id="category-form" class="category-editor"><p class="notice">只显示自己创建的分类。移除分类不会删除其中的网址或历史内容，仍可在“全部”查看。</p><div class="row"><input type="text" id="category-name" maxlength="40" placeholder="输入分类名称" aria-label="分类名称"><button type="button" class="btn" id="category-add">${icon('plus')} 添加</button></div><div id="category-list"></div><p id="category-error" class="notice" role="alert"></p><div class="row link-editor-actions"><button type="button" class="btn" data-action="close">取消</button><button class="btn primary" type="submit">保存分类</button></div></form>`,'link-editor');const form=$('#category-form'),error=$('#category-error',form),field=$('#category-name',form);function render(){$('#category-list',form).innerHTML=list.length?list.map((c,i)=>`<div class="category-row"><span>${esc(c)}</span><button type="button" class="iconbtn" data-cat-remove="${i}" aria-label="移除 ${esc(c)}">${icon('trash')}</button></div>`).join(''):'<div class="empty">还没有自定义分类</div>';$$('[data-cat-remove]',form).forEach(b=>b.onclick=()=>{list.splice(+b.dataset.catRemove,1);render()})}function add(){const name=field.value.trim();if(!name||name==='全部'||list.includes(name)||list.length>=60){error.textContent='请输入未重复的分类名称（最多60个）。';return}list.push(name);field.value='';error.textContent='';render()}$('#category-add',form).onclick=add;field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();add()}};form.onsubmit=async e=>{e.preventDefault();const b=$('[type=submit]',form);b.disabled=true;try{await saveCategories(list,k,version);closeDialog();renderTabs();renderGrid();notify('分类已保存')}catch(err){error.textContent=err.message}finally{b.disabled=false}};render()}
