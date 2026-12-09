@@ -1,5 +1,5 @@
-/* Private Navigation Toolbox V21.86 · navigation cache. */
-const SW_VERSION = 'fxnav-shell-v2186-spatial-cover';
+/* Private Navigation Toolbox V21.87 · navigation cache. */
+const SW_VERSION = 'fxnav-shell-v2187-spatial-cover';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const STATIC_CACHE = `${SW_VERSION}-static`;
 const CORE_STATIC_URLS = [
@@ -9,8 +9,8 @@ const CORE_STATIC_URLS = [
   '/assets/runtime/neon-reference-bg-1fb3c28a.webp',
   '/assets/runtime/manager-ui-v1998.css?v=2149-theme-sync',
   '/assets/runtime/manager-ui-v1998.js?v=1998',
-  '/assets/studio-v2100/studio.css?v=2186',
-  '/assets/studio-v2100/studio.js?v=2186',
+  '/assets/studio-v2100/studio.css?v=2187',
+  '/assets/studio-v2100/studio.js?v=2187',
   '/assets/studio-v2100/backup.js?v=2149',
   '/assets/studio-v2100/backup.css?v=2149',
   '/assets/studio-v2100/baozi.js?v=2149',
@@ -39,11 +39,11 @@ async function cacheCoreResource(cache, path) {
 
 // Never activate a new worker with a missing or older application shell.
 // A partial response is not a safe offline fallback.
-const APP_SIGNATURE='version:"21.80",build:"V21.86"';
+const APP_SIGNATURE='version:"21.80",build:"V21.87"';
 async function validatedShell(response, key){
   if(!response||!response.ok||response.type!=='basic')return null;
   const html=await response.clone().text();
-  const valid=key==='/cn/'?html.includes(APP_SIGNATURE)&&html.includes('backup.js?v=2149')&&html.includes('backup.css?v=2149'):html.includes('BUILD V21.86')&&html.includes('studio.js?v=2186')&&html.includes('studio.css?v=2186');
+  const valid=key==='/cn/'?html.includes(APP_SIGNATURE)&&html.includes('backup.js?v=2149')&&html.includes('backup.css?v=2149'):html.includes('BUILD V21.87')&&html.includes('studio.js?v=2187')&&html.includes('studio.css?v=2187');
   return valid?response:null;
 }
 self.addEventListener('install', event => {
@@ -52,12 +52,12 @@ self.addEventListener('install', event => {
     // Both entry documents and the new workspace dependencies must exist before activation.
     for(const path of ['/cn/','/']){
       const response=await boundedFetch(path,20000);
-      if(!await validatedShell(response,path))throw new Error('V21.86 shell unavailable: '+path);
+      if(!await validatedShell(response,path))throw new Error('V21.87 shell unavailable: '+path);
       await shell.put(path,response);
     }
     const statics=await caches.open(STATIC_CACHE);
     const results=await Promise.all(CORE_STATIC_URLS.map(path=>cacheCoreResource(statics,path)));
-    if(results.some(ok=>!ok))throw new Error('V21.86 core assets not fully available');
+    if(results.some(ok=>!ok))throw new Error('V21.87 core assets not fully available');
     await self.skipWaiting();
   })());
 });
