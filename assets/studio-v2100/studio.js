@@ -69,7 +69,7 @@ let refreshHomeSlides=()=>{};
 function signalHomeSlides(){put('fxstudio_home_cover_revision',`${Date.now()}-${Math.random()}`)}
 function homeCoverSlides(){return ['tool','resource'].flatMap(k=>ordered(k).slice(0,4).map(x=>({key:k+':'+x.id,title:String(x.title||'未命名'),category:String(x.category||'WEB LINK'),label:k==='tool'?'DESIGN TOOLS':'CREATIVE RESOURCES',href:url(x.url)||paths[k==='tool'?'utilities':'resource'],image:cover(x.cover),gradient:defaultCoverGradient(x)})))}
 function initSlides(){
- const visual=$('.visual'),card=$('#feature'),controlBox=$('.slide-controls'),progress=$('.visual-progress'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let card=$('#feature');const visual=$('.visual'),controlBox=$('.slide-controls'),progress=$('.visual-progress'),motion=matchMedia('(prefers-reduced-motion: reduce)');
  const desc=$('#feature-desc'),count=$('#feature-index'),total=$('.visual-total'),label=$('#feature-label');
  const duration=5000,transitionDuration=800,transitionEase='cubic-bezier(.22, .61, .36, 1)';let slides=[],signature='',idx=0,animation=null,pointerHeld=false,focusHeld=false,requestId=0,shown=null,shownScope='none',shownImage=null,shownLayer=null,transition=null,scope='none',cache=new Map();
  function syncPause(){if(!animation)return;if(document.hidden||pointerHeld||focusHeld||document.documentElement.classList.contains('studio-booting')||document.documentElement.classList.contains('studio-entering'))animation.pause();else animation.play()}
@@ -86,7 +86,7 @@ function initSlides(){
    img.src=src;
   });cache.set(src,task);return task;
  }
- // A transition owns at most two layers. Settle to the committed incoming layer
+ // A transition owns at most two complete cards. Settle to the committed incoming card
  // before another selection, including rapid clicks and permission changes.
  function settleTransition(){
   if(!transition)return;
@@ -97,7 +97,7 @@ function initSlides(){
   settleTransition();shownLayer?.remove();shownLayer=null;
   shown=null;shownScope='none';shownImage=null;
   card.removeAttribute('href');card.removeAttribute('target');card.removeAttribute('rel');card.removeAttribute('aria-label');card.style.background='';
-  desc.hidden=false;desc.textContent=message;count.textContent='00';label.textContent='PRIVATE NAV';
+  card.append(desc);desc.hidden=false;desc.textContent=message;count.textContent='00';label.textContent='PRIVATE NAV';
  }
  function makeLayer(s,img){
   const layer=document.createElement('div');layer.className='feature-cover-layer';layer.setAttribute('aria-hidden','true');
@@ -125,21 +125,34 @@ function initSlides(){
   if(motion.matches)settleTransition();
   if(transition)await transition.done;
   if(token!==requestId||slides[target]!==s||scope!==targetScope||!card.isConnected)return;
-  // The outgoing cover stays opaque until the incoming cover is fully revealed.
-  // Only the inner layers move: the original tilted frame, rim and sheen stay fixed.
+  // Move the entire tilted card, including its rim, shadow and sheen, not its image.
   const sameVisual=shownLayer&&(img?shownImage===img:!shownImage&&shown?.key===s.key&&shown.title===s.title&&shown.category===s.category&&shown.label===s.label&&shown.gradient===s.gradient);
   if(!sameVisual){
-   const outgoing=shownLayer,incoming=makeLayer(s,img);
+   const outgoing=shownLayer?card:null,incoming=makeLayer(s,img);
+   const animate=outgoing&&!motion.matches&&!document.hidden&&!document.documentElement.classList.contains('studio-booting')&&!document.documentElement.classList.contains('studio-entering');
+   let restoreFocus=false;
+   if(outgoing){
+    restoreFocus=document.activeElement===outgoing;
+    card=document.createElement('a');card.className='visual-card';
+    outgoing.removeAttribute('id');outgoing.inert=true;outgoing.setAttribute('aria-hidden','true');outgoing.removeAttribute('href');
+    card.id='feature';visual.insertBefore(card,controlBox);
+   }
    card.append(incoming);desc.hidden=true;card.style.background='#17181d';
    shownLayer=incoming;shownImage=img;
-   if(outgoing&&!motion.matches&&!document.hidden&&!document.documentElement.classList.contains('studio-booting')&&!document.documentElement.classList.contains('studio-entering')){
-    const opts={duration:transitionDuration,easing:transitionEase,fill:'both'};
-    const animations=[incoming.animate([{opacity:0},{opacity:1}],opts)];
-    if(img)animations.push(img.animate([{transform:'translateX(1.4%) scale(1.065)'},{transform:'translateX(0) scale(1)'}],opts));
-    if(outgoing.firstElementChild?.classList.contains('feature-cover-image'))animations.push(outgoing.firstElementChild.animate([{transform:'translateX(0) scale(1)'},{transform:'translateX(-1.2%) scale(1.045)'}],opts));
+   if(animate){
+    // Resolve the existing responsive resting angle (desktop -7°, mobile -6°).
+    const matrix=new DOMMatrixReadOnly(getComputedStyle(card).transform);
+    const angle=Math.atan2(matrix.b,matrix.a)*180/Math.PI;
+    const pose=(x,y,r,tilt,scale)=>`perspective(900px) translate3d(${x}px,${y}px,0) rotate(${angle+r}deg) rotateY(${tilt}deg) scale(${scale})`;
+    const rest=pose(0,0,0,0,1),opts={duration:transitionDuration,easing:transitionEase,fill:'both'};
+    const animations=[
+     card.animate([{opacity:0,transform:pose(30,8,4,-9,.94)},{opacity:1,transform:rest,offset:.82},{opacity:1,transform:rest}],opts),
+     outgoing.animate([{opacity:1,transform:rest},{opacity:1,transform:pose(-8,-2,-.8,2,.99),offset:.24},{opacity:0,transform:pose(-30,-8,-3,8,.96)}],opts)
+    ];
     let resolve;const done=new Promise(r=>{resolve=r});const t={outgoing,animations,done,resolve};transition=t;
     animations[0].onfinish=()=>{if(transition===t)settleTransition()};
    }else outgoing?.remove();
+   if(restoreFocus){card.tabIndex=0;card.focus({preventScroll:true});card.removeAttribute('tabindex')}
   }
   card.href=s.href;card.target='_blank';card.rel='noopener noreferrer';card.setAttribute('aria-label','打开 '+s.title);
   idx=target;shown=s;shownScope=targetScope;syncControls();
@@ -169,7 +182,7 @@ function initSlides(){
  refreshHomeSlides();
 }
 const pageNames={utilities:['UTILITIES / LINKS','设计工具','收藏常用设计网站，点击直达。'],time:['DESIGN / ARCHIVE','记录线','让每一次创作，都成为可回顾的足迹。'],colors:['COLORS / COLOR SPACE','色彩实验室','发现、收藏与创造属于你的色彩。'],resource:['RESOURCES / CREATIVE LIBRARY','创意资源','从字体到规范，从灵感到实用资源。']};
-function pageShell(){const [en,title,sub]=pageNames[page];document.title=title+' · 私人导航 V21.81';$('#main').className='page';$('#main').innerHTML=`<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar"><div class="left"><span class="count" id="count"></span><button class="btn" data-action="favorites" id="fav-filter">${icon('star')} 我的收藏</button></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="notice" class="notice"></div><div id="grid"></div>`;const field=$('#page-search');let pendingFrame=0;const update=()=>{const next=field.value;if(next===query)return;query=next;moveSelection.clear();if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;if(field.isConnected)renderGrid()})};field.addEventListener('input',e=>{if(!e.isComposing)update()});field.addEventListener('compositionend',update);renderGrid()}
+function pageShell(){const [en,title,sub]=pageNames[page];document.title=title+' · 私人导航 V21.82';$('#main').className='page';$('#main').innerHTML=`<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar"><div class="left"><span class="count" id="count"></span><button class="btn" data-action="favorites" id="fav-filter">${icon('star')} 我的收藏</button></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="notice" class="notice"></div><div id="grid"></div>`;const field=$('#page-search');let pendingFrame=0;const update=()=>{const next=field.value;if(next===query)return;query=next;moveSelection.clear();if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;if(field.isConnected)renderGrid()})};field.addEventListener('input',e=>{if(!e.isComposing)update()});field.addEventListener('compositionend',update);renderGrid()}
 function customCategories(k=kind){const categories=visiblePreference('categories_'+k)?.categories;return (Array.isArray(categories)?categories:[]).filter(c=>typeof c==='string'&&c&&c!=='全部')}
 async function saveCategories(list,k=kind,expected){return mutate('preference','categories_'+k,{categories:list},'save',expected)}
 function categoryManager(){if(!admin||!cloud){account();return}const k=kind;let list=[...customCategories(k)];const version=items.find(x=>x.kind==='preference'&&x.id==='categories_'+k)?.version||0;dialog('分类管理',`<form id="category-form" class="category-editor"><p class="notice">只显示自己创建的分类。移除分类不会删除其中的网址或历史内容，仍可在“全部”查看。</p><div class="row"><input type="text" id="category-name" maxlength="40" placeholder="输入分类名称" aria-label="分类名称"><button type="button" class="btn" id="category-add">${icon('plus')} 添加</button></div><div id="category-list"></div><p id="category-error" class="notice" role="alert"></p><div class="row link-editor-actions"><button type="button" class="btn" data-action="close">取消</button><button class="btn primary" type="submit">保存分类</button></div></form>`,'link-editor');const form=$('#category-form'),error=$('#category-error',form),field=$('#category-name',form);function render(){$('#category-list',form).innerHTML=list.length?list.map((c,i)=>`<div class="category-row"><span>${esc(c)}</span><button type="button" class="iconbtn" data-cat-remove="${i}" aria-label="移除 ${esc(c)}">${icon('trash')}</button></div>`).join(''):'<div class="empty">还没有自定义分类</div>';$$('[data-cat-remove]',form).forEach(b=>b.onclick=()=>{list.splice(+b.dataset.catRemove,1);render()})}function add(){const name=field.value.trim();if(!name||name==='全部'||list.includes(name)||list.length>=60){error.textContent='请输入未重复的分类名称（最多60个）。';return}list.push(name);field.value='';error.textContent='';render()}$('#category-add',form).onclick=add;field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();add()}};form.onsubmit=async e=>{e.preventDefault();const b=$('[type=submit]',form);b.disabled=true;try{await saveCategories(list,k,version);closeDialog();renderTabs();renderGrid();notify('分类已保存')}catch(err){error.textContent=err.message}finally{b.disabled=false}};render()}
