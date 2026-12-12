@@ -634,9 +634,9 @@ html[data-studio-theme] #fx-unified-backup{--fb-bg:var(--paper);--fb-card:var(--
 @media(prefers-reduced-motion:reduce){.release-card{transition:none}}
 
 
-/* V22.05 — Explore Archive: centered, compact pagination dock. */
-.release-pagination{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:27px 0 3px;padding:0;border:0;background:transparent;box-shadow:none;min-width:0}
-.release-pagination-controls{display:flex;align-items:center;justify-content:center;gap:7px;max-width:100%;min-width:0;padding:6px 8px;border:1px solid color-mix(in srgb,var(--line) 88%,var(--accent));border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 95%,var(--accent) 5%),var(--paper));box-shadow:0 9px 25px color-mix(in srgb,#000 8%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 12%,transparent);}
+/* V22.06 — Shared compact pagination for archive and resource grids. */
+.release-pagination{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;margin:19px 0 4px;padding:0;border:0;background:transparent;box-shadow:none;min-width:0;width:100%}
+.release-pagination-controls{display:flex;align-items:center;justify-content:center;gap:6px;max-width:100%;min-width:0;padding:4px 6px;border:1px solid color-mix(in srgb,var(--line) 88%,var(--accent));border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 95%,var(--accent) 5%),var(--paper));box-shadow:0 5px 16px color-mix(in srgb,#000 6%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 12%,transparent); }
 .release-page-numbers{display:flex;align-items:center;gap:3px;padding:0 7px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
 .release-page-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:35px;height:36px;padding:0 9px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;line-height:1;font-weight:620;cursor:pointer;transition:color .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease,transform .2s ease;user-select:none;-webkit-tap-highlight-color:transparent}
 .release-page-btn .icon{width:14px;height:14px;flex:none}
@@ -655,11 +655,13 @@ html[data-studio-theme=light] .release-page-number[aria-current=page]{background
 .release-page-next:hover:not(:disabled) .release-page-arrow{transform:translateX(2px)}
 .release-page-prev:hover:not(:disabled) .release-page-arrow{transform:translateX(-2px)}
 .release-page-gap{display:inline-flex;align-items:center;justify-content:center;width:18px;color:var(--muted);font-size:12px;letter-spacing:1px}
-.release-pagination-summary{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--muted);font-size:11px;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.release-pagination-summary{display:flex;align-items:center;justify-content:flex-start;gap:9px;color:var(--muted);font-size:11px;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:0;flex:1}
 .release-pagination-summary b{color:var(--ink);font-weight:680}
 .release-pagination-summary i{display:block;width:1px;height:10px;background:var(--line);font-style:normal}
 .release-pagination-dot{width:5px;height:5px;flex:none;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
 @media(hover:hover) and (pointer:fine){.release-page-btn:not(:disabled):not([aria-current=page]):hover{box-shadow:0 3px 9px color-mix(in srgb,#000 6%,transparent)}}
-@media(max-width:760px){.release-pagination{gap:9px;margin-top:22px}.release-pagination-controls{max-width:100%}.release-pagination-summary{font-size:10px}}
-@media(max-width:420px){.release-pagination{gap:8px}.release-pagination-controls{gap:3px;padding:5px 6px;border-radius:999px}.release-page-direction{min-width:32px;width:32px;height:34px;padding:0}.release-page-direction-label{display:none}.release-page-arrow{width:27px;height:27px}.release-page-numbers{gap:2px;padding:0 4px}.release-page-number{width:31px;min-width:31px;height:32px;border-radius:50%}.release-page-gap{width:12px;font-size:11px}.release-pagination-summary{gap:7px;font-size:9px}}
+@media(max-width:760px){.release-pagination{gap:8px;margin-top:17px}.release-pagination-controls{max-width:100%;gap:4px}.release-pagination-summary{font-size:10px;gap:7px}}
+@media(max-width:600px){.release-page-direction{min-width:32px;width:32px;height:34px;padding:0}.release-page-direction-label{display:none}.release-page-arrow{width:27px;height:27px}}
+@media(max-width:420px){.release-pagination{gap:6px;margin-top:15px}.release-pagination-controls{gap:2px;padding:4px 5px;border-radius:999px;flex:0 0 auto}.release-page-direction{min-width:30px;width:30px;height:32px;padding:0}.release-page-direction-label{display:none}.release-page-arrow{width:25px;height:25px}.release-page-numbers{gap:1px;padding:0 3px}.release-page-number{width:29px;min-width:29px;height:30px;border-radius:50%}.release-page-gap{width:10px;font-size:10px}.release-pagination-summary{gap:5px;font-size:9px;flex:1}.release-pagination-summary i{height:8px}}
+@media(max-width:340px){.release-pagination-summary{font-size:8px;gap:4px}.release-page-number{width:26px;min-width:26px;height:28px}.release-page-arrow{width:23px;height:23px}}
 @media(prefers-reduced-motion:reduce){.release-page-btn,.release-page-arrow{transition:none!important}}
