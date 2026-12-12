@@ -771,5 +771,5 @@ html[data-studio-theme] #dialog .refined-prompt-form :is(input[type=text],select
 @media(max-width:360px){.prompt-list-row .prompt-order-controls{gap:6px;margin-left:2px}.prompt-list-row .prompt-select{gap:8px;padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){.prompt-list-row .prompt-order-button{transition:none;transform:none!important}}
 
-/* V22.16: light studio canvas matches the existing private navigation light background only. */
+/* V22.17: light studio canvas matches the existing private navigation light background only. */
 html[data-studio-theme=light] body{background-color:#eff0f2;background-image:linear-gradient(#24283b07 1px,transparent 1px),linear-gradient(90deg,#24283b07 1px,transparent 1px);background-size:32px 32px;background-repeat:repeat,repeat;background-attachment:scroll,scroll;background-position:0 0,0 0}
