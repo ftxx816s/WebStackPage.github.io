@@ -35,9 +35,6 @@
 /time/*
   Cache-Control: public, max-age=0, must-revalidate
 
-/colors/*
-  Cache-Control: public, max-age=0, must-revalidate
-
 /resource/*
   Cache-Control: public, max-age=0, must-revalidate
 
