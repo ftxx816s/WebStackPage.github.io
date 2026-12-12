@@ -515,7 +515,7 @@ html[data-studio-theme] #dialog[data-variant=search] .command-search #global-inp
 @media(max-width:760px),(max-width:950px) and (max-height:500px) and (pointer:coarse){.studio-home .slide-controls{display:none}}
 
 
-/* V22.01 — Premium refinement. Studio only: no layout, carousel geometry or media changes. */
+/* V22.02 — Premium refinement. Studio only: no layout, carousel geometry or media changes. */
 html[data-studio-theme=light]{
  --bg:#f5f5f7;--paper:#fdfdfe;--card:#fff;--ink:#202126;--muted:#626570;--line:#e1e2e8;--soft:#eeeef3;--accent:#584bb8;--grid:#24283b03;
  --ui-hover:#f0eff6;--ui-edge:#c9c8d5;--ui-inset:#ffffffb3;--ui-light:#ffffff;--ui-ambient:#eae9f44d;

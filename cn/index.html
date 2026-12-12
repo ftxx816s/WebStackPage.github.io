@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V22.01</title>
+<title>私人导航工具箱 · V22.02</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.80",build:"V22.01",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.80",build:"V22.02",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -3915,7 +3915,7 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V22.01-20261203">
+<meta name="x-build" content="V22.02-20261203">
 <meta name="x-app-version" content="21.75">
 
 <style data-module="style-03.css">
@@ -8759,7 +8759,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V22.01</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V22.02</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -8919,7 +8919,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V22.01 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V22.02 版本</div>
   </main>
 </div>
 
@@ -10661,7 +10661,51 @@ let __lastSidebarAutoCategory="", __lastSidebarAutoButton=null;
 let __sidebarFollowDirtyV2166=true;
 const sidebarCategories=document.getElementById("sidebarCategories");
 let sidebarRevealObserver=null,sidebarRevealTarget=null;
-sidebarCategories?.addEventListener("scroll",()=>{__sidebarFollowDirtyV2166=true},{passive:true});
+/* V22.02: one interruptible scroll driver for the category pane only. */
+let sidebarScrollRAF2202=0,sidebarScrollTarget2202=0,sidebarScrollPos2202=0,sidebarScrollTime2202=0;
+let sidebarScrollMode2202="",sidebarManual2202=false;
+const sidebarReduced2202=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function stopSidebarScroll2202(){
+  cancelAnimationFrame(sidebarScrollRAF2202);sidebarScrollRAF2202=0;sidebarScrollMode2202="";
+}
+function moveSidebarScroll2202(top,mode="follow"){
+  const list=sidebarCategories;if(!list)return;
+  top=Math.max(0,Math.min(list.scrollHeight-list.clientHeight,top));
+  if(sidebarReduced2202()){stopSidebarScroll2202();list.scrollTop=top;return;}
+  if(!sidebarScrollRAF2202){sidebarScrollPos2202=list.scrollTop;sidebarScrollTime2202=performance.now();}
+  sidebarScrollTarget2202=top;sidebarScrollMode2202=mode;
+  if(sidebarScrollRAF2202)return;
+  function step(now){
+    const dt=Math.min(40,Math.max(1,now-sidebarScrollTime2202));sidebarScrollTime2202=now;
+    sidebarScrollPos2202+=(sidebarScrollTarget2202-sidebarScrollPos2202)*(1-Math.exp(-dt/48));
+    if(Math.abs(sidebarScrollTarget2202-sidebarScrollPos2202)<.75){list.scrollTop=sidebarScrollTarget2202;sidebarScrollRAF2202=0;sidebarScrollMode2202="";return;}
+    list.scrollTop=sidebarScrollPos2202;sidebarScrollRAF2202=requestAnimationFrame(step);
+  }
+  sidebarScrollRAF2202=requestAnimationFrame(step);
+}
+function manualSidebarScroll2202(){
+  sidebarManual2202=true;__sidebarFollowDirtyV2166=true;
+  if(sidebarScrollMode2202==="follow")stopSidebarScroll2202();
+  if(sidebarRevealTarget){sidebarRevealObserver?.unobserve(sidebarRevealTarget);sidebarRevealTarget=null;sidebarRevealObserver?.takeRecords();}
+}
+sidebarCategories?.addEventListener("wheel",e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;
+  manualSidebarScroll2202();
+  // Preserve native precision touchpad scrolling; ease discrete wheel steps only.
+  const coarse=e.deltaMode!==0||(Math.abs(e.deltaY)>=80&&Number.isInteger(e.deltaY)&&e.deltaY%10===0);
+  if(!coarse||!e.cancelable||sidebarReduced2202()||window.innerWidth<=980){stopSidebarScroll2202();return;}
+  const list=sidebarCategories;if(list.scrollHeight<=list.clientHeight)return;
+  e.preventDefault();
+  const delta=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?list.clientHeight:1);
+  const base=sidebarScrollMode2202==="wheel"?sidebarScrollTarget2202:list.scrollTop;
+  // Direction reversal starts at the actual position, not the old momentum target.
+  const reversing=sidebarScrollMode2202==="wheel"&&Math.sign(delta)!==Math.sign(base-list.scrollTop);
+  moveSidebarScroll2202((reversing?list.scrollTop:base)+delta,"wheel");
+},{passive:false});
+sidebarCategories?.addEventListener("pointerdown",()=>{manualSidebarScroll2202();stopSidebarScroll2202();},{passive:true});
+sidebarCategories?.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","PageUp","PageDown","Home","End","Tab"].includes(e.key)){manualSidebarScroll2202();stopSidebarScroll2202();}});
+// Only scrolling the main document releases the manual-browse lock.
+window.addEventListener("scroll",()=>{if(sidebarManual2202){sidebarManual2202=false;if(sidebarScrollMode2202==="wheel")stopSidebarScroll2202();if(__lastSidebarAutoButton&&state.filter==="all"&&!state.query.trim())revealSidebarCategory(__lastSidebarAutoButton);}},{passive:true});
 let __spySectionsV2136=null, __spyOffsetsV2155=null, __spyMaxV2166=0;
 let __spySectionResizeV2166=null, __spyObservedV2166=new Set();
 const spyLiquidV2167=()=>document.documentElement.dataset.theme==='liquid';
@@ -10711,19 +10755,21 @@ function clearSectionSpy(){
   if(wasFollowing)$$(".nav-btn.scroll-active").forEach(btn=>btn.classList.remove("scroll-active"));
   document.body.classList.remove("scroll-spy-active");
   __lastSidebarAutoCategory="";__lastSidebarAutoButton=null;
+  if(sidebarScrollMode2202==="follow")stopSidebarScroll2202();
   if(sidebarRevealTarget)sidebarRevealObserver.unobserve(sidebarRevealTarget);
   sidebarRevealTarget=null;
 }
-function resetSidebarCategoryTop(){
-  if(!sidebarCategories||state.filter!=="all"||state.query.trim())return;
+function resetSidebarCategoryTop(force=false){
+  if(!sidebarCategories||state.filter!=="all"||state.query.trim()||(!force&&sidebarManual2202))return;
+  if(force){sidebarManual2202=false;stopSidebarScroll2202();}
   if(sidebarRevealTarget){sidebarRevealObserver?.unobserve(sidebarRevealTarget);sidebarRevealTarget=null;}
   sidebarRevealObserver?.takeRecords();
-  sidebarCategories.scrollTop=0;
+  if(force||sidebarCategories.scrollTop>0||sidebarScrollMode2202==="follow")moveSidebarScroll2202(0);
   __sidebarFollowDirtyV2166=false;
 }
 function revealSidebarCategory(btn){
   const list=sidebarCategories;
-  if(!list||!btn||!list.contains(btn)||window.innerWidth<=980)return;
+  if(!list||!btn||!list.contains(btn)||window.innerWidth<=980||sidebarManual2202)return;
   // The first row has a heading above it: revealing the row alone can crop it.
   if(btn===document.getElementById("categoryNav")?.firstElementChild){resetSidebarCategoryTop();return;}
   if(sidebarRevealObserver){
@@ -10745,7 +10791,7 @@ function revealSidebarCategory(btn){
   if(!delta)return;
   const max=Math.max(0,list.scrollHeight-list.clientHeight);
   const next=Math.max(0,Math.min(max,list.scrollTop+delta));
-  if(Math.abs(next-list.scrollTop)>1)list.scrollTop=next;
+  if(Math.abs(next-list.scrollTop)>1)moveSidebarScroll2202(next);
 }
 
 if(sidebarCategories&&typeof IntersectionObserver==="function"){
@@ -10755,9 +10801,9 @@ if(sidebarCategories&&typeof IntersectionObserver==="function"){
     sidebarRevealObserver.unobserve(entry.target);
     sidebarRevealTarget=null;
     const bounds=entry.rootBounds,item=entry.boundingClientRect;
-    if(entry.target!==__lastSidebarAutoButton||!entry.target.isConnected||!bounds?.height||!item.height)return;
+    if(sidebarManual2202||entry.target!==__lastSidebarAutoButton||!entry.target.isConnected||!bounds?.height||!item.height)return;
     const delta=item.top<bounds.top?item.top-bounds.top:Math.max(0,item.bottom-bounds.bottom);
-    if(Math.abs(delta)>1)sidebarCategories.scrollBy({top:delta,behavior:"auto"});
+    if(Math.abs(delta)>1)moveSidebarScroll2202(sidebarCategories.scrollTop+delta);
   },{root:sidebarCategories,rootMargin:"-12px 0px",threshold:1});
 }
 
@@ -10769,6 +10815,7 @@ function setScrollSpyCategory(cat){
     if(__sidebarFollowDirtyV2166){__sidebarFollowDirtyV2166=false;revealSidebarCategory(previous);}return;
   }
   let selected=null;
+  if(sidebarScrollMode2202==="follow")stopSidebarScroll2202();
   if(typeof IntersectionObserver==="function"){
     selected=$$(".nav-btn").find(btn=>btn.dataset.filter===cat)||null;
     if(previous&&previous!==selected)previous.classList.remove("scroll-active");
@@ -10966,7 +11013,7 @@ function buildNav(){
   const box=$("#categoryNav");box.innerHTML="";
   const snapshot=categorySnapshotV2136(),counts=categoryCountsV2136(allSites(),snapshot);
   snapshot.cats.forEach(c=>{const b=document.createElement("button");b.className="nav-btn";b.dataset.filter=c.name;const i=document.createElement("span");i.className="nav-icon";renderCategoryIcon(i,c.icon||"•");const n=document.createElement("span");n.className="nav-name";n.textContent=c.name;const count=document.createElement("span");count.className="nav-count";count.textContent=counts.get(c.name)||0;b.append(i,n,count);box.append(b)});
-  $$(".nav-btn").forEach(btn=>btn.onclick=()=>{state.filter=btn.dataset.filter;state.query="";if(state.filter==="all")resetSidebarCategoryTop();$("#searchInput").value="";const compact=$("#compactSearchInput");if(compact)compact.value="";$("#clearSearch").classList.remove("show");document.body.classList.remove("searching");syncNavActive();render({animate:true});setMobileSidebar(false,true);window.scrollTo({top:0,behavior:"smooth"})});syncNavActive();
+  $$(".nav-btn").forEach(btn=>btn.onclick=()=>{state.filter=btn.dataset.filter;state.query="";if(state.filter==="all")resetSidebarCategoryTop(true);$("#searchInput").value="";const compact=$("#compactSearchInput");if(compact)compact.value="";$("#clearSearch").classList.remove("show");document.body.classList.remove("searching");syncNavActive();render({animate:true});setMobileSidebar(false,true);window.scrollTo({top:0,behavior:"smooth"})});syncNavActive();
 }
 function fillCategorySelect(sel,current=""){if(!sel)return;sel.innerHTML="";allCategories().forEach(c=>{const o=document.createElement("option");o.value=c.name;o.textContent=c.name;sel.append(o)});if(current&&categoryByName(current))sel.value=current}
 function buildCategorySelect(){fillCategorySelect($("#newCategory"))}
