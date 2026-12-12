@@ -634,28 +634,32 @@ html[data-studio-theme] #fx-unified-backup{--fb-bg:var(--paper);--fb-card:var(--
 @media(prefers-reduced-motion:reduce){.release-card{transition:none}}
 
 
-/* V22.04 — Explore Archive pagination: restrained premium controls, theme-aware and responsive. */
-.release-pagination{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 4px;padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(112deg,var(--paper),color-mix(in srgb,var(--accent) 4%,var(--paper)));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 3%,transparent);}
-.release-pagination-summary{display:grid;gap:4px;min-width:0}
-.release-pagination-kicker{font-size:9px;font-weight:750;letter-spacing:1.65px;color:var(--muted);line-height:1.2}
-.release-pagination-range{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.release-pagination-range b{color:var(--ink);font-weight:700}
-.release-pagination-range i{font-style:normal;margin:0 6px;color:var(--line-strong,var(--muted))}
-.release-pagination-size{font-size:10px;color:var(--muted)}
-.release-pagination-controls{display:flex;align-items:center;gap:6px;min-width:0}
-.release-page-numbers{display:flex;align-items:center;gap:5px}
-.release-page-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:36px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);font-family:inherit;font-size:12px;line-height:1;font-weight:600;cursor:pointer;transition:color .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease,transform .18s ease;user-select:none;-webkit-tap-highlight-color:transparent}
+/* V22.05 — Explore Archive: centered, compact pagination dock. */
+.release-pagination{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:27px 0 3px;padding:0;border:0;background:transparent;box-shadow:none;min-width:0}
+.release-pagination-controls{display:flex;align-items:center;justify-content:center;gap:7px;max-width:100%;min-width:0;padding:6px 8px;border:1px solid color-mix(in srgb,var(--line) 88%,var(--accent));border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 95%,var(--accent) 5%),var(--paper));box-shadow:0 9px 25px color-mix(in srgb,#000 8%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 12%,transparent);}
+.release-page-numbers{display:flex;align-items:center;gap:3px;padding:0 7px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.release-page-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:35px;height:36px;padding:0 9px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;line-height:1;font-weight:620;cursor:pointer;transition:color .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease,transform .2s ease;user-select:none;-webkit-tap-highlight-color:transparent}
 .release-page-btn .icon{width:14px;height:14px;flex:none}
-.release-page-btn:hover:not(:disabled):not([aria-current=page]){color:var(--ink);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));background:var(--soft);transform:translateY(-1px)}
+.release-page-btn:hover:not(:disabled):not([aria-current=page]){color:var(--ink);border-color:var(--line);background:var(--soft);transform:translateY(-1px)}
 .release-page-btn:active:not(:disabled){transform:translateY(0) scale(.97)}
 .release-page-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.release-page-btn:disabled{opacity:.38;cursor:not-allowed;background:transparent;box-shadow:none}
-.release-page-number{width:36px;padding:0;font-variant-numeric:tabular-nums}
-.release-page-number[aria-current=page]{color:#fff;background:linear-gradient(135deg,#7168d9,#8c80ed);border-color:transparent;box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 22%,transparent),inset 0 1px 0 #ffffff35}
-html[data-studio-theme=light] .release-page-number[aria-current=page]{background:linear-gradient(135deg,#6258c8,#8276e5)}
-.release-page-direction{min-width:88px;color:var(--ink);background:color-mix(in srgb,var(--card) 82%,var(--paper))}
+.release-page-btn:disabled{opacity:.5;cursor:not-allowed}
+.release-page-number{width:35px;padding:0;font-variant-numeric:tabular-nums}
+.release-page-number[aria-current=page]{color:#fff;background:linear-gradient(145deg,#8177ee 0%,#665acb 58%,#5549b4 100%);border-color:#ffffff28;box-shadow:0 3px 10px color-mix(in srgb,#6258c8 22%,transparent),inset 0 1px 0 #ffffff48,inset 0 -1px 0 #30287838;transform:translateY(-1px)}
+html[data-studio-theme=light] .release-page-number[aria-current=page]{background:linear-gradient(145deg,#7469dc 0%,#5d52c1 100%);box-shadow:0 3px 10px #6258c82b,inset 0 1px 0 #ffffff70,inset 0 -1px 0 #30287828}
+.release-page-direction{min-width:82px;color:var(--ink);font-size:11px;font-weight:600;padding:0 8px}
+.release-page-direction-label{white-space:nowrap}
+.release-page-arrow{display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--line);border-radius:50%;background:color-mix(in srgb,var(--card) 82%,var(--paper));color:var(--muted);transition:background .2s,border-color .2s,color .2s,transform .2s}
 .release-page-prev .icon{transform:rotate(180deg)}
-.release-page-gap{display:inline-flex;align-items:center;justify-content:center;width:17px;color:var(--muted);font-size:13px;letter-spacing:1px}
-@media(max-width:760px){.release-pagination{align-items:stretch;flex-direction:column;gap:11px;padding:12px}.release-pagination-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.release-pagination-kicker{font-size:8px}.release-pagination-size{margin-left:auto}.release-pagination-controls{justify-content:center;gap:5px}.release-page-direction{min-width:78px}.release-page-numbers{gap:4px}.release-page-number{width:34px;min-width:34px;height:34px}.release-page-btn{height:34px}}
-@media(max-width:420px){.release-pagination{padding:10px}.release-pagination-controls{gap:4px}.release-page-direction{min-width:34px;width:34px;padding:0}.release-page-direction-label{display:none}.release-page-number{width:32px;min-width:32px;height:32px}.release-page-gap{width:12px;font-size:11px}.release-page-btn{height:32px;border-radius:9px}.release-pagination-range{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.release-page-btn{transition:none!important}}
+.release-page-direction:hover:not(:disabled) .release-page-arrow{background:var(--soft);border-color:color-mix(in srgb,var(--accent) 35%,var(--line));color:var(--accent)}
+.release-page-next:hover:not(:disabled) .release-page-arrow{transform:translateX(2px)}
+.release-page-prev:hover:not(:disabled) .release-page-arrow{transform:translateX(-2px)}
+.release-page-gap{display:inline-flex;align-items:center;justify-content:center;width:18px;color:var(--muted);font-size:12px;letter-spacing:1px}
+.release-pagination-summary{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--muted);font-size:11px;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.release-pagination-summary b{color:var(--ink);font-weight:680}
+.release-pagination-summary i{display:block;width:1px;height:10px;background:var(--line);font-style:normal}
+.release-pagination-dot{width:5px;height:5px;flex:none;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
+@media(hover:hover) and (pointer:fine){.release-page-btn:not(:disabled):not([aria-current=page]):hover{box-shadow:0 3px 9px color-mix(in srgb,#000 6%,transparent)}}
+@media(max-width:760px){.release-pagination{gap:9px;margin-top:22px}.release-pagination-controls{max-width:100%}.release-pagination-summary{font-size:10px}}
+@media(max-width:420px){.release-pagination{gap:8px}.release-pagination-controls{gap:3px;padding:5px 6px;border-radius:999px}.release-page-direction{min-width:32px;width:32px;height:34px;padding:0}.release-page-direction-label{display:none}.release-page-arrow{width:27px;height:27px}.release-page-numbers{gap:2px;padding:0 4px}.release-page-number{width:31px;min-width:31px;height:32px;border-radius:50%}.release-page-gap{width:12px;font-size:11px}.release-pagination-summary{gap:7px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.release-page-btn,.release-page-arrow{transition:none!important}}

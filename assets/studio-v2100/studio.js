@@ -1,8 +1,8 @@
 (()=>{'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),hex=s=>/^#[0-9a-f]{6}$/i.test(s),url=s=>{if(typeof s!=='string'||!s.trim())return '';try{const u=new URL(s,location.origin);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}},cover=s=>/^(?:data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+|\/api\/studio\?mode=cover&kind=(?:record|resource|palette|tool)&id=[a-zA-Z0-9_-]{1,100}&v=[1-9][0-9]*(?:&access=public)?)$/.test(s||'')?s:'',stored=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-const BUILD_VERSION='V22.04';
-const RELEASE_SEED_ROWS=[{id:'release_2200',data:{releaseVersion:'V22.00',releaseDate:'2026-12-12',changes:'精修黑白主题的整体视觉层次\n统一卡片、按钮、图标、弹窗的视觉规范\n优化背景层次与交互反馈',note:'保留原有页面布局与功能。'}},{id:'release_2201',data:{releaseVersion:'V22.01',releaseDate:'2026-12-12',changes:'修复动态紫色长方形条颜色过浅的问题\n恢复原有紫色渐变、不透明度和展开动画',note:'黑白主题同步修复。'}},{id:'release_2202',data:{releaseVersion:'V22.02',releaseDate:'2026-12-12',changes:'优化私人导航左侧分类列表滚动\n改善连续滚轮、反向滚动和自动跟随\n手动浏览时暂停自动跟随，触屏设备保留原生滚动',note:'不修改分类布局及原有数据。'}},{id:'release_2203',data:{releaseVersion:'V22.03',releaseDate:'2026-12-12',changes:'将“探索记录线”升级为轻量版本记录\n仅保存版本号、日期、修改内容和备注\n新增、编辑、删除及关键词查询\n最多保留100条，超出自动清理最早记录\n不存储ZIP、源码、图片或附件',note:'复用现有 D1 工作台数据表，不新增数据库或 R2。'}}];
-const RELEASE_CURRENT_ROW={releaseVersion:BUILD_VERSION,releaseDate:'2026-12-12',changes:'为“探索记录线”增加高级分页导航\n每页最多显示5条版本记录\n支持上一页、数字页码和下一页\n搜索及新增、编辑、删除后自动校正页码\n优化黑白主题与手机端分页布局',note:'仅优化前端分页交互，不新增 D1 表、字段或附件存储。'};
+const BUILD_VERSION='V22.05';
+const RELEASE_SEED_ROWS=[{id:'release_2200',data:{releaseVersion:'V22.00',releaseDate:'2026-12-12',changes:'精修黑白主题的整体视觉层次\n统一卡片、按钮、图标、弹窗的视觉规范\n优化背景层次与交互反馈',note:'保留原有页面布局与功能。'}},{id:'release_2201',data:{releaseVersion:'V22.01',releaseDate:'2026-12-12',changes:'修复动态紫色长方形条颜色过浅的问题\n恢复原有紫色渐变、不透明度和展开动画',note:'黑白主题同步修复。'}},{id:'release_2202',data:{releaseVersion:'V22.02',releaseDate:'2026-12-12',changes:'优化私人导航左侧分类列表滚动\n改善连续滚轮、反向滚动和自动跟随\n手动浏览时暂停自动跟随，触屏设备保留原生滚动',note:'不修改分类布局及原有数据。'}},{id:'release_2203',data:{releaseVersion:'V22.03',releaseDate:'2026-12-12',changes:'将“探索记录线”升级为轻量版本记录\n仅保存版本号、日期、修改内容和备注\n新增、编辑、删除及关键词查询\n最多保留100条，超出自动清理最早记录\n不存储ZIP、源码、图片或附件',note:'复用现有 D1 工作台数据表，不新增数据库或 R2。'}},{id:'release_2204',data:{releaseVersion:'V22.04',releaseDate:'2026-12-12',changes:'为“探索记录线”增加高级分页导航\n每页最多显示5条版本记录\n支持上一页、数字页码和下一页\n搜索及新增、编辑、删除后自动校正页码\n优化黑白主题与手机端分页布局',note:'仅优化前端分页交互，不新增 D1 表、字段或附件存储。'}}];
+const RELEASE_CURRENT_ROW={releaseVersion:BUILD_VERSION,releaseDate:'2026-12-12',changes:'重新设计“探索记录线”分页导航视觉\n取消横向铺满的厚重分页面板\n改为居中紧凑的悬浮式页码控制组\n优化上一页、数字页码、下一页的层级与反馈\n同步适配黑色、白色主题及手机窄屏',note:'仅调整分页前端视觉，不新增 D1 表、字段或附件存储。'};
 let releaseSeedAttempted=false;
 const paths={home:'/',time:'/time/',utilities:'/design/',colors:'/colors/gradient/',resource:'/resource/fonts/',nav:'/cn/'},path=location.pathname.toLowerCase(),page=path.startsWith('/design')?'utilities':path.startsWith('/time')?'time':path.startsWith('/colors')?'colors':path.startsWith('/resource')?'resource':'home',kind=({time:'release',colors:'palette',resource:'resource',utilities:'tool'})[page];
 const cats={tool:['全部'],palette:['全部'],resource:['全部'],record:['全部'],release:['全部']};
@@ -273,8 +273,8 @@ async function orderStep(id,dir){
 }
 addEventListener('resize',updateOrderButtons);
 let releaseResizeFrame=0;addEventListener('resize',()=>{if(page!=='time'||!$('#grid')?.querySelector('.release-pagination')||releaseResizeFrame)return;releaseResizeFrame=requestAnimationFrame(()=>{releaseResizeFrame=0;renderReleaseGrid()})},{passive:true});
-function releasePageTokens(current,total,compact=false){
- const windowSize=compact?3:5;
+function releasePageTokens(current,total,compact=false,tight=false){
+ const windowSize=tight?(current<=2||current>=total-1?2:1):compact?3:5;
  if(total<= (compact?5:7))return Array.from({length:total},(_,i)=>i+1);
  let start=Math.max(1,current-Math.floor(windowSize/2)),end=Math.min(total,start+windowSize-1);
  start=Math.max(1,end-windowSize+1);
@@ -286,10 +286,11 @@ function releasePageTokens(current,total,compact=false){
 }
 function releasePaginationMarkup(total,current,totalPages){
  const from=(current-1)*RELEASE_PAGE_SIZE+1,to=Math.min(current*RELEASE_PAGE_SIZE,total);
- const compact=matchMedia('(max-width:480px)').matches;
- const tokens=releasePageTokens(current,totalPages,compact);
+ const compact=matchMedia('(max-width:480px)').matches,tight=matchMedia('(max-width:360px)').matches;
+ const tokens=releasePageTokens(current,totalPages,compact,tight);
  const numbers=tokens.map(token=>token==='gap'?'<span class="release-page-gap" aria-hidden="true">···</span>':`<button type="button" class="release-page-btn release-page-number" data-action="release-page" data-page="${token}" ${token===current?'aria-current="page" aria-label="第 '+token+' 页，当前页"':'aria-label="第 '+token+' 页"'}>${token}</button>`).join('');
- return `<nav class="release-pagination" aria-label="版本记录分页"><div class="release-pagination-summary"><span class="release-pagination-kicker">ARCHIVE NAVIGATION</span><span class="release-pagination-range">显示 <b>${from}–${to}</b><i>/</i> 共 <b>${total}</b> 条</span><span class="release-pagination-size">每页最多 5 条</span></div><div class="release-pagination-controls"><button type="button" class="release-page-btn release-page-direction release-page-prev" data-action="release-page" data-page="prev" aria-label="上一页" ${current<=1?'disabled':''}><span class="release-page-direction-label">上一页</span>${icon('arrow')}</button><div class="release-page-numbers">${numbers}</div><button type="button" class="release-page-btn release-page-direction release-page-next" data-action="release-page" data-page="next" aria-label="下一页" ${current>=totalPages?'disabled':''}> <span class="release-page-direction-label">下一页</span>${icon('arrow')}</button></div></nav>`;
+ const fmt=n=>String(n).padStart(2,'0');
+ return `<nav class="release-pagination" aria-label="版本记录分页"><div class="release-pagination-controls"><button type="button" class="release-page-btn release-page-direction release-page-prev" data-action="release-page" data-page="prev" aria-label="上一页" title="上一页" ${current<=1?'disabled':''}><span class="release-page-arrow">${icon('arrow')}</span><span class="release-page-direction-label">上一页</span></button><div class="release-page-numbers">${numbers}</div><button type="button" class="release-page-btn release-page-direction release-page-next" data-action="release-page" data-page="next" aria-label="下一页" title="下一页" ${current>=totalPages?'disabled':''}><span class="release-page-direction-label">下一页</span><span class="release-page-arrow">${icon('arrow')}</span></button></div><div class="release-pagination-summary"><span class="release-pagination-dot"></span><span>显示 <b>${fmt(from)}–${fmt(to)}</b></span><i></i><span>共 <b>${fmt(total)}</b> 条记录</span><i></i><span>每页 <b>5</b> 条</span></div></nav>`;
 }
 function renderReleaseGrid(){
  const grid=$('#grid');if(!grid)return;grid.className='release-list';moveMode=false;orderMode=false;moveSelection.clear();
