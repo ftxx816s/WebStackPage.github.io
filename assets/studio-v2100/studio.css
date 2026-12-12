@@ -758,3 +758,15 @@ html[data-studio-theme] #dialog .refined-prompt-form :is(input[type=text],select
 #dialog .prompt-dialog-actions>.btn.primary{min-width:130px}
 @media(max-width:480px){#dialog[data-variant=prompt-editor] .dialog-inner{padding:16px;gap:12px}#dialog .prompt-form-row{gap:10px}#dialog .prompt-dialog-actions>.btn{flex:1;min-width:0;padding:9px}#dialog .prompt-dialog-actions>.btn.primary{min-width:0}}
 @media(prefers-reduced-motion:reduce){#dialog .refined-prompt-form :is(input,select,textarea){transition:none}}
+
+/* V22.14 · Prompt ordering: independent controls with optical spacing. */
+.prompt-list-row .prompt-order-controls{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:6px}
+.prompt-list-row .prompt-order-button{display:inline-grid;place-items:center;box-sizing:border-box;flex:0 0 36px;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--paper);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 4%,transparent);transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s ease}
+.prompt-list-row .prompt-order-button .icon{width:17px;height:17px;stroke-width:1.85}
+@media(hover:hover){.prompt-list-row .prompt-order-button:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 12%,var(--paper));border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--accent);transform:translateY(-1px)}}
+.prompt-list-row .prompt-order-button:active:not(:disabled){transform:scale(.94);background:color-mix(in srgb,var(--accent) 20%,var(--paper));color:var(--accent)}
+.prompt-list-row .prompt-order-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;color:var(--accent)}
+.prompt-list-row .prompt-order-button:disabled{opacity:1;color:color-mix(in srgb,var(--muted) 56%,var(--paper));background:transparent;border-color:color-mix(in srgb,var(--line) 68%,transparent);box-shadow:none;cursor:not-allowed;transform:none}
+@media(pointer:coarse){.prompt-list-row .prompt-order-button{width:44px;height:44px;flex-basis:44px}}
+@media(max-width:360px){.prompt-list-row .prompt-order-controls{gap:6px;margin-left:2px}.prompt-list-row .prompt-select{gap:8px;padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){.prompt-list-row .prompt-order-button{transition:none;transform:none!important}}

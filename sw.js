@@ -1,5 +1,5 @@
-/* Private Navigation Toolbox V22.13 · navigation cache. */
-const SW_VERSION = 'fxnav-shell-v2213-no-colors';
+/* Private Navigation Toolbox V22.14 · navigation cache. */
+const SW_VERSION = 'fxnav-shell-v2214-no-colors';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const STATIC_CACHE = `${SW_VERSION}-static`;
 const CORE_STATIC_URLS = [
@@ -9,8 +9,8 @@ const CORE_STATIC_URLS = [
   '/assets/runtime/neon-reference-bg-1fb3c28a.webp',
   '/assets/runtime/manager-ui-v1998.css?v=2149-theme-sync',
   '/assets/runtime/manager-ui-v1998.js?v=1998',
-  '/assets/studio-v2100/studio.css?v=2213',
-  '/assets/studio-v2100/studio.js?v=2213',
+  '/assets/studio-v2100/studio.css?v=2214',
+  '/assets/studio-v2100/studio.js?v=2214',
   '/assets/studio-v2100/backup.js?v=2212',
   '/assets/studio-v2100/backup.css?v=2149',
   '/assets/studio-v2100/baozi.js?v=2212',
@@ -38,11 +38,11 @@ async function cacheCoreResource(cache, path) {
 
 // Never activate a new worker with a missing or older application shell.
 // A partial response is not a safe offline fallback.
-const APP_SIGNATURE='version:"21.80",build:"V22.13"';
+const APP_SIGNATURE='version:"21.80",build:"V22.14"';
 async function validatedShell(response, key){
   if(!response||!response.ok||response.type!=='basic')return null;
   const html=await response.clone().text();
-  const valid=key==='/cn/'?html.includes(APP_SIGNATURE)&&html.includes('backup.js?v=2212')&&html.includes('backup.css?v=2149'):html.includes('BUILD V22.13')&&html.includes('studio.js?v=2213')&&html.includes('studio.css?v=2213');
+  const valid=key==='/cn/'?html.includes(APP_SIGNATURE)&&html.includes('backup.js?v=2212')&&html.includes('backup.css?v=2149'):html.includes('BUILD V22.14')&&html.includes('studio.js?v=2214')&&html.includes('studio.css?v=2214');
   return valid?response:null;
 }
 self.addEventListener('install', event => {
@@ -51,12 +51,12 @@ self.addEventListener('install', event => {
     // Both entry documents and the new workspace dependencies must exist before activation.
     for(const path of ['/cn/','/']){
       const response=await boundedFetch(path,20000);
-      if(!await validatedShell(response,path))throw new Error('V22.13 shell unavailable: '+path);
+      if(!await validatedShell(response,path))throw new Error('V22.14 shell unavailable: '+path);
       await shell.put(path,response);
     }
     const statics=await caches.open(STATIC_CACHE);
     const results=await Promise.all(CORE_STATIC_URLS.map(path=>cacheCoreResource(statics,path)));
-    if(results.some(ok=>!ok))throw new Error('V22.13 core assets not fully available');
+    if(results.some(ok=>!ok))throw new Error('V22.14 core assets not fully available');
     await self.skipWaiting();
   })());
 });
