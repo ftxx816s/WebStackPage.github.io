@@ -515,7 +515,7 @@ html[data-studio-theme] #dialog[data-variant=search] .command-search #global-inp
 @media(max-width:760px),(max-width:950px) and (max-height:500px) and (pointer:coarse){.studio-home .slide-controls{display:none}}
 
 
-/* V22.00 — Premium refinement. Studio only: no layout, carousel geometry or media changes. */
+/* V22.01 — Premium refinement. Studio only: no layout, carousel geometry or media changes. */
 html[data-studio-theme=light]{
  --bg:#f5f5f7;--paper:#fdfdfe;--card:#fff;--ink:#202126;--muted:#626570;--line:#e1e2e8;--soft:#eeeef3;--accent:#584bb8;--grid:#24283b03;
  --ui-hover:#f0eff6;--ui-edge:#c9c8d5;--ui-inset:#ffffffb3;--ui-light:#ffffff;--ui-ambient:#eae9f44d;
@@ -553,7 +553,6 @@ html[data-studio-theme=dark] .studio-home .visual .orbit{border-color:#393a43;op
 html[data-studio-theme] .slide-controls .slide-mark{opacity:.65}
 html[data-studio-theme] .slide-controls .slide-dot.on .slide-mark{opacity:1}
 html[data-studio-theme] .slide-controls .slide-arrow svg{opacity:.88}
-html[data-studio-theme] .studio-home .entry strong::after{opacity:.22}
 /* Surface system: cards, navigation controls, filters and popup menus. */
 html[data-studio-theme] :is(.tile,.lab,.utility-tab,.move-controls,.studio-data-state){box-shadow:var(--ui-rest)}
 html[data-studio-theme] :is(.btn,.iconbtn,.pill,.tab,.nav a,.tile,.entry,.utility-tab,.admin-module,.recent-site,.move-target,.move-modules button){transition:background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
