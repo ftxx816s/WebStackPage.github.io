@@ -712,3 +712,18 @@ body:not(.studio-home) .footer{padding:13px 0 15px}
 #dialog[data-variant="home-favorites"] .favorite-search>.icon{width:17px;height:17px;flex:none;color:var(--muted)}
 html[data-studio-theme] #dialog[data-variant="home-favorites"] .favorite-search #home-favorite-query{display:block;flex:1 1 0;width:100%;height:100%;min-height:0;min-width:0;border:0!important;border-radius:0;background:transparent;padding:0;margin:0;line-height:normal;font-size:14px;outline:none!important;box-shadow:none!important;appearance:none;-webkit-appearance:none}
 #dialog[data-variant="home-favorites"] .favorite-search #home-favorite-query:focus{border:0!important;outline:none!important;box-shadow:none!important}
+
+/* V22.08 · compact anchored favorites panel; preserve existing recent access behavior. */
+#dialog[data-variant="home-favorites"] .dialog-head h2{font-size:20px}
+.favorite-grid .recent-site{min-height:94px;gap:5px;padding:10px 5px 8px}
+.favorite-grid .recent-icon{width:42px;height:42px;border-radius:10px}
+.favorite-grid .recent-icon img{padding:4px;object-fit:contain}
+.favorite-grid .recent-icon img.favorite-cover-thumb{padding:0;object-fit:contain}
+.favorite-grid .recent-name{font-size:12px}
+.favorite-grid .recent-site>small{line-height:1.3}
+@media(min-width:601px){
+#dialog[data-variant="home-favorites"]{position:fixed;inset:auto;margin:0;left:var(--favorite-left,10px);top:var(--favorite-top,10px);width:min(490px,calc(100% - 20px));max-width:none;max-height:min(var(--favorite-height,calc(100vh - 20px)),calc(100vh - 20px));box-shadow:0 12px 36px #10121b29}
+html[data-studio-theme] #dialog[data-variant="home-favorites"]::backdrop{background:transparent;backdrop-filter:none}
+#dialog[data-variant="home-favorites"] .dialog-inner{padding:16px;gap:10px}
+}
+@media(max-width:600px){.favorite-grid .recent-site{min-height:90px}}
