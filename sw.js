@@ -1,155 +1,43 @@
-/* Private Navigation Toolbox V22.24 · navigation cache. */
-const SW_VERSION = 'fxnav-shell-v2224-no-colors';
-const SHELL_CACHE = `${SW_VERSION}-shell`;
-const STATIC_CACHE = `${SW_VERSION}-static`;
-const CORE_STATIC_URLS = [
-  '/assets/runtime/brand-mark-c8629aa2.png',
-  '/assets/runtime/favicon-985ed977.png',
-  '/assets/runtime/fontawesome-2adefcbc.woff2',
-  '/assets/runtime/neon-reference-bg-1fb3c28a.webp',
-  '/assets/runtime/manager-ui-v1998.css?v=2149-theme-sync',
-  '/assets/runtime/manager-ui-v1998.js?v=1998',
-  '/assets/studio-v2100/studio.css?v=2224',
-  '/assets/studio-v2100/studio.js?v=2224',
-  '/assets/studio-v2100/backup.js?v=2212',
-  '/assets/studio-v2100/backup.css?v=2149',
-  '/assets/studio-v2100/baozi.js?v=2224',
-  '/assets/studio-v2100/appearance.js?v=2149',
-  '/assets/studio-v2100/catalog.js?v=2212',
-];
-
-async function boundedFetch(path, timeoutMs = 4000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(path, { cache: 'reload', credentials: 'same-origin', signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function cacheCoreResource(cache, path) {
-  try {
-    const response = await boundedFetch(path, 4000);
-    if (response && response.ok && response.type === 'basic') {await cache.put(path, response.clone());return true;}
-  } catch (_) {}
-  return false;
-}
-
-// Never activate a new worker with a missing or older application shell.
-// A partial response is not a safe offline fallback.
-const APP_SIGNATURE='version:"21.80",build:"V22.24"';
-async function validatedShell(response, key){
-  if(!response||!response.ok||response.type!=='basic')return null;
-  const html=await response.clone().text();
-  const valid=key==='/cn/'?html.includes(APP_SIGNATURE)&&html.includes('backup.js?v=2212')&&html.includes('backup.css?v=2149')&&html.includes('baozi.js?v=2224'):html.includes('BUILD V22.24')&&html.includes('studio.js?v=2224')&&html.includes('studio.css?v=2224')&&html.includes('baozi.js?v=2224');
-  return valid?response:null;
-}
-self.addEventListener('install', event => {
-  event.waitUntil((async () => {
-    const shell=await caches.open(SHELL_CACHE);
-    // Both entry documents and the new workspace dependencies must exist before activation.
-    for(const path of ['/cn/','/']){
-      const response=await boundedFetch(path,20000);
-      if(!await validatedShell(response,path))throw new Error('V22.24 shell unavailable: '+path);
-      await shell.put(path,response);
-    }
-    const statics=await caches.open(STATIC_CACHE);
-    const results=await Promise.all(CORE_STATIC_URLS.map(path=>cacheCoreResource(statics,path)));
-    if(results.some(ok=>!ok))throw new Error('V22.24 core assets not fully available');
-    await self.skipWaiting();
-  })());
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil((async () => {
-    const shell = await caches.open(SHELL_CACHE);
-    const statics = await caches.open(STATIC_CACHE);
-    const shellReady = !!(await shell.match('/cn/')) && !!(await shell.match('/'));
-    const staticReady = (await Promise.all(CORE_STATIC_URLS.map(path => statics.match(path)))).every(Boolean);
-    // Keep the previous working shell if this update could not fully precache its replacement.
-    if (shellReady && staticReady) {
-      const names = await caches.keys();
-      await Promise.all(names.filter(name => name.startsWith('fxnav-shell-') && ![SHELL_CACHE, STATIC_CACHE].includes(name)).map(name => caches.delete(name)));
-    }
-    await self.clients.claim();
-  })());
-});
-
-function canonicalNavigationKey(url) {
-  const copy = new URL(url.href);
-  copy.search = '';
-  if (copy.pathname === '/index.html') copy.pathname = '/';
-  if (copy.pathname === '/cn' || copy.pathname === '/cn/index.html') copy.pathname = '/cn/';
-  return copy.href;
-}
-
-async function updateNavigation(request, key) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 5000);
-  try {
-    const response = await fetch(request, { signal: controller.signal, cache: 'no-cache' });
-    if (await validatedShell(response, new URL(key).pathname)) {
-      const cache = await caches.open(SHELL_CACHE);
-      await cache.put(key, response.clone());
-    }
-    return response;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET') return;
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-  // Authenticated and mutable APIs must always reach the server; never cache private D1 responses.
-  if (url.pathname.startsWith('/api/')) return;
-
-  if (request.mode === 'navigate' && ['/', '/index.html'].includes(url.pathname)) {
-    event.respondWith((async()=>{
-      const key=canonicalNavigationKey(url);
-      try {
-        const fresh=await updateNavigation(request,key);
-        if(fresh.ok)return fresh;
-      }catch(_){}
-      const cache=await caches.open(SHELL_CACHE);
-      const cached=await cache.match(key);
-      if(cached&&await validatedShell(cached,'/'))return cached;
-      return new Response('创意工作台暂时无法联网，请联网后重新打开首页。',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
-    })());
-    return;
-  }
-
-  // V21.56: online navigation must not return an old shell before checking the server.
-  // Retain the current validated offline shell if the network is unavailable.
-  if (request.mode === 'navigate' && ['/cn', '/cn/', '/cn/index.html'].includes(url.pathname)) {
-    event.respondWith((async () => {
-      const key = canonicalNavigationKey(url);
-      try {
-        const fresh = await updateNavigation(request, key);
-        if (fresh.ok) return fresh;
-      } catch (_) {}
-      const cache = await caches.open(SHELL_CACHE);
-      const cached = await cache.match(key);
-      if (cached && await validatedShell(cached, '/cn/')) return cached;
-      return new Response('私人导航工具箱暂时无法联网。首次成功打开页面后，浏览器会建立离线缓存。', {
-        status: 503,
-        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
-      });
-    })());
-    return;
-  }
-
-  if (url.pathname.startsWith('/assets/')) {
-    event.respondWith((async () => {
-      const cache = await caches.open(STATIC_CACHE);
-      const cached = await cache.match(request);
-      if (cached) return cached;
-      const response = await fetch(request);
-      if (response && response.ok && response.type === 'basic') await cache.put(request, response.clone());
-      return response;
-    })());
-  }
+/* V22.26: local-first public shell, bounded public media, never cache private APIs. */
+const SW_VERSION='fxnav-shell-v2226-local-first';
+const SHELL_CACHE=SW_VERSION+'-shell', STATIC_CACHE=SW_VERSION+'-static';
+const MEDIA_CACHE='fxnav-public-media-v2225';
+const SHELLS=['/','/cn/','/design/','/prompts/','/resource/','/time/'];
+const CORE_STATIC_URLS=[
+ '/assets/runtime/brand-mark-c8629aa2.png','/assets/runtime/favicon-985ed977.png','/assets/runtime/fontawesome-2adefcbc.woff2','/assets/runtime/neon-reference-bg-1fb3c28a.webp',
+ '/assets/runtime/manager-ui-v1998.css?v=2149-theme-sync','/assets/runtime/manager-ui-v1998.js?v=1998',
+ '/assets/studio-v2100/sync-ui.css?v=2226','/assets/studio-v2100/sync-ui.js?v=2226','/assets/studio-v2100/studio.css?v=2226','/assets/studio-v2100/studio.js?v=2226','/assets/studio-v2100/backup.js?v=2212','/assets/studio-v2100/backup.css?v=2149','/assets/studio-v2100/baozi.js?v=2226','/assets/studio-v2100/appearance.js?v=2149','/assets/studio-v2100/catalog.js?v=2212'];
+async function boundedFetch(input,timeout=12000,options={}){const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeout);try{return await fetch(input,{...options,signal:c.signal})}finally{clearTimeout(timer)}}
+async function validShell(response,key){if(!response||!response.ok||response.type!=='basic')return false;const html=await response.clone().text();return key==='/cn/'?html.includes('version:"21.80",build:"V22.26"')&&html.includes('baozi.js?v=2226'):html.includes('BUILD V22.26')&&html.includes('studio.js?v=2226')&&html.includes('studio.css?v=2226')&&html.includes('baozi.js?v=2226')}
+async function pool(items,limit,fn){let cursor=0;await Promise.all(Array.from({length:Math.min(limit,items.length)},async()=>{while(cursor<items.length){await fn(items[cursor++])}}))}
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const shell=await caches.open(SHELL_CACHE),statics=await caches.open(STATIC_CACHE);
+ await pool(SHELLS,3,async path=>{const res=await boundedFetch(path,60000,{cache:'reload',credentials:'same-origin'});if(!await validShell(res,path))throw Error('Invalid V22.26 shell '+path);await shell.put(path,res)});
+ await pool(CORE_STATIC_URLS,4,async path=>{const res=await boundedFetch(path,60000,{cache:'reload',credentials:'same-origin'});if(!res.ok||res.type!=='basic')throw Error('Missing core '+path);await statics.put(path,res)});
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ // Preserve one older generation for tabs opened before the update. Never serve its HTML as V22.26.
+ const names=(await caches.keys()).filter(n=>n.startsWith('fxnav-shell-')&&![SHELL_CACHE,STATIC_CACHE].includes(n));
+ const keep=new Set(names.slice(-2));await Promise.all(names.filter(n=>!keep.has(n)).map(n=>caches.delete(n)));await self.clients.claim();
+})()));
+function shellKey(path){path=path.replace(/\/index\.html$/,'/');if(path==='/index.html')path='/';if(path==='/cn'||path==='/toolbox'||path==='/toolbox/')return '/cn/';if(path==='/en'||path==='/en/')return '/';if(/^\/resource(?:\/(?:ai|assets|documents|fonts|heritage|icons|inspiration|mockups|other|templates))?\/?$/.test(path))return '/resource/';if(/^\/(cn|design|prompts|time)\/?$/.test(path))return path.replace(/\/?$/,'/');return path==='/'?'/':null}
+// Only already-public, immutable-version image URLs; no record images, JSON, credentials, or writes.
+function publicMedia(url){if(url.origin!==self.location.origin)return false;const q=url.searchParams,keys=[...q.keys()];if(url.pathname==='/api/studio')return keys.length===5&&q.get('mode')==='cover'&&['tool','resource'].includes(q.get('kind'))&&q.get('access')==='public'&&/^[a-zA-Z0-9_-]{1,100}$/.test(q.get('id')||'')&&/^[1-9]\d*$/.test(q.get('v')||'');if(url.pathname==='/api/data')return keys.length===3&&q.get('mode')==='icon'&&/^[a-zA-Z0-9_-]{1,200}$/.test(q.get('site')||'')&&!!q.get('v')&&q.get('v').length<=100;return false}
+const mediaInFlight=new Map();
+async function getMedia(url){const key=url.href;const cache=await caches.open(MEDIA_CACHE),hit=await cache.match(key);if(hit)return hit;if(mediaInFlight.has(key))return (await mediaInFlight.get(key)).clone();const job=(async()=>{const res=await boundedFetch(key,30000,{credentials:'omit',cache:'no-store'});if(res.ok&&res.type==='basic'&&/^image\/(png|jpeg|webp|gif|svg\+xml|x-icon|vnd.microsoft.icon|avif)(?:;|$)/i.test(res.headers.get('Content-Type')||'')){
+ try{const size=Number(res.headers.get('Content-Length'))||0;if(size<=512*1024){const bytes=await res.clone().arrayBuffer();if(bytes.byteLength<=512*1024){await cache.put(key,res.clone());const keys=await cache.keys();if(keys.length>360)await Promise.all(keys.slice(0,keys.length-360).map(k=>cache.delete(k)))}}}catch(_){}
+ }return res})();mediaInFlight.set(key,job);try{return (await job).clone()}finally{mediaInFlight.delete(key)}}
+let warming=false;
+self.addEventListener('message',e=>{if(e.data?.type!=='warm-public-media'||!Array.isArray(e.data.urls)||warming)return;const urls=[...new Set(e.data.urls.slice(0,360))].map(s=>{try{return new URL(s,self.location.origin)}catch{return null}}).filter(u=>u&&publicMedia(u));warming=true;e.waitUntil((async()=>{const start=Date.now();await pool(urls,2,async u=>{if(Date.now()-start>90000)return;try{await getMedia(u)}catch{}})})().finally(()=>warming=false))});
+self.addEventListener('fetch',event=>{
+ const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==self.location.origin)return;
+ if(publicMedia(url)&&req.destination==='image'){event.respondWith(getMedia(url).catch(()=>Response.error()));return}
+ if(url.pathname.startsWith('/api/'))return;
+ if(req.mode==='navigate'){
+  const key=shellKey(url.pathname);if(!key)return;
+  if(/^\/(toolbox|en)(?:\/index\.html|\/)?$/.test(url.pathname)){event.respondWith(Response.redirect(new URL(key+url.search,self.location.origin).href,302));return}
+  event.respondWith((async()=>{const cache=await caches.open(SHELL_CACHE),hit=await cache.match(key);if(hit)return hit;try{const fresh=await boundedFetch(req,60000,{cache:'no-cache'});if(await validShell(fresh,key)){await cache.put(key,fresh.clone());return fresh}}catch{}return new Response('首次访问需要联网下载完整页面；请联网后刷新。',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}})})());return;
+ }
+ if(url.pathname.startsWith('/assets/'))event.respondWith((async()=>{const cache=await caches.open(STATIC_CACHE),hit=await cache.match(req);if(hit)return hit;const res=await boundedFetch(req,60000);if(res.ok&&res.type==='basic')try{await cache.put(req,res.clone())}catch{}return res})());
 });

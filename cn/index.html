@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V22.24</title>
+<title>私人导航工具箱 · V22.26</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.80",build:"V22.24",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.80",build:"V22.26",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -3915,8 +3915,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V22.24-20261213">
-<meta name="x-app-version" content="21.75">
+<meta name="x-build" content="V22.26-20261213">
+<meta name="x-app-version" content="22.26">
 
 <style data-module="style-03.css">
 :root{
@@ -8718,7 +8718,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 }
 </style>
 <style>#fx-theme-picker-v2108 button[data-pick-theme="auto"]{margin-bottom:5px;border-bottom:1px solid var(--tp-edge);min-height:46px}#fx-theme-picker-v2108 button[data-pick-theme="auto"] .fx-tp-name{font-weight:650}</style>
-<link rel="stylesheet" href="/assets/studio-v2100/backup.css?v=2149"></head>
+<link rel="stylesheet" href="/assets/studio-v2100/backup.css?v=2149"><link rel="stylesheet" href="/assets/studio-v2100/sync-ui.css?v=2226"><script src="/assets/studio-v2100/sync-ui.js?v=2226"></script></head>
 <body><div class="ambient-scene" aria-hidden="true"><i class="glass-capsule"></i><i class="glass-capsule"></i><i class="glass-capsule"></i><i class="glass-capsule"></i></div>
 <div class="fx-responsive-wallpaper" aria-hidden="true"></div>
 <div class="app">
@@ -8759,7 +8759,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V22.24</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V22.26</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -8919,7 +8919,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V22.24 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V22.26 版本</div>
   </main>
 </div>
 
@@ -11432,7 +11432,7 @@ const V17_PENDING_KEY_V1985="fxnav_pending_d1_write_v1985";
 const V17={revision:0,ready:false,syncing:false,suppress:false,pushTimer:0,retryTimer:0,lastSnapshot:"",pullTimer:0,lastWriteRows:0,lastPullAt:0,lastSuccessAt:0,lastFailureAt:0,lastError:"",pullInFlight:false,resumeInFlight:false,kvAvailable:null,conflict:!!STORE.get(V17_CONFLICT_KEY_V1971),networkFailures:0,nextRetryAt:0,pushQueued:false,pushQueuedForce:false,lastStatus:""}
 window.V17=V17;
 
-const V17_REQUEST_TIMEOUTS={healthz:7000,bootstrap:9000,sync:45000,backups:20000,"disaster-backup":90000,"disaster-restore":120000,maintenance:25000,"refresh-icons":45000};
+const V17_REQUEST_TIMEOUTS={healthz:60000,bootstrap:60000,sync:45000,backups:20000,"disaster-backup":90000,"disaster-restore":120000,maintenance:25000,"refresh-icons":45000};
 function v17TimeoutFor(mode,method){
   if(mode==="sync"&&method==="POST")return V17_REQUEST_TIMEOUTS.sync;
   return V17_REQUEST_TIMEOUTS[mode]||25000;
@@ -11487,6 +11487,7 @@ async function v17Request(mode,method="GET",body=null,extra={}){
   const opts={method,headers:{Accept:"application/json"},credentials:"include",cache:"no-store",signal:controller.signal};
   if(body!==null&&body!==undefined){opts.headers["Content-Type"]="application/json";opts.body=JSON.stringify(body)}
   try{
+    const track=(["healthz","bootstrap","sync"].includes(mode))&&(V17.lastStatus==="syncing"||V17.pullInFlight||V17.syncing);if(track)window.FXSync26?.set("syncing",2,mode==="healthz"?"等待云端版本检查":mode==="bootstrap"?"等待云端目录返回":"等待云端写入确认");
     const res=await fetch(v17Query(mode,extra),opts);let data=null;
     try{data=await res.json()}catch{}
     if(!res.ok){
@@ -11494,6 +11495,7 @@ async function v17Request(mode,method="GET",body=null,extra={}){
       err.retryAfter=Number(res.headers.get("Retry-After"))||0;throw err;
     }
     if(!data||typeof data!=="object")throw new Error("服务器返回了无效的同步数据。");
+    if(track)window.FXSync26?.set("syncing",3,"校验云端返回的数据");
     return data;
   }catch(err){
     if(controller.signal.aborted||err?.name==="AbortError"){
@@ -11550,6 +11552,7 @@ async function confirmIconFromD1V1966(siteId,shouldBeCustom){
   }
   return row;
 }
+function warmNavPublicIconsV2225(payload){if(!navigator.serviceWorker||!Array.isArray(payload?.sites))return;const urls=payload.sites.filter(r=>!Number(r.is_deleted)).map(v17IconUrl);navigator.serviceWorker.ready.then(reg=>reg.active?.postMessage({type:"warm-public-media",urls})).catch(()=>{});}
 function v17IconUrl(row){const stamp=row.icon_version||row.iconVersion||row.updated_at||row.updatedAt||Date.now();return `/api/data?mode=icon&site=${encodeURIComponent(row.id)}&v=${encodeURIComponent(stamp)}`}
 function applyBootstrapV17(payload,{cache=true,guestActivity=null}={}){
   if(!payload?.ok||!Array.isArray(payload.categories)||!Array.isArray(payload.sites)||!payload.categories.length||!Number.isSafeInteger(Number(payload.revision))||payload.sites.some(r=>!r?.id||!r?.url||!r?.category_name))return false;V17.kvAvailable=typeof payload.kv==="boolean"?payload.kv:null;V17.suppress=true;
@@ -11595,7 +11598,7 @@ function applyBootstrapV17(payload,{cache=true,guestActivity=null}={}){
     rows.slice().sort((a,b)=>Number(a.sort_order)-Number(b.sort_order)).forEach(r=>{(grouped[r.category_name]??=[]).push(r.id)});state.siteOrder=grouped;
     sanitizeState();saveLocalState();applyTheme();if(typeof applyDensityV157==="function")applyDensityV157();buildNav();buildCategorySelect();buildMoveCategorySelect();buildMoveSiteOptions();render();renderCategoryManager();renderDeletedList();renderCustomList();refreshIconPreview();updateStorageUsage();
     document.body.classList.remove('fx-d1-waiting-v1946');
-    V17.revision=Number(payload.revision)||0;V17.ready=true;V17.snapshotAccess=payload.access||(payload.authenticated===false?"guest":"admin");V17.lastSnapshot=JSON.stringify(makeV17Snapshot());if(cache){V17.remoteRevision=V17.revision;STORE.set(V17_CACHE_KEY,JSON.stringify(payload));}
+    V17.revision=Number(payload.revision)||0;V17.ready=true;V17.snapshotAccess=payload.access||(payload.authenticated===false?"guest":"admin");V17.lastSnapshot=JSON.stringify(makeV17Snapshot());if(cache){V17.remoteRevision=V17.revision;STORE.set(V17_CACHE_KEY,JSON.stringify(payload));warmNavPublicIconsV2225(payload);}
     // Legacy preferences remain local until the administrator explicitly edits them. No automatic write on bootstrap.
     setCloudStatus("synced","D1 已同步",`Cloudflare D1 SQLite 数据库 · 数据版本 ${V17.revision} · ${V17.kvAvailable?"KV 图标已连接":"KV 图标未连接"}`);return true;
   }finally{V17.suppress=false}
@@ -11892,6 +11895,7 @@ async function refreshV17FromServer({quiet=false,acceptRemote=false}={}){
   const authGeneration=AUTH_V161.generation;
   try{
     if(!acceptRemote&&AUTH_V161.authenticated&&V17.ready&&V17.snapshotAccess==="admin"&&(V17.syncing||!!parseStored(V17_PENDING_KEY_V1985,null)||JSON.stringify(makeV17Snapshot())!==V17.lastSnapshot))return false;
+    setCloudStatus("syncing","后台同步中","正在读取云端完整目录；本地内容保持可用");
     const payload=await v17Request("bootstrap");
     if(authGeneration!==AUTH_V161.generation)return false;
     if(!payload?.ok)throw new Error(payload?.error||"D1 返回了无效数据");
@@ -11904,7 +11908,7 @@ async function refreshV17FromServer({quiet=false,acceptRemote=false}={}){
     }
     if(!acceptRemote&&AUTH_V161.authenticated&&V17.ready&&V17.snapshotAccess==="admin"&&(V17.syncing||!!parseStored(V17_PENDING_KEY_V1985,null)||JSON.stringify(makeV17Snapshot())!==V17.lastSnapshot))return false;
     if(beforeRefresh&&!sameLocalV2009(beforeRefresh,makeV17Snapshot())){setCloudStatus("syncing","本机修改待确认","读取期间出现新的本机修改，已取消覆盖");return false;}
-    if(acceptRemote||Number(payload.revision)!==V17.revision||!V17.ready||V17.snapshotAccess!==payload.access){if(!applyBootstrapV17(payload))throw new Error("云端数据未能应用到当前页面")}
+    if(acceptRemote||Number(payload.revision)!==V17.revision||!V17.ready||V17.snapshotAccess!==payload.access){window.FXSync26?.set("syncing",4,"更新本地目录与快照");if(!applyBootstrapV17(payload))throw new Error("云端数据未能应用到当前页面")}
     if(AUTH_V161.authenticated||acceptRemote){V17.conflict=false;STORE.remove(V17_CONFLICT_KEY_V1971);if(acceptRemote){STORE.remove(V17_PENDING_KEY_V1985);pendingBuiltinCategoryDeletesV1932.clear();V17.lastSnapshot=JSON.stringify(makeV17Snapshot())}}
     setCloudStatus("synced",AUTH_V161.authenticated?"D1 已同步":"访客只读",`Cloudflare D1 SQLite 数据库 · 数据版本 ${V17.revision}`);
     return true;
@@ -11918,8 +11922,9 @@ async function refreshV17FromServer({quiet=false,acceptRemote=false}={}){
   }
 }
 const V17_PULL_COOLDOWN=4000;
-const V17_LIVE_POLL_MS_V1985=20000;
-async function requestV17Refresh({quiet=true,force=false}={}){
+const V17_LIVE_POLL_MS_V1985=30000;
+async function requestV17Refresh({quiet=true,force=false,locked=false}={}){
+  if(quiet&&!force&&!locked&&window.FXSync26)return FXSync26.backgroundLock("nav",()=>requestV17Refresh({quiet,force,locked:true}));
   if(!navigator.onLine){setCloudStatus("offline","网络离线","浏览器当前没有网络连接；本机数据和待同步队列已保留。");return false}
   if(V17.conflict||V17.syncing)return false;
   if(!force&&document.visibilityState==="hidden")return false;
@@ -11928,6 +11933,7 @@ async function requestV17Refresh({quiet=true,force=false}={}){
   if(!force&&now-V17.lastPullAt<V17_PULL_COOLDOWN)return false;
   if(V17.pullInFlight)return false;
   V17.pullInFlight=true;V17.lastPullAt=now;
+  setCloudStatus("syncing","后台同步中","正在检查云端 revision；本地浏览不受影响");
   try{
     const status=await v17Request("healthz");
     if(status?.ok!==true||status?.db!==true)throw new Error(status?.error||"D1 健康检查未通过");
@@ -11959,7 +11965,7 @@ async function recoverV17OnResumeV206({forcePull=false,forceAuth=false}={}){
   V17.resumeInFlight=true;
   try{
     const last=Number(AUTH_V161.lastAuthCheckAt)||0;
-    if(forceAuth||!last||Date.now()-last>30000)await silentAuthCheckV178({force:true});
+    if(forceAuth||!last||Date.now()-last>60000){setCloudStatus("syncing","后台同步中","正在验证管理员会话，不影响本地浏览");await silentAuthCheckV178({force:true});}
     // A 401 can arrive after a write was queued. Preserve/promote that queue
     // before any guest refresh is allowed to run.
     if(!V17.conflict)promotePendingV206();
@@ -12083,7 +12089,7 @@ async function initDataDrivenV17(){
   window.addEventListener("offline",handleV17Offline,{passive:true});
   window.addEventListener("pageshow",handleV17PageShow,{passive:true});
   V17.pullTimer=setInterval(()=>{
-    if(document.visibilityState==="hidden"||!navigator.onLine)return;
+    if(document.visibilityState==="hidden"||!navigator.onLine||Date.now()<(Number(V17.nextRetryAt)||0))return;
     if(V17.conflict){recoverV17OnResumeV206({forceAuth:false,forcePull:true}).catch(()=>{});return;}
     if(Date.now()-(Number(AUTH_V161.lastAuthCheckAt)||0)>60000)
       recoverV17OnResumeV206({forceAuth:true,forcePull:true}).catch(()=>{});
@@ -12103,7 +12109,7 @@ const AUTH_V161={
 
 async function authFetchV161(mode,method="GET",body){
   const url=AUTH_API+"?mode="+encodeURIComponent(mode);
-  const controller=new AbortController(),timeoutMs=8000,timer=setTimeout(()=>controller.abort(),timeoutMs);
+  const controller=new AbortController(),timeoutMs=mode==="me"&&method==="GET"?60000:8000,timer=setTimeout(()=>controller.abort(),timeoutMs);
   const opts={method,headers:{"Accept":"application/json"},credentials:"include",cache:"no-store",signal:controller.signal};
   if(body!==undefined){opts.headers["Content-Type"]="application/json";opts.body=JSON.stringify(body)}
   try{
@@ -12236,13 +12242,13 @@ function reconcileD1BadgeV2002(signal){
     badge.dataset.state='stale';
     if(compact)compact.dataset.state='stale';
     if(caption)caption.textContent='D1 待验证';
-    badge.title='上次连接验证已过期，等待自动健康检查；未断定网络离线';
+    badge.title='上次连接验证已过期，等待自动健康检查；未断定网络离线';window.FXSync26?.set('stale',0,badge.title);
     if(compact)compact.title=badge.title;
   }else if(signal.healthy&&badge.dataset.state==='stale'){
     badge.dataset.state='synced';
     if(compact)compact.dataset.state='synced';
     if(caption)caption.textContent=AUTH_V161.authenticated?'D1 已同步':'访客只读';
-    badge.title='Cloudflare D1 最近一次请求验证成功';
+    badge.title='Cloudflare D1 最近一次请求验证成功';window.FXSync26?.set(AUTH_V161.authenticated?'synced':'guest',4,badge.title,Number(V17.lastConfirmedAt)||0);
     if(compact)compact.title=badge.title;
   }
 }
@@ -12266,6 +12272,9 @@ function setCloudStatus(mode,text,title=""){
     compact.dataset.state=mode||"";
     compact.title=detail;
   }
+  const uiMode=mode==="synced"?(!V17.lastSuccessAt?"stale":AUTH_V161.authenticated&&(V17.conflict||!!parseStored(V17_PENDING_KEY_V1985,null))?"syncing":AUTH_V161.authenticated?"synced":"guest"):mode==="syncing"?"syncing":mode==="offline"?"offline":mode||"stale";
+  const confirmed=uiMode==="synced"||uiMode==="guest"?Number(V17.lastConfirmedAt||V17.lastSuccessAt)||0:Number(V17.lastConfirmedAt||STORE.get("fxnav_sync_confirmed_at_v2009")||0);
+  window.FXSync26?.set(uiMode,uiMode==="syncing"?2:uiMode==="synced"||uiMode==="guest"?4:0,detail,confirmed,["error","conflict","auth-required"].includes(uiMode)?text:uiMode==="offline"&&V17.noDataFailure?"云端离线":"");
   notifyD1StatusV2002();
 }
 
@@ -18528,8 +18537,8 @@ html[data-theme="liquid"]:not(.fx-glass-fallback)[data-liquid-clear="1"] body :i
 
 <script id="fxnav-service-worker-register-v2000">
 (()=>{
-  if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;
-  const register=()=>navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).catch(()=>{});
+  if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
+  const register=()=>navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
   const schedule=()=>setTimeout(register,1200);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});
   else schedule();
@@ -19385,7 +19394,7 @@ html[data-theme="frosted"] body :is(.btn.primary,.fx-dialog-btn.primary,.site-ed
 html[data-theme="frosted"] #fx-theme-picker-v2108{--tp-bg:#1c1d22;--tp-edge:#33353d;--tp-text:#f1f1f4;--tp-muted:#a1a4ae;--tp-selected:#34334d;--tp-accent:#a3a3ff}
 </style>
 <script src="/assets/studio-v2100/backup.js?v=2212" defer></script>
-<script src="/assets/studio-v2100/baozi.js?v=2224" defer></script>
+<script src="/assets/studio-v2100/baozi.js?v=2226" defer></script>
 
 <style id="v2138-admin-theme-sync">
 /* V21.49: editorial palette across management and authentication only.

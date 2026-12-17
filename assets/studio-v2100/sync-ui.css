@@ -1,0 +1,28 @@
+/* V22.26 compact status, shared across Studio and Nav themes */
+.fxsync26,.fxsync26-pop{--sync-tone:#838792;--sync-track:#8883;--sync-panel:#f9f9fb;--sync-ink:#292b36;--sync-muted:#626774;--sync-border:#d9dce4}
+html:is([data-studio-theme=dark],[data-theme=dark],[data-theme=frosted],[data-theme=neon],[data-theme=liquid]) :is(.fxsync26,.fxsync26-pop){--sync-panel:#21232b;--sync-ink:#f0f0f5;--sync-muted:#b6b9c4;--sync-border:#414451;--sync-track:#ffffff19}
+:is(.fxsync26,.fxsync26-pop)[data-sync-visual=synced],:is(.fxsync26,.fxsync26-pop)[data-sync-visual=guest]{--sync-tone:#168363}
+:is(.fxsync26,.fxsync26-pop)[data-sync-visual=syncing]{--sync-tone:#6555bd}
+:is(.fxsync26,.fxsync26-pop)[data-sync-visual=weak]{--sync-tone:#a8660a}
+:is(.fxsync26,.fxsync26-pop)[data-sync-visual=error],:is(.fxsync26,.fxsync26-pop)[data-sync-visual=conflict]{--sync-tone:#b84961}
+html:is([data-studio-theme=dark],[data-theme=dark],[data-theme=frosted],[data-theme=neon],[data-theme=liquid]) :is(.fxsync26,.fxsync26-pop)[data-sync-visual=synced],html:is([data-studio-theme=dark],[data-theme=dark],[data-theme=frosted],[data-theme=neon],[data-theme=liquid]) :is(.fxsync26,.fxsync26-pop)[data-sync-visual=guest]{--sync-tone:#63cbaa}
+html:is([data-studio-theme=dark],[data-theme=dark],[data-theme=frosted],[data-theme=neon],[data-theme=liquid]) :is(.fxsync26,.fxsync26-pop)[data-sync-visual=syncing]{--sync-tone:#b2a4fa}
+html:is([data-studio-theme=dark],[data-theme=dark],[data-theme=frosted],[data-theme=neon],[data-theme=liquid]) :is(.fxsync26,.fxsync26-pop)[data-sync-visual=weak]{--sync-tone:#e6b15e}
+html body #studioSyncStatus.fxsync26,html[data-theme] body #cloudStatus.fxsync26{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;height:28px!important;min-height:28px!important;padding:0 10px 4px!important;max-width:none!important;white-space:nowrap!important;overflow:hidden!important;font-size:11px!important;line-height:1!important;border:1px solid var(--sync-border)!important;border-radius:999px!important;background:var(--sync-panel)!important;color:var(--sync-tone)!important;cursor:pointer;flex-shrink:0!important;box-shadow:none!important}
+html body #studioSyncStatus.fxsync26 i,html[data-theme] body #cloudStatus.fxsync26 i,html[data-theme] body #compactCloudStatus.fxsync26 i{background:var(--sync-tone)!important;box-shadow:none!important;animation:none!important;width:6px!important;height:6px!important;flex:0 0 6px!important}
+.fxsync26-rail{display:block;position:relative;height:3px;border-radius:6px;overflow:hidden;background:var(--sync-track);flex:none;isolation:isolate}
+.fxsync26>.fxsync26-rail{position:absolute;bottom:3px;left:10px;right:10px;height:2px;pointer-events:none}
+.fxsync26-rail>b{display:block;height:100%;width:var(--sync-progress,0%);background:var(--sync-tone);border-radius:inherit;transition:width .2s ease}
+[data-sync-visual=syncing] .fxsync26-rail::after,[data-sync-visual=weak] .fxsync26-rail::after{content:'';position:absolute;inset:0 auto 0 0;width:30%;background:var(--sync-tone);opacity:.8;border-radius:inherit;animation:fxsync26-flow 1.65s ease-in-out infinite}
+[data-sync-visual=weak] .fxsync26-rail::after{animation-duration:2.8s}
+@keyframes fxsync26-flow{from{transform:translateX(-110%)}to{transform:translateX(335%)}}
+#compactCloudStatus.fxsync26{cursor:pointer!important}#compactCloudStatus.fxsync26>.fxsync26-rail{left:3px;right:3px;bottom:7px}
+.fxsync26-pop{position:fixed;z-index:2147483000;width:min(282px,calc(100vw - 16px));padding:14px;border:1px solid var(--sync-border);border-radius:14px;background:var(--sync-panel);color:var(--sync-ink);box-shadow:0 12px 36px #0003;font:12px/1.55 system-ui,sans-serif;text-align:left;box-sizing:border-box}
+.fxsync26-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.fxsync26-head strong{color:var(--sync-tone);font-size:13px}.fxsync26-head button{border:0;background:transparent;color:var(--sync-muted);font-size:20px;line-height:1;padding:3px 6px;cursor:pointer}.fxsync26-detail{overflow-wrap:anywhere;margin-bottom:10px}.fxsync26-pop .fxsync26-rail{height:4px;margin-bottom:8px}.fxsync26-phase,.fxsync26-last{color:var(--sync-muted);font-size:11px}.fxsync26-last{margin-top:4px}
+@media(max-width:1020px){html body #studioSyncStatus.fxsync26{width:29px;padding:0 0 4px!important;margin:0!important}#studioSyncStatus .fxsync26-label{display:none}.fxsync26>#studioSyncStatus .fxsync26-rail,#studioSyncStatus.fxsync26>.fxsync26-rail{left:5px;right:5px}}
+@media(max-width:650px){html[data-theme] body #cloudStatus.fxsync26{width:28px!important;padding:0 0 4px!important}#cloudStatus.fxsync26>.fxsync26-rail{left:5px;right:5px}#cloudStatus.fxsync26 #cloudStatusText{display:none!important}}
+@media(prefers-reduced-motion:reduce){.fxsync26-rail>b{transition:none}[data-sync-visual] .fxsync26-rail::after{animation:none;opacity:.5;left:55%}}
+
+/* Override legacy guest/liquid toolbar colors without changing the underlying state signal. */
+html[data-theme] body #cloudStatus.cloud-status.fxsync26[data-state][data-sync-visual]{color:var(--sync-tone)!important;background:var(--sync-panel)!important;border-color:var(--sync-border)!important}
+html[data-theme] body #cloudStatus.cloud-status.fxsync26[data-state][data-sync-visual] i,html[data-theme] body #compactCloudStatus.compact-cloud-status.fxsync26[data-state][data-sync-visual] i{background:var(--sync-tone)!important;box-shadow:none!important;animation:none!important}
