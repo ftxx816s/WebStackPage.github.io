@@ -1,7 +1,7 @@
-/* V22.28 · in-capsule stage fill, no popup; retain sync API and Web Locks. */
+/* V22.29 · in-capsule stage fill, no popup; retain sync API and Web Locks. */
 (()=>{'use strict';
 const selectors=['#studioSyncStatus','#cloudStatus','#compactCloudStatus'];
-const labels={syncing:'同步中',weak:'同步中',synced:'D1 已同步',guest:'访客只读',offline:'本地缓存',stale:'等待验证',error:'同步异常',conflict:'修改待同步','auth-required':'需要登录'};
+const labels={syncing:'同步中',weak:'同步中',synced:'云端已连接',guest:'访客只读',offline:'本地缓存',stale:'等待验证',error:'同步异常',conflict:'修改待同步','auth-required':'需要登录'};
 let state={mode:'offline',stage:0,detail:'等待云端验证',last:0},start=0,timer=0,finishTimer=0,completion=null;
 const targets=()=>selectors.map(s=>document.querySelector(s)).filter(Boolean);
 const isBusy=m=>m==='syncing'||m==='weak';
