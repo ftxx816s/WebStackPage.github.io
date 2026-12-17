@@ -1,7 +1,7 @@
-/* V22.29 · in-capsule stage fill, no popup; retain sync API and Web Locks. */
+/* V22.30 · in-capsule stage fill, no popup; retain sync API and Web Locks. */
 (()=>{'use strict';
 const selectors=['#studioSyncStatus','#cloudStatus','#compactCloudStatus'];
-const labels={syncing:'同步中',weak:'同步中',synced:'云端已连接',guest:'访客只读',offline:'本地缓存',stale:'等待验证',error:'同步异常',conflict:'修改待同步','auth-required':'需要登录'};
+const labels={syncing:'云端同步中',weak:'云端同步中',synced:'云端已连接',guest:'访客只读',offline:'本地缓存',stale:'等待验证',error:'同步异常',conflict:'修改待同步','auth-required':'需要登录'};
 let state={mode:'offline',stage:0,detail:'等待云端验证',last:0},start=0,timer=0,finishTimer=0,completion=null;
 const targets=()=>selectors.map(s=>document.querySelector(s)).filter(Boolean);
 const isBusy=m=>m==='syncing'||m==='weak';
@@ -11,7 +11,7 @@ function visualMode(){return state.mode==='syncing'&&start&&Date.now()-start>=40
 function draw(){
  const completing=!!completion, m=completing?completion.mode:visualMode(), label=isBusy(m)?labels.syncing:(labels[m]||'等待验证');
  for(const el of targets()){
-  el.classList.add('fxsync27');el.dataset.syncVisual=m;el.setAttribute('role','status');el.setAttribute('aria-label',m==='weak'?'弱网同步中':(state.label&&!isBusy(m)?state.label:label));el.removeAttribute('tabindex');el.removeAttribute('aria-haspopup');el.removeAttribute('aria-expanded');el.removeAttribute('title');
+  el.classList.add('fxsync27');el.dataset.syncVisual=m;el.setAttribute('role','status');el.setAttribute('aria-label',isBusy(m)||m==='synced'?label:(state.label||label));el.removeAttribute('tabindex');el.removeAttribute('aria-haspopup');el.removeAttribute('aria-expanded');el.removeAttribute('title');
   let cap=el.querySelector('#cloudStatusText,.fxsync27-label');if(!cap&&el.id!=='compactCloudStatus'){cap=document.createElement('span');cap.className='fxsync27-label';el.append(cap)}if(cap&&cap.textContent!==label)cap.textContent=label;
   let fill=el.querySelector('.fxsync27-fill');if(!fill){fill=document.createElement('span');fill.className='fxsync27-fill';fill.setAttribute('aria-hidden','true');el.prepend(fill);fill.getBoundingClientRect();}
   const phase=completing?'complete':isBusy(m)?'active':'idle';
