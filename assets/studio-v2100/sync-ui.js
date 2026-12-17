@@ -1,7 +1,7 @@
-/* V22.27 · in-capsule stage fill, no popup; retain sync API and Web Locks. */
+/* V22.28 · in-capsule stage fill, no popup; retain sync API and Web Locks. */
 (()=>{'use strict';
 const selectors=['#studioSyncStatus','#cloudStatus','#compactCloudStatus'];
-const labels={syncing:'后台同步中',weak:'弱网同步中',synced:'D1 已同步',guest:'访客只读',offline:'本地缓存',stale:'等待验证',error:'同步异常',conflict:'修改待同步','auth-required':'需要登录'};
+const labels={syncing:'同步中',weak:'同步中',synced:'D1 已同步',guest:'访客只读',offline:'本地缓存',stale:'等待验证',error:'同步异常',conflict:'修改待同步','auth-required':'需要登录'};
 let state={mode:'offline',stage:0,detail:'等待云端验证',last:0},start=0,timer=0,finishTimer=0,completion=null;
 const targets=()=>selectors.map(s=>document.querySelector(s)).filter(Boolean);
 const isBusy=m=>m==='syncing'||m==='weak';
@@ -9,9 +9,9 @@ const isDone=m=>m==='synced'||m==='guest';
 const stageWidth=s=>[.12,.22,.48,.76,.90][Math.max(0,Math.min(4,Math.floor(Number(s)||0)))];
 function visualMode(){return state.mode==='syncing'&&start&&Date.now()-start>=4000?'weak':state.mode}
 function draw(){
- const completing=!!completion, m=completing?completion.mode:visualMode(), label=completing?(labels[m]||labels.syncing):(state.label||labels[m]||'等待验证');
+ const completing=!!completion, m=completing?completion.mode:visualMode(), label=isBusy(m)?labels.syncing:(labels[m]||'等待验证');
  for(const el of targets()){
-  el.classList.add('fxsync27');el.dataset.syncVisual=m;el.setAttribute('role','status');el.setAttribute('aria-label',label);el.removeAttribute('tabindex');el.removeAttribute('aria-haspopup');el.removeAttribute('aria-expanded');el.removeAttribute('title');
+  el.classList.add('fxsync27');el.dataset.syncVisual=m;el.setAttribute('role','status');el.setAttribute('aria-label',m==='weak'?'弱网同步中':(state.label&&!isBusy(m)?state.label:label));el.removeAttribute('tabindex');el.removeAttribute('aria-haspopup');el.removeAttribute('aria-expanded');el.removeAttribute('title');
   let cap=el.querySelector('#cloudStatusText,.fxsync27-label');if(!cap&&el.id!=='compactCloudStatus'){cap=document.createElement('span');cap.className='fxsync27-label';el.append(cap)}if(cap&&cap.textContent!==label)cap.textContent=label;
   let fill=el.querySelector('.fxsync27-fill');if(!fill){fill=document.createElement('span');fill.className='fxsync27-fill';fill.setAttribute('aria-hidden','true');el.prepend(fill);fill.getBoundingClientRect();}
   const phase=completing?'complete':isBusy(m)?'active':'idle';
@@ -22,6 +22,7 @@ function draw(){
 }
 function set(mode,stage=0,detail='',last,label=''){
  const was=state.mode,previous=visualMode(),previousStage=state.stage;
+ if(isBusy(mode)&&isBusy(was))stage=Math.max(Number(previousStage)||0,Number(stage)||0);
  state={mode,stage,detail:detail||labels[mode]||'等待验证',last:last??state.last,label};
  if(isBusy(mode)){
   if(!isBusy(was)){start=Date.now();completion=null;clearTimeout(finishTimer)}
