@@ -1,4 +1,4 @@
-/* V22.30 · shared capsule surface fill. No underline, no popover. */
+/* V22.31 · shared capsule surface fill. No underline, no popover. */
 .fxsync27{--sync-tone:#626774;--sync-panel:#f9f9fb;--sync-border:#d9dce4;--sync-fill:#6555bd24;position:relative!important;isolation:isolate;overflow:hidden!important;cursor:default!important}
 html:is([data-studio-theme=dark],[data-theme=dark],[data-theme=frosted],[data-theme=neon],[data-theme=liquid]) .fxsync27{--sync-panel:#21232b;--sync-border:#414451;--sync-tone:#a8abb5;--sync-fill:#b2a4fa29}
 .fxsync27[data-sync-visual=synced],.fxsync27[data-sync-visual=guest]{--sync-tone:#168363}
@@ -36,7 +36,7 @@ html body #studioSyncStatus.fxsync27,html[data-theme] body #cloudStatus.fxsync27
 html body #studioSyncStatus.fxsync27 i,html[data-theme] body #cloudStatus.cloud-status.fxsync27[data-state][data-sync-visual] i,html[data-theme] body #compactCloudStatus.compact-cloud-status.fxsync27[data-state][data-sync-visual] i{background:var(--sync-dot,var(--sync-tone))!important}
 html[data-theme] body #compactCloudStatus.compact-cloud-status.fxsync27[data-state][data-sync-visual]::before{background:var(--sync-dot,var(--sync-tone))!important}
 
-/* V22.30: common type metrics on the actual label, independent of theme and sync state. */
+/* V22.31: common type metrics on the actual label, independent of theme and sync state. */
 html body #studioSyncStatus.fxsync27[data-sync-visual],
 html[data-theme] body #cloudStatus.cloud-status.fxsync27[data-state][data-sync-visual],
 html body #studioSyncStatus.fxsync27[data-sync-visual] > .fxsync27-label,
@@ -48,4 +48,37 @@ html[data-theme] body #cloudStatus.cloud-status.fxsync27[data-state][data-sync-v
   letter-spacing: 0 !important;
   font-style: normal !important;
   font-variant: normal !important;
+}
+
+
+/* V22.31: independent materials for the three private-navigation themes.
+   Keep the studio and light/night palettes unchanged. All status geometry is inherited. */
+html[data-theme="dark"] body .fxsync27[data-sync-visual]{
+  --sync-panel:rgba(106,137,200,.11);--sync-border:rgba(132,161,220,.22);
+  --sync-tone:#aebfdf;--sync-fill:rgba(135,164,255,.22);
+}
+html[data-theme="neon"] body .fxsync27[data-sync-visual]{
+  --sync-panel:linear-gradient(105deg,rgba(68,195,255,.15),rgba(127,116,255,.17) 55%,rgba(213,118,247,.18));
+  --sync-border:rgba(155,174,255,.36);--sync-tone:#d4e2ff;
+  --sync-fill:linear-gradient(90deg,rgba(87,221,255,.25),rgba(174,131,255,.29));
+}
+html[data-theme="liquid"] body .fxsync27[data-sync-visual]{
+  --sync-panel:linear-gradient(145deg,rgba(255,255,255,.12),rgba(230,240,255,.045));
+  --sync-border:rgba(239,248,255,.20);--sync-tone:#edf5ff;
+  --sync-fill:rgba(205,227,255,.25);
+}
+html[data-theme="dark"] body .fxsync27:is([data-sync-visual="syncing"],[data-sync-visual="weak"]){--sync-tone:#c4d4ff}
+html[data-theme="neon"] body .fxsync27:is([data-sync-visual="syncing"],[data-sync-visual="weak"]){--sync-tone:#c0f3ff}
+html[data-theme="liquid"] body .fxsync27:is([data-sync-visual="syncing"],[data-sync-visual="weak"]){--sync-tone:#f4faff}
+html[data-theme="dark"] body .fxsync27[data-sync-visual="synced"]{--sync-dot:#66d4b4}
+html[data-theme="neon"] body .fxsync27[data-sync-visual="synced"]{--sync-dot:#70f3d4}
+html[data-theme="liquid"] body .fxsync27[data-sync-visual="synced"]{--sync-dot:#8de7c5}
+html[data-theme="dark"] body .fxsync27[data-sync-visual="guest"]{--sync-tone:#a5c7ff;--sync-dot:#81aaff}
+html[data-theme="neon"] body .fxsync27[data-sync-visual="guest"]{--sync-tone:#b2dbff;--sync-dot:#84cdff}
+html[data-theme="liquid"] body .fxsync27[data-sync-visual="guest"]{--sync-tone:#d4e8ff;--sync-dot:#a3d0ff}
+html:is([data-theme="dark"],[data-theme="neon"],[data-theme="liquid"]) body .fxsync27:is([data-sync-visual="error"],[data-sync-visual="conflict"]){--sync-tone:#ffb0bd;--sync-dot:#ff879b}
+html:is([data-theme="dark"],[data-theme="neon"],[data-theme="liquid"]) body .fxsync27:is([data-sync-visual="offline"],[data-sync-visual="stale"],[data-sync-visual="auth-required"]){--sync-dot:#a8b5cc}
+/* Same material in the scrolled toolbar; no opaque black inset. */
+html:is([data-theme="dark"],[data-theme="neon"],[data-theme="liquid"]) body #compactCloudStatus.compact-cloud-status.fxsync27[data-state][data-sync-visual]{
+  background:var(--sync-panel)!important;border:1px solid var(--sync-border)!important;box-shadow:none!important;
 }
