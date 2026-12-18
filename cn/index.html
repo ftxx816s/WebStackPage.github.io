@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私人导航工具箱 · V22.32</title>
+<title>私人导航工具箱 · V22.33</title>
 <meta name="description" content="私人导航工具箱">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob: https: http:; connect-src 'self' https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </style>
 <script  id="app-meta-v1891"  data-module="script-01.js">
 
-window.FXNAV_APP=Object.freeze({version:"21.80",build:"V22.32",schemaVersion:3,channel:"stable"});
+window.FXNAV_APP=Object.freeze({version:"21.80",build:"V22.33",schemaVersion:3,channel:"stable"});
 
 </script>
 <script src="/assets/studio-v2100/appearance.js?v=2149"></script>
@@ -58,6 +58,10 @@ window.FXNAV_APP=Object.freeze({version:"21.80",build:"V22.32",schemaVersion:3,c
     if(!supportsBackdrop)root.classList.add("fx-glass-fallback");
   }catch(e){root.classList.add("fx-glass-fallback");}
   root.classList.add("theme-booting");
+  // V22.33: explicit Studio entry uses the same brand treatment as the return transition.
+  var studioTransition=(entryMode==='light'||entryMode==='dark')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden;
+  if(studioTransition)root.classList.add('nav-studio-intro');
+
   // V20.01: before the first paint, restore the *confirmed cloud selection*, not an
   // unrelated legacy IndexedDB image. The pointer contains no image bytes or credentials.
   try{
@@ -101,6 +105,15 @@ window.FXNAV_APP=Object.freeze({version:"21.80",build:"V22.32",schemaVersion:3,c
         requestAnimationFrame(function(){
           root.classList.remove("theme-booting");
           root.style.backgroundColor="";
+          var cover=document.getElementById('nav-studio-cover');
+          if(!studioTransition||!cover||!root.classList.contains('nav-studio-intro'))return;
+          var timer=0,cleanup=0;
+          function finish(){clearTimeout(timer);clearTimeout(cleanup);root.classList.remove('nav-studio-intro','nav-studio-cover-ready','nav-studio-exit');cover.remove();document.removeEventListener('pointerdown',finish,true);document.removeEventListener('keydown',finish,true);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',finish);}
+          function visibility(){if(document.hidden)finish();}
+          document.addEventListener('pointerdown',finish,true);document.addEventListener('keydown',finish,true);document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',finish,{once:true});
+          if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+          timer=setTimeout(function(){root.classList.add('nav-studio-exit');cleanup=setTimeout(finish,720);},Math.max(0,1360-(performance.now()-(window.__FXNAV_INTRO_START__||performance.now()))));
+
         });
       });
     }
@@ -122,6 +135,29 @@ html.theme-booting::before{content:"";position:fixed;left:calc(50% - 24px);top:c
 html.theme-booting::after{content:"正在打开私人导航…";position:fixed;left:0;right:0;top:calc(50% + 15px);text-align:center;pointer-events:none;z-index:2147483647;color:#d5d9e4;font:500 13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.05em;animation:fxNavBootHint2119 .18s ease-out .28s both}
 html.theme-booting[data-theme="light"]::after{color:#666a76}
 @keyframes fxNavBootHint2119{from{opacity:0}to{opacity:1}}
+/* V22.33 · Studio → private navigation. The page and cloud requests initialize beneath the curtain. */
+html.nav-studio-intro{--nav-intro-bg:#07101d;--nav-intro-ink:#f4f7ff;--nav-intro-muted:#b7c0d3}
+html.nav-studio-intro[data-theme="light"]{--nav-intro-bg:#f2f2f4;--nav-intro-ink:#202127;--nav-intro-muted:#686d79}
+html.nav-studio-intro[data-theme="frosted"]{--nav-intro-bg:#15161a;--nav-intro-ink:#f4f4f6;--nav-intro-muted:#a9acb8}
+html.nav-studio-intro[data-theme="neon"]{--nav-intro-bg:#020713}
+html.nav-studio-intro[data-theme="liquid"]{--nav-intro-bg:#747678;--nav-intro-ink:#fff;--nav-intro-muted:#f0f2f5}
+html.nav-studio-intro.theme-booting body{opacity:1!important;visibility:hidden!important}
+html.nav-studio-intro.theme-booting::before{inset:0;width:auto;height:auto;background:var(--nav-intro-bg) url('/assets/runtime/brand-mark-c8629aa2.png') center calc(50% - 24px)/104px 104px no-repeat;animation:none}
+html.nav-studio-intro.theme-booting::after{top:calc(50% + 36px);content:"PRIVATE NAV / TOOLBOX";font:700 13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:3px;color:var(--nav-intro-ink);animation:none}
+html.nav-studio-cover-ready.theme-booting::before,html.nav-studio-cover-ready.theme-booting::after{display:none!important}
+#nav-studio-cover{display:none;position:fixed;inset:0;z-index:2147483647;place-items:center;pointer-events:none;background:var(--nav-intro-bg);visibility:visible!important}
+html.nav-studio-intro #nav-studio-cover{display:grid}
+#nav-studio-cover .nav-intro-brand{display:grid;justify-items:center;text-align:center;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;animation:navStudioMark .78s cubic-bezier(.18,.8,.25,1) both}
+#nav-studio-cover img{display:block;width:104px;height:104px;object-fit:contain;position:relative;left:-4px;top:-1px;max-width:none}
+#nav-studio-cover strong{display:block;color:var(--nav-intro-ink);font-size:14px;letter-spacing:3px;padding-inline-start:3px;font-weight:700;line-height:1.5}
+#nav-studio-cover small{display:block;color:var(--nav-intro-muted);font-size:13px;letter-spacing:1px;line-height:1.5}
+html.nav-studio-exit #nav-studio-cover{animation:navStudioCurtain .68s cubic-bezier(.77,0,.18,1) both}
+html.nav-studio-exit #nav-studio-cover .nav-intro-brand{animation:navStudioBrandExit .48s cubic-bezier(.55,0,.65,.35) both}
+@keyframes navStudioMark{0%{opacity:0;transform:translateY(8px) scale(.8)}35%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes navStudioBrandExit{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-25px) scale(.92)}}
+@keyframes navStudioCurtain{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){html.nav-studio-intro #nav-studio-cover{display:none}}
+
 @media(prefers-reduced-motion:reduce){html.theme-booting::before,html.theme-booting::after{animation:none}}
 html.theme-booting *,html.theme-booting *::before,html.theme-booting *::after{transition:none!important}
 /* The Liquid-only wallpaper control is hidden by default, including the first paint. */
@@ -3915,8 +3951,8 @@ html[data-theme="neon"] .tool-cluster{border-radius:14px;}}
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/runtime/favicon-985ed977.png">
 <link rel="shortcut icon" type="image/png" href="/assets/runtime/favicon-985ed977.png">
 
-<meta name="x-build" content="V22.32-20261218">
-<meta name="x-app-version" content="22.32">
+<meta name="x-build" content="V22.33-20261218">
+<meta name="x-app-version" content="22.33">
 
 <style data-module="style-03.css">
 :root{
@@ -8718,8 +8754,8 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 }
 </style>
 <style>#fx-theme-picker-v2108 button[data-pick-theme="auto"]{margin-bottom:5px;border-bottom:1px solid var(--tp-edge);min-height:46px}#fx-theme-picker-v2108 button[data-pick-theme="auto"] .fx-tp-name{font-weight:650}</style>
-<link rel="stylesheet" href="/assets/studio-v2100/backup.css?v=2149"><link rel="stylesheet" href="/assets/studio-v2100/sync-ui.css?v=2232"><script src="/assets/studio-v2100/sync-ui.js?v=2232"></script></head>
-<body><div class="ambient-scene" aria-hidden="true"><i class="glass-capsule"></i><i class="glass-capsule"></i><i class="glass-capsule"></i><i class="glass-capsule"></i></div>
+<link rel="stylesheet" href="/assets/studio-v2100/backup.css?v=2149"><link rel="stylesheet" href="/assets/studio-v2100/sync-ui.css?v=2233"><script src="/assets/studio-v2100/sync-ui.js?v=2233"></script></head>
+<body><div id="nav-studio-cover" aria-hidden="true"><div class="nav-intro-brand"><img src="/assets/runtime/brand-mark-c8629aa2.png" alt=""><strong>PRIVATE NAV / TOOLBOX</strong><small>正在打开私人导航…</small></div></div><script>if(document.documentElement.classList.contains('nav-studio-intro')){window.__FXNAV_INTRO_START__=performance.now();document.documentElement.classList.add('nav-studio-cover-ready')}else{document.getElementById('nav-studio-cover').remove()}</script><div class="ambient-scene" aria-hidden="true"><i class="glass-capsule"></i><i class="glass-capsule"></i><i class="glass-capsule"></i><i class="glass-capsule"></i></div>
 <div class="fx-responsive-wallpaper" aria-hidden="true"></div>
 <div class="app">
    <aside class="sidebar" id="sidebar">
@@ -8759,7 +8795,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
         <span class="console-divider"></span>
         <span class="console-item cache"><span class="k">CACHE</span><strong id="consoleCache">0 KB</strong></span>
         <span class="console-divider"></span>
-        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V22.32</strong></span>
+        <span class="console-item build"><span class="k">BUILD</span><strong id="consoleBuildVersion">V22.33</strong></span>
         <span class="console-spacer"></span>
         <span class="console-activity">
           <span class="k">SYSTEM ACTIVITY</span>
@@ -8919,7 +8955,7 @@ html[data-theme="liquid"] body .calendar-ref-v1838 .calendar-ref-titlewrap :is(#
 
     <div id="fxD1LoadingV1946" class="fx-d1-loading-v1946" role="status">正在读取完整云端导航数据…</div>
     <div id="content"></div>
-    <div class="footer">© 2026 私人导航工具箱 · V22.32 版本</div>
+    <div class="footer">© 2026 私人导航工具箱 · V22.33 版本</div>
   </main>
 </div>
 
@@ -19394,7 +19430,7 @@ html[data-theme="frosted"] body :is(.btn.primary,.fx-dialog-btn.primary,.site-ed
 html[data-theme="frosted"] #fx-theme-picker-v2108{--tp-bg:#1c1d22;--tp-edge:#33353d;--tp-text:#f1f1f4;--tp-muted:#a1a4ae;--tp-selected:#34334d;--tp-accent:#a3a3ff}
 </style>
 <script src="/assets/studio-v2100/backup.js?v=2212" defer></script>
-<script src="/assets/studio-v2100/baozi.js?v=2232" defer></script>
+<script src="/assets/studio-v2100/baozi.js?v=2233" defer></script>
 
 <style id="v2138-admin-theme-sync">
 /* V21.49: editorial palette across management and authentication only.
