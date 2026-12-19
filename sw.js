@@ -1,23 +1,23 @@
-/* V22.35: local-first public shell, bounded public media, never cache private APIs. */
-const SW_VERSION='fxnav-shell-v2235-local-first';
+/* V22.37: local-first public shell, bounded public media, never cache private APIs. */
+const SW_VERSION='fxnav-shell-v2237-local-first';
 const SHELL_CACHE=SW_VERSION+'-shell', STATIC_CACHE=SW_VERSION+'-static';
 const MEDIA_CACHE='fxnav-public-media-v2225';
 const SHELLS=['/','/cn/','/design/','/prompts/','/resource/','/time/'];
 const CORE_STATIC_URLS=[
  '/assets/runtime/brand-mark-c8629aa2.png','/assets/runtime/favicon-985ed977.png','/assets/runtime/fontawesome-2adefcbc.woff2','/assets/runtime/neon-reference-bg-1fb3c28a.webp',
  '/assets/runtime/manager-ui-v1998.css?v=2149-theme-sync','/assets/runtime/manager-ui-v1998.js?v=1998',
- '/assets/studio-v2100/sync-ui.css?v=2235','/assets/studio-v2100/sync-ui.js?v=2235','/assets/studio-v2100/studio.css?v=2235','/assets/studio-v2100/studio.js?v=2235','/assets/studio-v2100/backup.js?v=2212','/assets/studio-v2100/backup.css?v=2149','/assets/studio-v2100/baozi.js?v=2235','/assets/studio-v2100/appearance.js?v=2149','/assets/studio-v2100/catalog.js?v=2212'];
+ '/assets/studio-v2100/sync-ui.css?v=2237','/assets/studio-v2100/sync-ui.js?v=2237','/assets/studio-v2100/studio.css?v=2237','/assets/studio-v2100/studio.js?v=2237','/assets/studio-v2100/backup.js?v=2212','/assets/studio-v2100/backup.css?v=2149','/assets/studio-v2100/baozi.js?v=2237','/assets/studio-v2100/appearance.js?v=2149','/assets/studio-v2100/catalog.js?v=2212'];
 async function boundedFetch(input,timeout=12000,options={}){const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeout);try{return await fetch(input,{...options,signal:c.signal})}finally{clearTimeout(timer)}}
-async function validShell(response,key){if(!response||!response.ok||response.type!=='basic')return false;const html=await response.clone().text();return key==='/cn/'?html.includes('version:"21.80",build:"V22.35"')&&html.includes('baozi.js?v=2235'):html.includes('BUILD V22.35')&&html.includes('studio.js?v=2235')&&html.includes('studio.css?v=2235')&&html.includes('baozi.js?v=2235')}
+async function validShell(response,key){if(!response||!response.ok||response.type!=='basic')return false;const html=await response.clone().text();return key==='/cn/'?html.includes('version:"21.80",build:"V22.37"')&&html.includes('baozi.js?v=2237'):html.includes('BUILD V22.37')&&html.includes('studio.js?v=2237')&&html.includes('studio.css?v=2237')&&html.includes('baozi.js?v=2237')}
 async function pool(items,limit,fn){let cursor=0;await Promise.all(Array.from({length:Math.min(limit,items.length)},async()=>{while(cursor<items.length){await fn(items[cursor++])}}))}
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const shell=await caches.open(SHELL_CACHE),statics=await caches.open(STATIC_CACHE);
- await pool(SHELLS,3,async path=>{const res=await boundedFetch(path,60000,{cache:'reload',credentials:'same-origin'});if(!await validShell(res,path))throw Error('Invalid V22.35 shell '+path);await shell.put(path,res)});
+ await pool(SHELLS,3,async path=>{const res=await boundedFetch(path,60000,{cache:'reload',credentials:'same-origin'});if(!await validShell(res,path))throw Error('Invalid V22.37 shell '+path);await shell.put(path,res)});
  await pool(CORE_STATIC_URLS,4,async path=>{const res=await boundedFetch(path,60000,{cache:'reload',credentials:'same-origin'});if(!res.ok||res.type!=='basic')throw Error('Missing core '+path);await statics.put(path,res)});
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- // Preserve one older generation for tabs opened before the update. Never serve its HTML as V22.35.
+ // Preserve one older generation for tabs opened before the update. Never serve its HTML as V22.37.
  const names=(await caches.keys()).filter(n=>n.startsWith('fxnav-shell-')&&![SHELL_CACHE,STATIC_CACHE].includes(n));
  const keep=new Set(names.slice(-2));await Promise.all(names.filter(n=>!keep.has(n)).map(n=>caches.delete(n)));await self.clients.claim();
 })()));
