@@ -782,3 +782,12 @@ html[data-studio-input=touch] #dialog .dialog-head .iconbtn[data-action=close]:i
 @media (hover:none), (pointer:coarse){
  html:not([data-studio-input=keyboard]) #dialog .dialog-head .iconbtn[data-action=close]:is(:focus,:focus-visible){outline:none;box-shadow:none;border-color:transparent}
 }
+
+/* V22.35 category rename controls: shared by three studio modules. */
+#dialog .category-row-name{flex:1;min-width:0;line-height:1.5}
+#dialog .category-row-actions{display:flex;align-items:center;gap:8px;flex:none}
+#dialog .category-row-actions .iconbtn{width:36px;height:36px;padding:0;display:grid;place-items:center}
+#dialog .category-row.is-editing{padding-block:6px;background:var(--soft);border-radius:10px}
+#dialog #category-rename{flex:1;min-width:0;width:0;padding:8px 10px;border-color:var(--accent);border-radius:9px}
+#dialog .category-apply{color:var(--accent)}
+@media(max-width:480px){#dialog .category-row-actions{gap:6px}#dialog .category-row-actions .iconbtn{width:32px;height:36px}#dialog .category-row{padding-inline:4px}}

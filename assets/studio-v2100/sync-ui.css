@@ -1,4 +1,4 @@
-/* V22.34 · shared capsule surface fill. No underline, no popover. */
+/* V22.35 · shared capsule surface fill. No underline, no popover. */
 .fxsync27{--sync-tone:#626774;--sync-panel:#f9f9fb;--sync-border:#d9dce4;--sync-fill:#6555bd24;position:relative!important;isolation:isolate;overflow:hidden!important;cursor:default!important}
 html:is([data-studio-theme=dark],[data-theme=dark],[data-theme=frosted],[data-theme=neon],[data-theme=liquid]) .fxsync27{--sync-panel:#21232b;--sync-border:#414451;--sync-tone:#a8abb5;--sync-fill:#b2a4fa29}
 .fxsync27[data-sync-visual=synced],.fxsync27[data-sync-visual=guest]{--sync-tone:#168363}
@@ -36,7 +36,7 @@ html body #studioSyncStatus.fxsync27,html[data-theme] body #cloudStatus.fxsync27
 html body #studioSyncStatus.fxsync27 i,html[data-theme] body #cloudStatus.cloud-status.fxsync27[data-state][data-sync-visual] i,html[data-theme] body #compactCloudStatus.compact-cloud-status.fxsync27[data-state][data-sync-visual] i{background:var(--sync-dot,var(--sync-tone))!important}
 html[data-theme] body #compactCloudStatus.compact-cloud-status.fxsync27[data-state][data-sync-visual]::before{background:var(--sync-dot,var(--sync-tone))!important}
 
-/* V22.34: common type metrics on the actual label, independent of theme and sync state. */
+/* V22.35: common type metrics on the actual label, independent of theme and sync state. */
 html body #studioSyncStatus.fxsync27[data-sync-visual],
 html[data-theme] body #cloudStatus.cloud-status.fxsync27[data-state][data-sync-visual],
 html body #studioSyncStatus.fxsync27[data-sync-visual] > .fxsync27-label,
@@ -51,7 +51,7 @@ html[data-theme] body #cloudStatus.cloud-status.fxsync27[data-state][data-sync-v
 }
 
 
-/* V22.34: independent materials for the three private-navigation themes.
+/* V22.35: independent materials for the three private-navigation themes.
    Keep the studio and light/night palettes unchanged. All status geometry is inherited. */
 html[data-theme="dark"] body .fxsync27[data-sync-visual]{
   --sync-panel:rgba(106,137,200,.11);--sync-border:rgba(132,161,220,.22);
