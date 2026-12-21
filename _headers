@@ -9,10 +9,11 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
 
+/assets/nav/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 /assets/runtime/*
   Cache-Control: public, max-age=31536000, immutable
-
-
 
 /
   Cache-Control: public, max-age=0, must-revalidate
@@ -27,7 +28,6 @@
   Cache-Control: no-cache, no-store, must-revalidate
   Service-Worker-Allowed: /
   X-Content-Type-Options: nosniff
-
 
 /assets/studio-v2100/*
   Cache-Control: public, max-age=0, must-revalidate
