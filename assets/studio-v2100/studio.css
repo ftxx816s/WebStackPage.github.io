@@ -783,7 +783,7 @@ html[data-studio-input=touch] #dialog .dialog-head .iconbtn[data-action=close]:i
  html:not([data-studio-input=keyboard]) #dialog .dialog-head .iconbtn[data-action=close]:is(:focus,:focus-visible){outline:none;box-shadow:none;border-color:transparent}
 }
 
-/* V22.38 category rename controls: shared by three studio modules. */
+/* V22.40 category rename controls: shared by three studio modules. */
 #dialog .category-row-name{flex:1;min-width:0;line-height:1.5}
 #dialog .category-row-actions{display:flex;align-items:center;gap:8px;flex:none}
 #dialog .category-row-actions .iconbtn{width:36px;height:36px;padding:0;display:grid;place-items:center}
@@ -792,7 +792,7 @@ html[data-studio-input=touch] #dialog .dialog-head .iconbtn[data-action=close]:i
 #dialog .category-apply{color:var(--accent)}
 @media(max-width:480px){#dialog .category-row-actions{gap:6px}#dialog .category-row-actions .iconbtn{width:32px;height:36px}#dialog .category-row{padding-inline:4px}}
 
-/* V22.38 — isolated compact, virtualized sorting workspace. */
+/* V22.40 — isolated compact, virtualized sorting workspace. */
 #dialog[data-variant=free-order]{width:min(1180px,calc(100vw - 32px));max-width:none;max-height:94dvh;overflow:hidden}
 #dialog[data-variant=free-order] .dialog-inner{padding:22px;gap:12px;display:flex;flex-direction:column;max-height:93dvh;box-sizing:border-box;min-height:0}
 #dialog[data-variant=free-order] .dialog-head{flex:none}
