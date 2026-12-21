@@ -131,11 +131,15 @@ html[data-studio-theme=dark] .command-icon.time{color:#99b8e2}html[data-studio-t
 html.studio-booting .wrap{visibility:hidden}
 html.studio-booting .studio-intro,html.studio-entering .studio-intro{display:grid}
 html.studio-entering .studio-intro{animation:studio-curtain .68s cubic-bezier(.77,0,.18,1) 1.36s both}
-.studio-intro-brand{display:grid;justify-items:center;text-align:center;gap:8px;transform:translateY(8px) scale(.8);opacity:0}
+/* Shared V22.39 brand size; preserve the returning studio animation timing. */
+.studio-intro{--fx-entry-size:176px;--fx-entry-title:16px;--fx-entry-caption:13px;--fx-entry-gap:10px}
+@media(max-width:1024px){.studio-intro{--fx-entry-size:144px;--fx-entry-title:15px;--fx-entry-caption:12px}}
+@media(max-width:600px),(max-height:500px){.studio-intro{--fx-entry-size:128px;--fx-entry-title:14px;--fx-entry-caption:12px;--fx-entry-gap:8px}}
+.studio-intro-brand{display:grid;justify-items:center;text-align:center;gap:var(--fx-entry-gap);transform:translateY(8px) scale(.8);opacity:0}
 html.studio-entering .studio-intro-brand{animation:studio-mark .78s cubic-bezier(.18,.8,.25,1) both,studio-brand-exit .48s cubic-bezier(.55,0,.65,.35) 1.32s forwards}
-.studio-intro-brand img{display:block;width:104px;height:104px;object-fit:contain;position:relative;left:-4px;top:-1px}
-.studio-intro-brand strong{display:block;color:var(--ink);font-size:13px;letter-spacing:3px;padding-inline-start:3px;font-weight:700}
-.studio-intro-brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.7px;padding-inline-start:1.5px}
+.studio-intro-brand img{display:block;width:var(--fx-entry-size);height:var(--fx-entry-size);object-fit:contain;position:relative;left:calc(var(--fx-entry-size)*-.035);top:-1px}
+.studio-intro-brand strong{display:block;color:var(--ink);font-size:var(--fx-entry-title);letter-spacing:3px;padding-inline-start:3px;font-weight:700}
+.studio-intro-brand small{display:block;color:var(--muted);font-size:var(--fx-entry-caption);letter-spacing:1.7px;padding-inline-start:1.5px}
 @keyframes studio-mark{0%{opacity:0;transform:translateY(8px) scale(.8)}35%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes studio-brand-exit{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-25px) scale(.92)}}
 @keyframes studio-curtain{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0);visibility:hidden}}
@@ -783,7 +787,7 @@ html[data-studio-input=touch] #dialog .dialog-head .iconbtn[data-action=close]:i
  html:not([data-studio-input=keyboard]) #dialog .dialog-head .iconbtn[data-action=close]:is(:focus,:focus-visible){outline:none;box-shadow:none;border-color:transparent}
 }
 
-/* V22.40 category rename controls: shared by three studio modules. */
+/* V22.39 category rename controls: shared by three studio modules. */
 #dialog .category-row-name{flex:1;min-width:0;line-height:1.5}
 #dialog .category-row-actions{display:flex;align-items:center;gap:8px;flex:none}
 #dialog .category-row-actions .iconbtn{width:36px;height:36px;padding:0;display:grid;place-items:center}
@@ -792,7 +796,7 @@ html[data-studio-input=touch] #dialog .dialog-head .iconbtn[data-action=close]:i
 #dialog .category-apply{color:var(--accent)}
 @media(max-width:480px){#dialog .category-row-actions{gap:6px}#dialog .category-row-actions .iconbtn{width:32px;height:36px}#dialog .category-row{padding-inline:4px}}
 
-/* V22.40 — isolated compact, virtualized sorting workspace. */
+/* V22.39 — isolated compact, virtualized sorting workspace. */
 #dialog[data-variant=free-order]{width:min(1180px,calc(100vw - 32px));max-width:none;max-height:94dvh;overflow:hidden}
 #dialog[data-variant=free-order] .dialog-inner{padding:22px;gap:12px;display:flex;flex-direction:column;max-height:93dvh;box-sizing:border-box;min-height:0}
 #dialog[data-variant=free-order] .dialog-head{flex:none}
