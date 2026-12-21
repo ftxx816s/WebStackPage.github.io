@@ -1163,8 +1163,8 @@ html[data-studio-theme] :is(.btn,.iconbtn,.pill,.tab,.nav a,.tile,.entry,.utilit
 .release-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .release-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;color:var(--muted);font-size:12px}
 .release-meta .count{font-size:12px}
-.release-list{display:grid;gap:11px}
-.release-card{display:grid;grid-template-columns:minmax(130px,170px) minmax(0,1fr) auto;align-items:start;gap:18px;padding:20px 20px 18px;border:1px solid var(--line);border-radius:17px;background:var(--paper);min-width:0;transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease}
+.release-list{display:grid;gap:10px}
+.release-card{display:grid;grid-template-columns:minmax(130px,170px) minmax(0,1fr) auto;align-items:start;gap:18px;padding:18px 20px 16px;border:1px solid var(--line);border-radius:17px;background:var(--paper);min-width:0;transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease}
 .release-card:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line));box-shadow:var(--shadow)}
 .release-card.is-current{border-color:color-mix(in srgb,var(--accent) 46%,var(--line));background:color-mix(in srgb,var(--accent) 3.5%,var(--paper))}
 .release-card-version{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
@@ -1175,7 +1175,7 @@ html[data-studio-theme] :is(.btn,.iconbtn,.pill,.tab,.nav a,.tile,.entry,.utilit
 .release-changes{margin:0;padding:0 0 0 17px;display:grid;gap:6px;color:var(--ink);font-size:13px;line-height:1.65}
 .release-changes li{padding-left:2px}
 .release-changes li::marker{color:var(--accent)}
-.release-note{margin:11px 0 0;padding:9px 11px;border-radius:9px;background:var(--soft);color:var(--muted);font-size:11px;line-height:1.55}
+.release-note{margin:8px 0 0;padding:7px 10px;border-radius:9px;background:var(--soft);color:var(--muted);font-size:11px;line-height:1.55}
 .release-card-actions{display:flex;align-items:center;gap:5px}
 .release-card-actions .iconbtn{width:32px;height:32px;min-height:32px;padding:0;background:transparent}
 .release-card-actions .iconbtn:hover{color:var(--accent);border-color:var(--accent);background:var(--soft)}
@@ -1235,7 +1235,6 @@ html[data-studio-theme=light] .release-page-number[aria-current=page]{background
 .release-pagination-summary{display:flex;align-items:center;justify-content:flex-start;gap:9px;color:var(--muted);font-size:11px;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:0;flex:1}
 .release-pagination-summary b{color:var(--ink);font-weight:680}
 .release-pagination-summary i{display:block;width:1px;height:10px;background:var(--line);font-style:normal}
-.release-pagination-dot{width:5px;height:5px;flex:none;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
 @media(hover:hover) and (pointer:fine){
 .release-page-btn:not(:disabled):not([aria-current=page]):hover{box-shadow:0 3px 9px color-mix(in srgb,#000 6%,transparent)}
 }

@@ -1,7 +1,7 @@
 // V21.32 — authenticated, bounded, separately transactional backup sections.
 import { json, requireAuth, sameOrigin } from '../_shared/auth.js';
 import { init as initWallpaper, validImageV1968 } from './wallpapers.js';
-import { decodeCover, cleanPrompt, isRetiredPaletteRow, retiredPalettePending } from './studio.js';
+import { decodeCover, cleanPrompt, isRetiredPaletteRow, retiredPalettePending, releaseTrimStatement } from './studio.js';
 const ID = /^[a-zA-Z0-9_-]{1,100}$/,
   KINDS = new Set(['tool', 'resource', 'record', 'release', 'preference', 'favorite', 'prompt']);
 const enc = new TextEncoder(),
@@ -242,7 +242,7 @@ async function studioRestore(db, owner, b) {
         )
         .bind(owner, JSON.stringify(group))
     );
-  stmts.push(db.prepare('DELETE FROM restore_guard_v2132 WHERE scope=?').bind(scope));
+  stmts.push(releaseTrimStatement(db, owner), db.prepare('DELETE FROM restore_guard_v2132 WHERE scope=?').bind(scope));
   await db.batch(stmts);
   return { count: b.snapshot.rows.length };
 }

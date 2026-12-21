@@ -37,12 +37,12 @@
         return false;
       }
     };
-  const BUILD_VERSION = 'V22.38';
+  const BUILD_VERSION = 'V22.41';
   const RELEASE_CURRENT_ROW = {
     releaseVersion: BUILD_VERSION,
     releaseDate: '2026-12-21',
     changes:
-      '精简旧资源和重复代码，优化导航同步与管理面板，修复网址查重和记录初始化\n修复三个模块拖拽卡片位置偏移\n进入私人导航合并重复 LOGO 过渡，统一品牌动画',
+      '设计工具与创意资源分页扩展至四排，按屏幕列数自适应\n探索记录线仅保留最近五条文字记录，取消分页\n清理废弃分页逻辑，保留原有功能及布局',
     note: '',
   };
 
@@ -82,17 +82,16 @@
     refreshTask = null,
     mutationEpoch = 0,
     lastRefresh = 0;
-  let releasePage = 1,
-    releasePageCount = 1;
-  const RELEASE_PAGE_SIZE = 5;
+  const RELEASE_HISTORY_LIMIT = 5;
   let catalogPage = 1,
     catalogPageCount = 1,
-    catalogPageSize = 8;
+    catalogPageSize = catalogPageSizeForViewport();
   function catalogPageSizeForViewport() {
     const width = window.innerWidth || document.documentElement.clientWidth;
-    if (width <= 899) return 4;
-    if (width <= 1199) return 6;
-    return 8;
+    if (width <= 599) return 4;
+    if (width <= 899) return 8;
+    if (width <= 1199) return 12;
+    return 16;
   }
 
   const glyph = {
@@ -1652,7 +1651,7 @@
     $('#main').className = 'page' + (['utilities', 'resource'].includes(page) ? ' catalog-page' : '');
     if (page === 'time') {
       $('#main').innerHTML =
-        `<section class="page-head release-page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><section class="release-overview"><div class="release-current" id="release-current"><span>RUNNING VERSION</span><strong>${BUILD_VERSION}</strong><small>当前运行版本</small></div><div class="release-storage-note"><span class="dot"></span>仅保存文字记录 · D1 最多100条 · 不存储附件</div></section><div class="release-toolbar"><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="搜索版本号或修改内容…" aria-label="搜索版本记录" value="${esc(query)}"></label><div class="release-actions" id="admin-tools"></div></div><div class="release-meta"><span class="count" id="count"></span><span>按升级日期排列 · 最新版本优先</span></div><div id="notice" class="notice release-notice"></div><div id="grid" class="release-list"></div>`;
+        `<section class="page-head release-page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><section class="release-overview"><div class="release-current" id="release-current"><span>RUNNING VERSION</span><strong>${BUILD_VERSION}</strong><small>当前运行版本</small></div><div class="release-storage-note"><span class="dot"></span>仅保存文字记录 · D1 最多5条 · 不存储附件</div></section><div class="release-toolbar"><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="搜索版本号或修改内容…" aria-label="搜索版本记录" value="${esc(query)}"></label><div class="release-actions" id="admin-tools"></div></div><div class="release-meta"><span class="count" id="count"></span><span>当前版本优先 · 最近记录</span></div><div id="notice" class="notice release-notice"></div><div id="grid" class="release-list"></div>`;
     } else {
       $('#main').innerHTML =
         `<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar"><div class="left"><span class="count" id="count"></span><button class="btn" data-action="favorites" id="fav-filter">${icon('star')} 我的收藏</button></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="notice" class="notice"></div><div id="grid"></div>`;
@@ -1663,7 +1662,7 @@
       const next = field.value;
       if (next === query) return;
       query = next;
-      if (page === 'time') releasePage = 1;
+
       if (['utilities', 'resource'].includes(page)) catalogPage = 1;
       moveSelection.clear();
       if (!pendingFrame)
@@ -1878,19 +1877,7 @@
     return list.sort((a, b) => (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity) || 0);
   }
   glyph.reorder = 'M8 3v18m-4-4 4 4 4-4M16 21V3m-4 4 4-4 4 4';
-  let releaseResizeFrame = 0,
-    catalogResizeFrame = 0;
-  addEventListener(
-    'resize',
-    () => {
-      if (page !== 'time' || !$('#grid')?.querySelector('.release-pagination') || releaseResizeFrame) return;
-      releaseResizeFrame = requestAnimationFrame(() => {
-        releaseResizeFrame = 0;
-        renderReleaseGrid();
-      });
-    },
-    { passive: true }
-  );
+  let catalogResizeFrame = 0;
   addEventListener(
     'resize',
     () => {
@@ -1907,7 +1894,7 @@
     },
     { passive: true }
   );
-  function releasePageTokens(current, total, compact = false, tight = false) {
+  function catalogPageTokens(current, total, compact = false, tight = false) {
     const windowSize = tight ? (current <= 2 || current >= total - 1 ? 2 : 1) : compact ? 3 : 5;
     if (total <= (compact ? 5 : 7)) return Array.from({ length: total }, (_, i) => i + 1);
     let start = Math.max(1, current - Math.floor(windowSize / 2)),
@@ -1925,28 +1912,12 @@
     }
     return tokens;
   }
-  function releasePaginationMarkup(total, current, totalPages) {
-    const from = (current - 1) * RELEASE_PAGE_SIZE + 1,
-      to = Math.min(current * RELEASE_PAGE_SIZE, total);
-    const compact = matchMedia('(max-width:760px)').matches,
-      tight = matchMedia('(max-width:360px)').matches;
-    const tokens = releasePageTokens(current, totalPages, compact, tight);
-    const numbers = tokens
-      .map((token) =>
-        token === 'gap'
-          ? '<span class="release-page-gap" aria-hidden="true">···</span>'
-          : `<button type="button" class="release-page-btn release-page-number" data-action="release-page" data-page="${token}" ${token === current ? 'aria-current="page" aria-label="第 ' + token + ' 页，当前页"' : 'aria-label="第 ' + token + ' 页"'}>${token}</button>`
-      )
-      .join('');
-    const fmt = (n) => String(n).padStart(2, '0');
-    return `<nav class="release-pagination" aria-label="版本记录分页"><div class="release-pagination-summary" aria-live="polite"><span>显示 <b>${fmt(from)}–${fmt(to)}</b></span><i></i><span>共 <b>${fmt(total)}</b> 条</span></div><div class="release-pagination-controls"><button type="button" class="release-page-btn release-page-direction release-page-prev" data-action="release-page" data-page="prev" aria-label="上一页" title="上一页" ${current <= 1 ? 'disabled' : ''}><span class="release-page-arrow">${icon('arrow')}</span><span class="release-page-direction-label">上一页</span></button><div class="release-page-numbers">${numbers}</div><button type="button" class="release-page-btn release-page-direction release-page-next" data-action="release-page" data-page="next" aria-label="下一页" title="下一页" ${current >= totalPages ? 'disabled' : ''}><span class="release-page-direction-label">下一页</span><span class="release-page-arrow">${icon('arrow')}</span></button></div></nav>`;
-  }
   function catalogPaginationMarkup(total, current, totalPages, pageSize) {
     const from = (current - 1) * pageSize + 1,
       to = Math.min(current * pageSize, total);
     const compact = matchMedia('(max-width:760px)').matches,
       tight = matchMedia('(max-width:360px)').matches;
-    const tokens = releasePageTokens(current, totalPages, compact, tight);
+    const tokens = catalogPageTokens(current, totalPages, compact, tight);
     const numbers = tokens
       .map((token) =>
         token === 'gap'
@@ -1965,23 +1936,16 @@
     moveSelection.clear();
     const currentVersion = BUILD_VERSION,
       canManage = admin && cloud && snapshotScope === 'admin';
-    const allRows = all('release');
-    const data = allRows.filter(
-      (x) =>
-        !query ||
-        [x.releaseVersion, x.releaseDate, x.changes, x.note].some((v) =>
-          String(v || '')
-            .toLowerCase()
-            .includes(query.toLowerCase().trim())
-        )
-    );
     const collator = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' });
-    data.sort(
-      (a, b) =>
-        String(b.releaseDate || '').localeCompare(String(a.releaseDate || '')) ||
-        collator.compare(String(b.releaseVersion || ''), String(a.releaseVersion || '')) ||
-        String(b.id).localeCompare(String(a.id))
-    );
+    const recent = all('release').sort((a, b) =>
+      Number(b.releaseVersion === currentVersion) - Number(a.releaseVersion === currentVersion) ||
+      String(b.releaseDate || '').localeCompare(String(a.releaseDate || '')) ||
+      collator.compare(String(b.releaseVersion || ''), String(a.releaseVersion || '')) ||
+      String(b.id).localeCompare(String(a.id))
+    ).slice(0, RELEASE_HISTORY_LIMIT);
+    const data = recent.filter((x) => !query || [x.releaseVersion, x.releaseDate, x.changes, x.note].some((v) =>
+      String(v || '').toLowerCase().includes(query.toLowerCase().trim())
+    ));
     $('#release-current').innerHTML =
       `<span>RUNNING VERSION</span><strong>${currentVersion}</strong><small>当前运行版本 · 本次部署</small>`;
     $('#count').textContent = `${data.length} 条版本记录${query ? ' · 搜索结果' : ''}`;
@@ -1991,13 +1955,12 @@
         ? `<button class="btn" data-action="refresh">${icon('refresh')} 重试连接</button>`
         : `<button class="btn" data-action="account">${icon('lock')} 管理员登录</button>`;
     $('#notice').textContent = canManage
-      ? '每条记录仅保存版本号、升级日期、修改内容和备注；最多保留100条。'
+      ? '每条记录仅保存版本号、升级日期、修改内容和备注；最多保留5条。'
       : admin
         ? '云端连接中断，当前记录只读显示。'
         : '版本记录为只读展示，仅显示已发布的文字更新记录。';
     if (snapshotScope === 'none') {
-      releasePage = 1;
-      releasePageCount = 1;
+
       grid.innerHTML =
         cloudState === 'offline'
           ? '<div class="release-empty"><strong>暂时无法读取云端版本记录</strong><span>请检查网络后重试。</span></div>'
@@ -2005,8 +1968,7 @@
       return;
     }
     if (!data.length) {
-      releasePage = 1;
-      releasePageCount = 1;
+
       grid.innerHTML = query
         ? '<div class="release-empty"><strong>没有匹配的版本记录</strong><span>试试版本号，例如 V22.02。</span></div>'
         : canManage
@@ -2018,10 +1980,7 @@
             : '<div class="release-empty"><strong>暂无版本记录</strong><span>管理员发布更新记录后，会显示在这里。</span></div>';
       return;
     }
-    releasePageCount = Math.max(1, Math.ceil(data.length / RELEASE_PAGE_SIZE));
-    releasePage = Math.max(1, Math.min(releasePage, releasePageCount));
-    const visible = data.slice((releasePage - 1) * RELEASE_PAGE_SIZE, releasePage * RELEASE_PAGE_SIZE);
-    const cards = visible
+    const cards = data
       .map((x) => {
         const id = esc(x.id),
           version = esc(x.releaseVersion || ''),
@@ -2034,8 +1993,7 @@
         return `<article class="release-card ${isCurrent ? 'is-current' : ''}"><div class="release-card-version"><span class="release-version">${version}</span>${isCurrent ? '<span class="release-current-tag">当前版本</span>' : ''}<time datetime="${date}">${date}</time></div><div class="release-card-content"><ul class="release-changes">${lines.map((line) => `<li>${esc(line.replace(/^[-•·]\s*/, ''))}</li>`).join('')}</ul>${x.note ? `<p class="release-note">${esc(x.note)}</p>` : ''}</div>${canManage ? `<div class="release-card-actions"><button type="button" class="iconbtn" data-action="edit" data-id="${id}" title="编辑版本记录" aria-label="编辑 ${version}">${icon('edit')}</button><button type="button" class="iconbtn" data-action="delete" data-id="${id}" title="删除版本记录" aria-label="删除 ${version}">${icon('trash')}</button></div>` : ''}</article>`;
       })
       .join('');
-    grid.innerHTML =
-      cards + (releasePageCount > 1 ? releasePaginationMarkup(data.length, releasePage, releasePageCount) : '');
+    grid.innerHTML = cards;
   }
   function editRelease(id) {
     if (!admin || !cloud) {
@@ -2047,7 +2005,7 @@
     const today = new Date().toISOString().slice(0, 10);
     dialog(
       id ? '编辑版本记录' : '新增版本记录',
-      `<form id="release-form" class="release-form"><label>版本号<input name="releaseVersion" type="text" required maxlength="24" value="${esc(x?.releaseVersion || '')}" placeholder="例如 V22.03" autocomplete="off"></label><label>升级日期<input name="releaseDate" type="date" required value="${esc(x?.releaseDate || today)}"></label><label>修改记录<textarea name="changes" rows="6" maxlength="2000" required placeholder="每行填写一项修改内容">${esc(x?.changes || '')}</textarea><small>最多2000字，建议每行填写一项修改。</small></label><label>备注（选填）<textarea name="note" rows="2" maxlength="200" placeholder="补充说明，最多200字">${esc(x?.note || '')}</textarea></label><p class="release-form-hint">仅保存文字信息，不支持上传压缩包、源码、图片或附件。D1 最多保留100条记录。</p><p id="release-error" class="notice" role="alert"></p><div class="row link-editor-actions"><button type="button" class="btn" data-action="close">取消</button><button type="submit" class="btn primary">保存版本记录</button></div></form>`,
+      `<form id="release-form" class="release-form"><label>版本号<input name="releaseVersion" type="text" required maxlength="24" value="${esc(x?.releaseVersion || '')}" placeholder="例如 V22.03" autocomplete="off"></label><label>升级日期<input name="releaseDate" type="date" required value="${esc(x?.releaseDate || today)}"></label><label>修改记录<textarea name="changes" rows="6" maxlength="2000" required placeholder="每行填写一项修改内容">${esc(x?.changes || '')}</textarea><small>最多2000字，建议每行填写一项修改。</small></label><label>备注（选填）<textarea name="note" rows="2" maxlength="200" placeholder="补充说明，最多200字">${esc(x?.note || '')}</textarea></label><p class="release-form-hint">仅保存文字信息，不支持上传压缩包、源码、图片或附件。D1 最多保留5条记录。</p><p id="release-error" class="notice" role="alert"></p><div class="row link-editor-actions"><button type="button" class="btn" data-action="close">取消</button><button type="submit" class="btn primary">保存版本记录</button></div></form>`,
       'link-editor'
     );
     const form = $('#release-form'),
@@ -2086,7 +2044,7 @@
         await mutate('release', recordId, data, 'save', expected);
         closeDialog();
         query = '';
-        releasePage = 1;
+
         const field = $('#page-search');
         if (field) field.value = '';
         renderGrid();
@@ -2125,7 +2083,7 @@
     if (page !== 'time' || !admin || !cloud || releaseSeedAttempted) return;
     releaseSeedAttempted = true;
     try {
-      if (!items.some((x) => x.kind === 'release')) {
+      if (!items.some((x) => x.kind === 'release') || items.filter((x) => x.kind === 'release').length > RELEASE_HISTORY_LIMIT) {
         await request('/api/studio', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -3292,16 +3250,6 @@
       case 'move-batch':
         moveDialog([...moveSelection].map(([id, version]) => ({ id, version })));
         break;
-      case 'release-page': {
-        if (kind !== 'release') break;
-        const value = target.dataset.page;
-        const next = value === 'prev' ? releasePage - 1 : value === 'next' ? releasePage + 1 : Number(value);
-        if (!Number.isInteger(next) || next < 1 || next > releasePageCount || next === releasePage) break;
-        releasePage = next;
-        renderGrid();
-        $('[data-action=release-page][aria-current=page]')?.focus({ preventScroll: true });
-        break;
-      }
       case 'catalog-page': {
         if (!['tool', 'resource'].includes(kind)) break;
         const value = target.dataset.page;
@@ -3660,7 +3608,7 @@
     true
   );
 
-  // V22.38: one virtual sorting workspace shared by tools, resources and private prompts.
+  // V22.41: one virtual sorting workspace shared by tools, resources and private prompts.
   function openFreeOrder() {
     if (
       !['tool', 'resource', 'prompt'].includes(kind) ||

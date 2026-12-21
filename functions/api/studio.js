@@ -217,26 +217,26 @@ function clean(kind, v, id) {
   return data;
 }
 
+// Bound physical history, including deletion tombstones; never touch another kind or owner.
+export function releaseTrimStatement(db, owner) {
+  return db.prepare(`DELETE FROM studio_items_v2100 WHERE owner=? AND kind='release' AND id IN (
+    SELECT id FROM studio_items_v2100 WHERE owner=? AND kind='release'
+    ORDER BY CASE WHEN deleted=0 THEN 0 ELSE 1 END,
+      CASE WHEN json_extract(body,'$.releaseVersion')='V22.41' THEN 0 ELSE 1 END,
+      COALESCE(json_extract(body,'$.releaseDate'),updated_at) DESC,
+      CAST(substr(json_extract(body,'$.releaseVersion'),2,instr(json_extract(body,'$.releaseVersion'),'.')-2) AS INTEGER) DESC,
+      CAST(substr(json_extract(body,'$.releaseVersion'),instr(json_extract(body,'$.releaseVersion'),'.')+1) AS INTEGER) DESC,
+      id DESC LIMIT -1 OFFSET 5
+  )`).bind(owner, owner);
+}
 async function trimReleaseHistory(db, owner) {
-  // Keep at most 100 release rows per account, including deletion tombstones.
-  await db
-    .prepare(
-      `DELETE FROM studio_items_v2100 WHERE owner=? AND kind='release' AND id IN (
-   SELECT id FROM studio_items_v2100 WHERE owner=? AND kind='release'
-   ORDER BY CASE WHEN deleted=0 THEN 0 ELSE 1 END ASC,
-     COALESCE(json_extract(body,'$.releaseDate'),updated_at) DESC,
-     CAST(substr(json_extract(body,'$.releaseVersion'),2,instr(json_extract(body,'$.releaseVersion'),'.')-2) AS INTEGER) DESC,CAST(substr(json_extract(body,'$.releaseVersion'),instr(json_extract(body,'$.releaseVersion'),'.')+1) AS INTEGER) DESC,updated_at DESC,id DESC
-   LIMIT -1 OFFSET 100
- )`
-    )
-    .bind(owner, owner)
-    .run();
+  await releaseTrimStatement(db, owner).run();
 }
 
 async function seedReleases(db, owner) {
   // One statement checks and populates the empty history. Never recreate a deleted row.
   const rows = RELEASE_SEED_ROWS.map(({ id, data }) => ({ id, data: clean('release', data, id) }));
-  const result = await db
+  const [result] = await db.batch([db
     .prepare(
       `INSERT OR IGNORE INTO studio_items_v2100
     (owner,kind,id,body,version,deleted)
@@ -244,8 +244,7 @@ async function seedReleases(db, owner) {
     FROM json_each(?)
     WHERE NOT EXISTS (SELECT 1 FROM studio_items_v2100 WHERE owner=? AND kind='release')`
     )
-    .bind(owner, JSON.stringify(rows), owner)
-    .run();
+    .bind(owner, JSON.stringify(rows), owner), releaseTrimStatement(db, owner)]);
   const current = await db
     .prepare("SELECT COUNT(*) AS total FROM studio_items_v2100 WHERE owner=? AND kind='release' AND deleted=0")
     .bind(owner)
