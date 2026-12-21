@@ -1,14 +1,5 @@
 export const RELEASE_SEED_ROWS = [
   {
-    "id": "release_2236",
-    "data": {
-      "releaseVersion": "V22.36",
-      "releaseDate": "2026-12-19",
-      "changes": "恢复工作台进入私人导航的动态 LOGO 过渡效果",
-      "note": "仅品牌动画，不恢复幕布裁切。"
-    }
-  },
-  {
     "id": "release_2237",
     "data": {
       "releaseVersion": "V22.37",
@@ -41,6 +32,15 @@ export const RELEASE_SEED_ROWS = [
       "releaseVersion": "V22.42",
       "releaseDate": "2026-12-21",
       "changes": "全站列表分页切换后自动回到当前页面顶部\n后台站点与分类分页统一回到面板顶部\n保留原有分页布局、数据与主题",
+      "note": ""
+    }
+  },
+  {
+    "id": "release_2243",
+    "data": {
+      "releaseVersion": "V22.43",
+      "releaseDate": "2026-12-21",
+      "changes": "私人导航紧凑同步状态统一无描边圆点与旋转细圆环\n五种主题统一尺寸，窄屏同步状态使用同款圆环\n保留文字胶囊进度与原同步逻辑",
       "note": ""
     }
   }

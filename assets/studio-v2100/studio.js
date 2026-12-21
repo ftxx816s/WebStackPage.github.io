@@ -37,7 +37,7 @@
         return false;
       }
     };
-  const BUILD_VERSION = 'V22.42';
+  const BUILD_VERSION = 'V22.43';
   const RELEASE_CURRENT_ROW = {
     releaseVersion: BUILD_VERSION,
     releaseDate: '2026-12-21',

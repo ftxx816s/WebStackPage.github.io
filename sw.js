@@ -1,29 +1,29 @@
-/* V22.42: local-first public shell, bounded public media, never cache private APIs. */
-const SW_VERSION = 'fxnav-shell-v2242-clean1';
+/* V22.43: local-first public shell, bounded public media, never cache private APIs. */
+const SW_VERSION = 'fxnav-shell-v2243-clean1';
 const SHELL_CACHE = SW_VERSION + '-shell',
   STATIC_CACHE = SW_VERSION + '-static';
 const MEDIA_CACHE = 'fxnav-public-media-v2225';
 const SHELLS = ['/', '/cn/', '/design/', '/prompts/', '/resource/', '/time/'];
 const CORE_STATIC_URLS = [
-  '/assets/nav/builtins.js?v=2242c1',
-  '/assets/nav/base.css?v=2242c1',
-  '/assets/nav/themes.css?v=2242c1',
-  '/assets/nav/navigation.js?v=2242c1',
+  '/assets/nav/builtins.js?v=2243c1',
+  '/assets/nav/base.css?v=2243c1',
+  '/assets/nav/themes.css?v=2243c1',
+  '/assets/nav/navigation.js?v=2243c1',
   '/assets/runtime/brand-mark-c8629aa2.png',
   '/assets/runtime/favicon-985ed977.png',
   '/assets/runtime/fontawesome-2adefcbc.woff2',
   '/assets/runtime/neon-reference-bg-1fb3c28a.webp',
   '/assets/runtime/manager-ui-v1998.css?v=2149-theme-sync',
-  '/assets/runtime/manager-ui-v1998.js?v=2242c1',
-  '/assets/studio-v2100/sync-ui.css?v=2242c1',
-  '/assets/studio-v2100/sync-ui.js?v=2242c1',
-  '/assets/studio-v2100/studio.css?v=2242c1',
-  '/assets/studio-v2100/studio.js?v=2242c1',
+  '/assets/runtime/manager-ui-v1998.js?v=2243c1',
+  '/assets/studio-v2100/sync-ui.css?v=2243c1',
+  '/assets/studio-v2100/sync-ui.js?v=2243c1',
+  '/assets/studio-v2100/studio.css?v=2243c1',
+  '/assets/studio-v2100/studio.js?v=2243c1',
   '/assets/studio-v2100/backup.js?v=2212',
   '/assets/studio-v2100/backup.css?v=2149',
-  '/assets/studio-v2100/baozi.js?v=2242c1',
+  '/assets/studio-v2100/baozi.js?v=2243c1',
   '/assets/studio-v2100/appearance.js?v=2149',
-  '/assets/studio-v2100/catalog.js?v=2242c1',
+  '/assets/studio-v2100/catalog.js?v=2243c1',
 ];
 async function boundedFetch(input, timeout = 12000, options = {}) {
   const c = new AbortController(),
@@ -37,13 +37,13 @@ async function boundedFetch(input, timeout = 12000, options = {}) {
 async function validShell(response, key) {
   if (!response?.ok || response.type !== 'basic') return false;
   const html = await response.clone().text();
-  if (!html.includes('baozi.js?v=2242c1')) return false;
+  if (!html.includes('baozi.js?v=2243c1')) return false;
   return key === '/cn/'
-    ? html.includes('build:"V22.42"') &&
-        html.includes('builtins.js?v=2242c1') &&
-        html.includes('navigation.js?v=2242c1') &&
-        html.includes('themes.css?v=2242c1')
-    : html.includes('BUILD V22.42') && html.includes('studio.js?v=2242c1') && html.includes('studio.css?v=2242c1');
+    ? html.includes('build:"V22.43"') &&
+        html.includes('builtins.js?v=2243c1') &&
+        html.includes('navigation.js?v=2243c1') &&
+        html.includes('themes.css?v=2243c1')
+    : html.includes('BUILD V22.43') && html.includes('studio.js?v=2243c1') && html.includes('studio.css?v=2243c1');
 }
 async function pool(items, limit, fn) {
   let cursor = 0;
@@ -62,7 +62,7 @@ self.addEventListener('install', (e) =>
         statics = await caches.open(STATIC_CACHE);
       await pool(SHELLS, 3, async (path) => {
         const res = await boundedFetch(path, 60000, { cache: 'reload', credentials: 'same-origin' });
-        if (!(await validShell(res, path))) throw Error('Invalid V22.42 shell ' + path);
+        if (!(await validShell(res, path))) throw Error('Invalid V22.43 shell ' + path);
         await shell.put(path, res);
       });
       await pool(CORE_STATIC_URLS, 4, async (path) => {
@@ -78,7 +78,7 @@ self.addEventListener('install', (e) =>
 self.addEventListener('activate', (e) =>
   e.waitUntil(
     (async () => {
-      // Preserve one older generation for tabs opened before the update. Never serve its HTML as V22.42.
+      // Preserve one older generation for tabs opened before the update. Never serve its HTML as V22.43.
       const names = (await caches.keys()).filter(
         (n) => n.startsWith('fxnav-shell-') && ![SHELL_CACHE, STATIC_CACHE].includes(n)
       );

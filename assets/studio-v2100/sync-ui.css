@@ -1,4 +1,4 @@
-/* V22.41 · shared capsule surface fill. No underline, no popover. */
+/* V22.43 · text capsule stage fill; compact dot and circular loading. */
 .fxsync27{--sync-tone:#626774;--sync-panel:#f9f9fb;--sync-border:#d9dce4;--sync-fill:#6555bd24;position:relative!important;isolation:isolate;overflow:hidden!important;cursor:default!important}
 html:is([data-studio-theme=dark],[data-theme=dark],[data-theme=frosted],[data-theme=neon],[data-theme=liquid]) .fxsync27{--sync-panel:#21232b;--sync-border:#414451;--sync-tone:#a8abb5;--sync-fill:#b2a4fa29}
 .fxsync27[data-sync-visual=synced],.fxsync27[data-sync-visual=guest]{--sync-tone:#168363}
@@ -14,18 +14,14 @@ html body #studioSyncStatus.fxsync27 i,html[data-theme] body #cloudStatus.cloud-
 .fxsync27[data-sync-fill=complete]>.fxsync27-fill{animation:fxsync27-complete .85s ease both}
 @keyframes fxsync27-complete{0%{transform:scaleX(var(--sync-from,.48));opacity:1}42%{transform:scaleX(1);opacity:1}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 .fxsync27>i,.fxsync27>#cloudStatusText,.fxsync27>.fxsync27-label{position:relative;z-index:1}
-html[data-theme] body #compactCloudStatus.compact-cloud-status.fxsync27[data-state][data-sync-visual]{color:var(--sync-tone)!important;border-radius:8px}
-html[data-theme] body #compactCloudStatus.compact-cloud-status.fxsync27[data-state][data-sync-visual]::before{position:relative;z-index:1;background:var(--sync-tone)!important;box-shadow:none!important;animation:none!important}
 @media(max-width:1020px){html body #studioSyncStatus.fxsync27{width:29px;padding:0!important;margin:0!important}#studioSyncStatus .fxsync27-label{display:none}}
-@media(max-width:650px){html[data-theme] body #cloudStatus.fxsync27{width:28px!important;padding:0!important}#cloudStatus.fxsync27 #cloudStatusText{display:none!important}}
 @media(prefers-reduced-motion:reduce){.fxsync27>.fxsync27-fill{transition:none}.fxsync27[data-sync-fill=complete]>.fxsync27-fill{animation:none;transform:scaleX(1);opacity:0}}
 
 /* V22.29: reserve the same box and dot position in every state. */
 html body #studioSyncStatus.fxsync27,html[data-theme] body #cloudStatus.fxsync27{box-sizing:border-box!important;width:88px!important;min-width:88px!important;max-width:88px!important;flex:0 0 88px!important;margin:0!important;justify-content:flex-start!important;gap:6px!important;padding:0 9px!important;transition:none!important}
 html body #studioSyncStatus.fxsync27>.fxsync27-label,html[data-theme] body #cloudStatus.fxsync27>#cloudStatusText{display:block!important;min-width:0!important;flex:1 1 0!important;text-align:center!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important}
 @media(max-width:1020px){html body #studioSyncStatus.fxsync27{width:29px!important;min-width:29px!important;max-width:29px!important;flex:0 0 29px!important;padding:0!important;justify-content:center!important}html body #studioSyncStatus.fxsync27>.fxsync27-label{display:none!important}}
-@media(max-width:1180px){html[data-theme] body #cloudStatus.fxsync27{width:28px!important;min-width:28px!important;max-width:28px!important;flex:0 0 28px!important;padding:0!important;justify-content:center!important}html[data-theme] body #cloudStatus.fxsync27>#cloudStatusText{display:none!important}}
-html[data-theme] body #compactCloudStatus.compact-cloud-status.fxsync27[data-state][data-sync-visual]{box-sizing:border-box!important;flex:0 0 22px!important;width:22px!important;min-width:22px!important;max-width:22px!important;transition:none!important}
+
 
 /* V22.29: V22.24 neutral connected capsule across both modules. */
 .fxsync27[data-sync-visual=synced]{--sync-tone:#626570;--sync-panel:#fdfdfe;--sync-border:#e1e2e8;--sync-dot:#26966c}
@@ -34,7 +30,6 @@ html:is([data-studio-theme=dark],[data-theme=dark],[data-theme=frosted],[data-th
 html[data-studio-theme=dark] #studioSyncStatus.fxsync27[data-sync-visual=synced]{--sync-tone:var(--muted,#a1a4ae);--sync-panel:var(--paper,#1c1d22);--sync-border:var(--line,#33353d)}
 html body #studioSyncStatus.fxsync27,html[data-theme] body #cloudStatus.fxsync27{font-weight:550!important;letter-spacing:.05px!important}
 html body #studioSyncStatus.fxsync27 i,html[data-theme] body #cloudStatus.cloud-status.fxsync27[data-state][data-sync-visual] i,html[data-theme] body #compactCloudStatus.compact-cloud-status.fxsync27[data-state][data-sync-visual] i{background:var(--sync-dot,var(--sync-tone))!important}
-html[data-theme] body #compactCloudStatus.compact-cloud-status.fxsync27[data-state][data-sync-visual]::before{background:var(--sync-dot,var(--sync-tone))!important}
 
 /* V22.41: common type metrics on the actual label, independent of theme and sync state. */
 html body #studioSyncStatus.fxsync27[data-sync-visual],
@@ -78,7 +73,45 @@ html[data-theme="neon"] body .fxsync27[data-sync-visual="guest"]{--sync-tone:#b2
 html[data-theme="liquid"] body .fxsync27[data-sync-visual="guest"]{--sync-tone:#d4e8ff;--sync-dot:#a3d0ff}
 html:is([data-theme="dark"],[data-theme="neon"],[data-theme="liquid"]) body .fxsync27:is([data-sync-visual="error"],[data-sync-visual="conflict"]){--sync-tone:#ffb0bd;--sync-dot:#ff879b}
 html:is([data-theme="dark"],[data-theme="neon"],[data-theme="liquid"]) body .fxsync27:is([data-sync-visual="offline"],[data-sync-visual="stale"],[data-sync-visual="auth-required"]){--sync-dot:#a8b5cc}
-/* Same material in the scrolled toolbar; no opaque black inset. */
-html:is([data-theme="dark"],[data-theme="neon"],[data-theme="liquid"]) body #compactCloudStatus.compact-cloud-status.fxsync27[data-state][data-sync-visual]{
-  background:var(--sync-panel)!important;border:1px solid var(--sync-border)!important;box-shadow:none!important;
+/* Dot-only status: stable circular geometry, no material plate or permanent outline. */
+html[data-theme] body #compactCloudStatus.compact-cloud-status.fxsync27[data-state][data-sync-visual]{
+  color:var(--sync-tone)!important;transition:none!important;
+}
+/* Only the compact/dot-only presentation uses an animated arc. Text capsules keep stage fill. */
+#compactCloudStatus.fxsync27 > .fxsync27-fill{
+  inset:50% auto auto 50%!important;width:16px!important;height:16px!important;
+  box-sizing:border-box!important;border:1.5px solid transparent!important;
+  border-top-color:var(--sync-tone)!important;border-right-color:var(--sync-tone)!important;
+  border-radius:50%!important;background:none!important;
+  transform:translate(-50%,-50%);transform-origin:center;transition:opacity .18s ease;
+}
+#compactCloudStatus.fxsync27[data-sync-fill=active] > .fxsync27-fill{animation:fxsync27-orbit .9s linear infinite}
+#compactCloudStatus.fxsync27[data-sync-fill=complete] > .fxsync27-fill{
+  border-color:var(--sync-tone)!important;animation:fxsync27-orbit-complete .85s ease both;
+}
+@keyframes fxsync27-orbit{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes fxsync27-orbit-complete{0%{opacity:1}60%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  #compactCloudStatus.fxsync27[data-sync-fill=active] > .fxsync27-fill{animation:none;transform:translate(-50%,-50%)}
+  #compactCloudStatus.fxsync27[data-sync-fill=complete] > .fxsync27-fill{animation:none;opacity:0}
+}
+
+@media(max-width:1180px){
+  html[data-theme] body #cloudStatus.cloud-status.fxsync27[data-state][data-sync-visual]{width:28px!important;min-width:28px!important;max-width:28px!important;flex:0 0 28px!important;padding:0!important;justify-content:center!important;border:0!important;border-radius:50%!important;background:none!important;box-shadow:none!important;outline:0!important}
+  html[data-theme] body #cloudStatus.fxsync27>#cloudStatusText{display:none!important}
+#cloudStatus.fxsync27 > .fxsync27-fill{
+  inset:50% auto auto 50%!important;width:16px!important;height:16px!important;
+  box-sizing:border-box!important;border:1.5px solid transparent!important;
+  border-top-color:var(--sync-tone)!important;border-right-color:var(--sync-tone)!important;
+  border-radius:50%!important;background:none!important;
+  transform:translate(-50%,-50%);transform-origin:center;transition:opacity .18s ease;
+}
+#cloudStatus.fxsync27[data-sync-fill=active] > .fxsync27-fill{animation:fxsync27-orbit .9s linear infinite}
+#cloudStatus.fxsync27[data-sync-fill=complete] > .fxsync27-fill{
+  border-color:var(--sync-tone)!important;animation:fxsync27-orbit-complete .85s ease both;
+}
+  @media(prefers-reduced-motion:reduce){
+    #cloudStatus.fxsync27[data-sync-fill=active] > .fxsync27-fill{animation:none;transform:translate(-50%,-50%)}
+    #cloudStatus.fxsync27[data-sync-fill=complete] > .fxsync27-fill{animation:none;opacity:0}
+  }
 }
