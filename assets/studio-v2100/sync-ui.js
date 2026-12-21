@@ -1,4 +1,4 @@
-/* V22.37 · in-capsule stage fill, no popup; retain sync API and Web Locks. */
+/* V22.38 · in-capsule stage fill, no popup; retain sync API and Web Locks. */
 (()=>{'use strict';
 const selectors=['#studioSyncStatus','#cloudStatus','#compactCloudStatus'];
 const labels={syncing:'云端同步中',weak:'云端同步中',synced:'云端已连接',guest:'访客只读',offline:'本地缓存',stale:'等待验证',error:'同步异常',conflict:'修改待同步','auth-required':'需要登录'};
