@@ -3029,6 +3029,10 @@ function updateManagerPagination(pager, page, totalPages, startIndex, endIndex, 
   if (go) go.disabled = totalPages <= 1;
   pager.dataset.totalPages = String(totalPages);
 }
+function returnManagerPageToTop() {
+  const body = document.querySelector('#drawer .drawer-body');
+  if (body) body.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+}
 function bindManagerPagination(pager, handlers = {}) {
   if (!pager || pager.dataset.paginationBound) return;
   pager.dataset.paginationBound = '1';
@@ -3187,22 +3191,21 @@ function renderCategoryManager() {
               : action === 'prev'
                 ? Math.max(1, current - 1)
                 : Math.min(max, current + 1);
-        const body = document.querySelector('#drawer .drawer-body');
-        if (body) body.scrollTop = 0;
         renderCategoryManager();
+        returnManagerPageToTop();
       },
       go: (value) => {
         const n = Number.parseInt(value, 10);
         if (!Number.isFinite(n)) return;
         pagerState.page = Math.max(1, Math.min(pagerState.totalPages, n));
-        const body = document.querySelector('#drawer .drawer-body');
-        if (body) body.scrollTop = 0;
         renderCategoryManager();
+        returnManagerPageToTop();
       },
       size: (value) => {
         pagerState.mode = value;
         pagerState.page = 1;
         renderCategoryManager();
+        returnManagerPageToTop();
       },
     });
   }
@@ -3214,9 +3217,8 @@ function renderCategoryManager() {
       sizeSelect.addEventListener('change', () => {
         pagerState.mode = sizeSelect.value;
         pagerState.page = 1;
-        const body = document.querySelector('#drawer .drawer-body');
-        if (body) body.scrollTop = 0;
         renderCategoryManager();
+        returnManagerPageToTop();
       });
     }
   }
@@ -8008,6 +8010,7 @@ updateAccessUIV178();
     document.getElementById('managerPageSize')?.addEventListener('change', () => {
       managerSitePage = 1;
       renderManagerSites();
+      returnManagerPageToTop();
     });
     const sitePager = document.getElementById('managerSitePagination');
     bindManagerPagination(sitePager, {
@@ -8022,17 +8025,15 @@ updateAccessUIV178();
               : action === 'prev'
                 ? Math.max(1, current - 1)
                 : Math.min(max, current + 1);
-        const body = document.querySelector('#drawer .drawer-body');
-        if (body) body.scrollTop = 0;
         renderManagerSites();
+        returnManagerPageToTop();
       },
       go: (value) => {
         const n = Number.parseInt(value, 10);
         if (!Number.isFinite(n)) return;
         managerSitePage = Math.max(1, Math.min(managerSiteTotalPages(), n));
-        const body = document.querySelector('#drawer .drawer-body');
-        if (body) body.scrollTop = 0;
         renderManagerSites();
+        returnManagerPageToTop();
       },
     });
     document.getElementById('managerCategorySearch')?.addEventListener('input', () => {
@@ -11610,7 +11611,7 @@ updateAccessUIV178();
         return;
       }
       const script = document.createElement('script');
-      script.src = '/assets/runtime/manager-ui-v1998.js?v=2241c1';
+      script.src = '/assets/runtime/manager-ui-v1998.js?v=2242c1';
       script.async = true;
       script.dataset.fxnavManagerRuntime = 'v1998';
       script.onload = () => {

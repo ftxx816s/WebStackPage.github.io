@@ -37,12 +37,12 @@
         return false;
       }
     };
-  const BUILD_VERSION = 'V22.41';
+  const BUILD_VERSION = 'V22.42';
   const RELEASE_CURRENT_ROW = {
     releaseVersion: BUILD_VERSION,
     releaseDate: '2026-12-21',
     changes:
-      '设计工具与创意资源分页扩展至四排，按屏幕列数自适应\n探索记录线仅保留最近五条文字记录，取消分页\n清理废弃分页逻辑，保留原有功能及布局',
+      '全站列表分页切换后自动回到当前页面顶部\n后台站点与分类分页统一回到面板顶部\n保留原有分页布局、数据与主题',
     note: '',
   };
 
@@ -86,6 +86,10 @@
   let catalogPage = 1,
     catalogPageCount = 1,
     catalogPageSize = catalogPageSizeForViewport();
+  function focusPageAndReturnToTop(action) {
+    $(`[data-action="${action}"][aria-current=page]`)?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
   function catalogPageSizeForViewport() {
     const width = window.innerWidth || document.documentElement.clientWidth;
     if (width <= 599) return 4;
@@ -3257,16 +3261,7 @@
         if (!Number.isInteger(next) || next < 1 || next > catalogPageCount || next === catalogPage) break;
         catalogPage = next;
         renderGrid();
-        $('[data-action=catalog-page][aria-current=page]')?.focus({ preventScroll: true });
-        const g = $('#grid');
-        if (g) {
-          const r = g.getBoundingClientRect();
-          if (r.top < 0 || r.top > innerHeight * 0.4)
-            g.scrollIntoView({
-              behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-              block: 'start',
-            });
-        }
+        focusPageAndReturnToTop('catalog-page');
         break;
       }
       case 'new':
@@ -3573,12 +3568,16 @@
             });
           else $('.prompt-select[aria-pressed=true]')?.focus({ preventScroll: true });
           break;
-        case 'prompt-page':
-          promptPage =
-            b.dataset.page === 'prev' ? promptPage - 1 : b.dataset.page === 'next' ? promptPage + 1 : Number(b.dataset.page);
+        case 'prompt-page': {
+          const next = b.dataset.page === 'prev' ? promptPage - 1 : b.dataset.page === 'next' ? promptPage + 1 : Number(b.dataset.page);
+          const pages = Math.max(1, Math.ceil(filteredPrompts().length / PROMPT_SIZE));
+          if (!Number.isInteger(next) || next < 1 || next > pages || next === promptPage) break;
+          promptPage = next;
           promptSelected = '';
           renderPrompts();
+          focusPageAndReturnToTop('prompt-page');
           break;
+        }
         case 'prompt-new':
           promptEditor();
           break;

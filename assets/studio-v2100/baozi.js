@@ -29,7 +29,7 @@ function checkCalendarOverlap(){guardFrame=0;if(!calendar)return;
 function queueCalendarGuard(){if(calendar&&!guardFrame)guardFrame=requestAnimationFrame(checkCalendarOverlap)}
 if(calendar){window.addEventListener('scroll',queueCalendarGuard,{capture:true,passive:true});window.addEventListener('resize',queueCalendarGuard,{passive:true});calendarGuard.addEventListener?.('change',queueCalendarGuard);if(typeof ResizeObserver==='function'){const ro=new ResizeObserver(queueCalendarGuard);ro.observe(calendar);ro.observe(host);}queueCalendarGuard();}
 // Keep floating pet clear of catalog pagination without adding permanent bottom space.
-if(!home&&(page==='design'||page==='resource')){
+if(!home&&(page==='design'||page==='resource'||page==='prompts')){
   let pagerFrame=0;
   function checkPagerOverlap(){pagerFrame=0;const pager=document.querySelector('.catalog-pagination-controls,.catalog-pagination .release-pagination-controls');const h=host.getBoundingClientRect(),r=pager?.getBoundingClientRect();host.toggleAttribute('data-pager-overlap',!!(r&&r.width&&r.height&&r.bottom>0&&r.top<innerHeight&&h.left<r.right+8&&h.right>r.left-8&&h.top<r.bottom+8&&h.bottom>r.top-8));}
   function queuePagerGuard(){if(!pagerFrame)pagerFrame=requestAnimationFrame(checkPagerOverlap)}
