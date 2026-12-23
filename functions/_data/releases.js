@@ -1,14 +1,5 @@
 export const RELEASE_SEED_ROWS = [
   {
-    "id": "release_2237",
-    "data": {
-      "releaseVersion": "V22.37",
-      "releaseDate": "2026-12-19",
-      "changes": "三个工作台模块新增紧凑拖拽排序",
-      "note": "保留分页，统一保存排序。"
-    }
-  },
-  {
     "id": "release_2238",
     "data": {
       "releaseVersion": "V22.38",
@@ -41,6 +32,15 @@ export const RELEASE_SEED_ROWS = [
       "releaseVersion": "V22.43",
       "releaseDate": "2026-12-21",
       "changes": "私人导航紧凑同步状态统一无描边圆点与旋转细圆环\n五种主题统一尺寸，窄屏同步状态使用同款圆环\n保留文字胶囊进度与原同步逻辑",
+      "note": ""
+    }
+  },
+  {
+    "id": "release_2244",
+    "data": {
+      "releaseVersion": "V22.44",
+      "releaseDate": "2026-12-23",
+      "changes": "恢复直接访问和刷新首页时的原有分段入场动画\n解除本地目录缓存与动画触发的绑定，保留本地优先和后台同步\n保留私人导航返回工作台的原有过渡",
       "note": ""
     }
   }

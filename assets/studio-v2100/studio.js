@@ -37,12 +37,12 @@
         return false;
       }
     };
-  const BUILD_VERSION = 'V22.43';
+  const BUILD_VERSION = 'V22.44';
   const RELEASE_CURRENT_ROW = {
     releaseVersion: BUILD_VERSION,
-    releaseDate: '2026-12-21',
+    releaseDate: '2026-12-23',
     changes:
-      '全站列表分页切换后自动回到当前页面顶部\n后台站点与分类分页统一回到面板顶部\n保留原有分页布局、数据与主题',
+      '恢复直接访问和刷新首页时的原有分段入场动画\n解除本地目录缓存与动画触发的绑定，保留本地优先和后台同步\n保留私人导航返回工作台的原有过渡',
     note: '',
   };
 
@@ -3307,7 +3307,7 @@
       cover = $('.studio-intro'),
       motion = matchMedia('(prefers-reduced-motion: reduce)');
     if (!cover || !root.classList.contains('studio-booting') || motion.matches || document.hidden) {
-      root.classList.remove('studio-booting', 'studio-nav-return');
+      root.classList.remove('studio-booting');
       cover?.remove();
       document.dispatchEvent(new Event('studio:entered'));
       return;
@@ -3328,7 +3328,7 @@
     }
     // The pre-render cover prevents a flash of the completed page on reload.
     root.classList.add('studio-entering');
-    root.classList.remove('studio-booting', 'studio-nav-return');
+    root.classList.remove('studio-booting');
     timer = setTimeout(finish, 4350);
     document.addEventListener('pointerdown', finish, true);
     document.addEventListener('keydown', finish, true);
@@ -4087,8 +4087,6 @@
 
   const localCatalogReady = restorePublicCache();
   studioProgress('syncing', 1, localCatalogReady ? '本地公开目录已读取' : '页面已启动，等待首次云端目录');
-  if (localCatalogReady && !document.documentElement.classList.contains('studio-nav-return'))
-    document.documentElement.classList.remove('studio-booting');
   header();
   if (page === 'home') {
     home();
