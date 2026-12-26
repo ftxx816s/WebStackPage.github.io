@@ -37,11 +37,11 @@
         return false;
       }
     };
-  const BUILD_VERSION = 'V22.45';
+  const BUILD_VERSION = 'V22.46';
   const RELEASE_CURRENT_ROW = {
     releaseVersion: BUILD_VERSION,
     releaseDate: '2026-12-26',
-    changes: '三个模块分类栏单行自适应收纳，分类管理独立固定并支持排序\n移除创意资源重复的探索记录线入口，首页入口保留\n设计工具与创意资源批量移动工具栏合并、圆形勾选和等宽细描边',
+    changes: "设计工具、AI指令库、创意资源统一双行工具栏，按钮和搜索框等高对齐\n分类管理归入操作区，移除常驻收藏筛选与重复提示，保留收藏数据及首页入口\n批量移动与普通工具栏保持统一高度和间距，保留分类收纳及原功能",
     note: '',
   };
 
@@ -1657,7 +1657,7 @@
         `<section class="page-head release-page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><section class="release-overview"><div class="release-current" id="release-current"><span>RUNNING VERSION</span><strong>${BUILD_VERSION}</strong><small>当前运行版本</small></div><div class="release-storage-note"><span class="dot"></span>仅保存文字记录 · D1 最多5条 · 不存储附件</div></section><div class="release-toolbar"><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="搜索版本号或修改内容…" aria-label="搜索版本记录" value="${esc(query)}"></label><div class="release-actions" id="admin-tools"></div></div><div class="release-meta"><span class="count" id="count"></span><span>当前版本优先 · 最近记录</span></div><div id="notice" class="notice release-notice"></div><div id="grid" class="release-list"></div>`;
     } else {
       $('#main').innerHTML =
-        `<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar catalog-normal-toolbar"><div class="left"><span class="count" id="count"></span><button class="btn" data-action="favorites" id="fav-filter">${icon('star')} 我的收藏</button></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="notice" class="notice"></div><div id="grid"></div>`;
+        `<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar library-toolbar catalog-normal-toolbar"><div class="left"><span class="count" id="count"></span></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="grid"></div>`;
     }
     const field = $('#page-search');
     let pendingFrame = 0;
@@ -1900,14 +1900,24 @@
     more.open = wasOpen;
     if (focused?.classList.contains('category-inline') && focused.hidden) trigger.focus({preventScroll:true});
   }
+  function categoryManageButton() {
+    return `<button type="button" class="btn category-manage" data-action="categories" ${cloud ? '' : 'disabled'}>${icon('folder')} 分类管理</button>`;
+  }
+  function renderLibraryCount(el, label) {
+    el.textContent = label;
+    if (onlyFav) {
+      const back = document.createElement('button');
+      back.type = 'button'; back.className = 'library-back'; back.dataset.action = 'favorites';
+      back.textContent = '返回全部'; el.append(' · ', back);
+    }
+  }
   function renderTabs() {
     const host = $('#tabs');
     if (!kind || !host) return;
     cats[kind] = ['全部', ...customCategories()];
     if (!cats[kind].includes(tab)) tab = '全部';
     host.innerHTML = `<div class="category-strip">${cats[kind].map((c,i)=>
-      `<button type="button" class="tab category-inline ${tab === c ? 'active' : ''}" data-tab="${i}" aria-pressed="${tab === c}" title="${esc(c)}">${esc(c)}</button>`).join('')}<details class="category-more" hidden><summary class="btn category-more-trigger">更多</summary><div class="category-overflow" role="group" aria-label="更多分类"></div></details></div>` +
-      (admin ? `<button type="button" class="btn category-manage" data-action="categories" ${cloud ? '' : 'disabled'}>${icon('plus')} 分类管理</button>` : '');
+      `<button type="button" class="tab category-inline ${tab === c ? 'active' : ''}" data-tab="${i}" aria-pressed="${tab === c}" title="${esc(c)}">${esc(c)}</button>`).join('')}<details class="category-more" hidden><summary class="btn category-more-trigger">更多</summary><div class="category-overflow" role="group" aria-label="更多分类"></div></details></div>`;
     categoryObserver?.disconnect();
     layoutCategoryTabs();
     if (typeof ResizeObserver !== 'undefined') {
@@ -2200,12 +2210,10 @@
       moveSelection.clear();
       renderMoveToolbar();
       $('#count').textContent = '';
-      $('#fav-filter').disabled = true;
       $('#admin-tools').innerHTML =
         cloudState === 'offline'
           ? '<button class="btn" data-action="refresh">' + icon('refresh') + ' 重试连接</button>'
           : '';
-      $('#notice').textContent = '';
       grid.className = kind + '-grid';
       grid.innerHTML =
         cloudState === 'offline'
@@ -2213,7 +2221,6 @@
           : '<div class="studio-data-state" role="status"><span class="studio-data-spinner" aria-hidden="true"></span><strong>正在同步云端内容</strong><span>正在确认最新分类与资源</span></div>';
       return;
     }
-    $('#fav-filter').disabled = false;
     const fav = favorites();
     let data = ordered(kind).filter(
       (x) => match(x) && (onlyFav ? fav.has(kind + '_' + x.id) : tab === '全部' || x.category === tab)
@@ -2225,12 +2232,10 @@
     }
     const visibleIds = new Set(data.map((x) => x.id));
     for (const id of moveSelection.keys()) if (!visibleIds.has(id)) moveSelection.delete(id);
-    $('#count').textContent = `${data.length} 项${onlyFav ? '收藏' : ''}`;
-    $('#fav-filter').classList.toggle('primary', onlyFav);
+    renderLibraryCount($('#count'), `共 ${data.length} 项${onlyFav ? '收藏' : ''}`);
     $('#admin-tools').innerHTML = admin
-      ? `<button class="btn" data-action="order-mode" ${cloud ? '' : 'disabled'} aria-haspopup="dialog">${icon('reorder')} 调整顺序</button><button class="btn" data-action="move-mode" ${cloud ? '' : 'disabled'} aria-pressed="${moveMode}">${icon('check')} ${moveMode ? '退出批量' : '批量移动'}</button><button class="btn" data-action="refresh">${icon('refresh')} 刷新</button><button class="btn primary" data-action="new" ${cloud ? '' : 'disabled'}>${icon('plus')} 新增链接</button>`
+      ? `${categoryManageButton()}<button class="btn" data-action="order-mode" ${cloud ? '' : 'disabled'} aria-haspopup="dialog">${icon('reorder')} 调整顺序</button><button class="btn" data-action="move-mode" ${cloud ? '' : 'disabled'} aria-pressed="${moveMode}">${icon('check')} ${moveMode ? '退出批量' : '批量移动'}</button><button class="btn" data-action="refresh">${icon('refresh')} 刷新</button><button class="btn primary" data-action="new" ${cloud ? '' : 'disabled'}>${icon('plus')} 新增链接</button>`
       : `<button class="btn" data-action="account">${icon('lock')} 管理员登录</button>`;
-    $('#notice').textContent = moveMode ? '点击卡片选择，支持跨页选择。' : '点击封面或名称打开网站。';
     grid.className = kind + '-grid';
     renderMoveToolbar();
     if (!data.length) {
@@ -3487,7 +3492,7 @@
     document.title = 'AI指令库 · 私人导航 ' + BUILD_VERSION;
     $('#main').className = 'page prompt-page';
     $('#main').innerHTML =
-      `<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> PROMPT / AI COMMANDS</div><h1>AI指令库</h1><p>整理、收藏与复用常用 AI 指令。</p></div><span class="prompt-eyebrow">02 / SPLIT WORKSPACE</span></section><div class="page-filterbar"><div id="tabs" class="tabs"></div><label class="search page-search-box">${icon('search')}<input id="page-search" type="search" placeholder="搜索名称、内容或标签…" aria-label="搜索提示词" value="${esc(query)}"></label></div><div class="toolbar"><div class="left"><span id="count" class="count"></span></div><div class="right" id="admin-tools"></div></div><div id="grid"></div>`;
+      `<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> PROMPT / AI COMMANDS</div><h1>AI指令库</h1><p>整理、收藏与复用常用 AI 指令。</p></div><span class="prompt-eyebrow">02 / SPLIT WORKSPACE</span></section><div class="page-filterbar"><div id="tabs" class="tabs"></div><label class="search page-search-box">${icon('search')}<input id="page-search" type="search" placeholder="搜索名称、内容或标签…" aria-label="搜索提示词" value="${esc(query)}"></label></div><div class="toolbar library-toolbar"><div class="left"><span id="count" class="count"></span></div><div class="right" id="admin-tools"></div></div><div id="grid"></div>`;
     const input = $('#page-search');
     const update = () => {
       query = input.value;
@@ -3538,8 +3543,8 @@
       rows = data.slice(start, start + PROMPT_SIZE);
     if (!rows.some((x) => x.id === promptSelected)) promptSelected = rows[0]?.id || '';
     const x = rows.find((x) => x.id === promptSelected);
-    count.textContent = `${data.length} 项提示词 · 我的指令库 · 私密`;
-    controls.innerHTML = `<button class="btn ${onlyFav ? 'primary' : ''}" data-action="favorites" aria-pressed="${onlyFav}">${icon('star')} 我的收藏</button><button class="btn" data-action="prompt-sort" ${cloud ? '' : 'disabled'} aria-haspopup="dialog">${icon('reorder')} 调整顺序</button><button class="btn" data-action="refresh">${icon('refresh')} 刷新</button><button class="btn primary" data-action="prompt-new" ${cloud ? '' : 'disabled'}>${icon('plus')} 新增指令</button>`;
+    renderLibraryCount(count, `共 ${data.length} 项指令${onlyFav ? '收藏' : ''} · 私密`);
+    controls.innerHTML = `${categoryManageButton()}<button class="btn" data-action="prompt-sort" ${cloud ? '' : 'disabled'} aria-haspopup="dialog">${icon('reorder')} 调整顺序</button><button class="btn" data-action="refresh">${icon('refresh')} 刷新</button><button class="btn primary" data-action="prompt-new" ${cloud ? '' : 'disabled'}>${icon('plus')} 新增指令</button>`;
     if (!x) {
       grid.innerHTML =
         '<div class="empty prompt-empty">' +

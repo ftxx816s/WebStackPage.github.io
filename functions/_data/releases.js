@@ -1,14 +1,5 @@
 export const RELEASE_SEED_ROWS = [
   {
-    "id": "release_2241",
-    "data": {
-      "releaseVersion": "V22.41",
-      "releaseDate": "2026-12-21",
-      "changes": "设计工具与创意资源分页扩展至四排，按屏幕列数自适应\n探索记录线仅保留最近五条文字记录，取消分页\n清理废弃分页逻辑，保留原有功能及布局",
-      "note": ""
-    }
-  },
-  {
     "id": "release_2242",
     "data": {
       "releaseVersion": "V22.42",
@@ -41,6 +32,15 @@ export const RELEASE_SEED_ROWS = [
       "releaseVersion": "V22.45",
       "releaseDate": "2026-12-26",
       "changes": "三个模块分类栏单行自适应收纳，分类管理独立固定并支持排序\n移除创意资源重复的探索记录线入口，首页入口保留\n设计工具与创意资源批量移动工具栏合并、圆形勾选和等宽细描边",
+      "note": ""
+    }
+  },
+  {
+    "id": "release_2246",
+    "data": {
+      "releaseVersion": "V22.46",
+      "releaseDate": "2026-12-26",
+      "changes": "设计工具、AI指令库、创意资源统一双行工具栏，按钮和搜索框等高对齐\n分类管理归入操作区，移除常驻收藏筛选与重复提示，保留收藏数据及首页入口\n批量移动与普通工具栏保持统一高度和间距，保留分类收纳及原功能",
       "note": ""
     }
   }
