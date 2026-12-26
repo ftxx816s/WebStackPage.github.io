@@ -37,12 +37,11 @@
         return false;
       }
     };
-  const BUILD_VERSION = 'V22.44';
+  const BUILD_VERSION = 'V22.45';
   const RELEASE_CURRENT_ROW = {
     releaseVersion: BUILD_VERSION,
-    releaseDate: '2026-12-23',
-    changes:
-      '恢复直接访问和刷新首页时的原有分段入场动画\n解除本地目录缓存与动画触发的绑定，保留本地优先和后台同步\n保留私人导航返回工作台的原有过渡',
+    releaseDate: '2026-12-26',
+    changes: '三个模块分类栏单行自适应收纳，分类管理独立固定并支持排序\n移除创意资源重复的探索记录线入口，首页入口保留\n设计工具与创意资源批量移动工具栏合并、圆形勾选和等宽细描边',
     note: '',
   };
 
@@ -1658,7 +1657,7 @@
         `<section class="page-head release-page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><section class="release-overview"><div class="release-current" id="release-current"><span>RUNNING VERSION</span><strong>${BUILD_VERSION}</strong><small>当前运行版本</small></div><div class="release-storage-note"><span class="dot"></span>仅保存文字记录 · D1 最多5条 · 不存储附件</div></section><div class="release-toolbar"><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="搜索版本号或修改内容…" aria-label="搜索版本记录" value="${esc(query)}"></label><div class="release-actions" id="admin-tools"></div></div><div class="release-meta"><span class="count" id="count"></span><span>当前版本优先 · 最近记录</span></div><div id="notice" class="notice release-notice"></div><div id="grid" class="release-list"></div>`;
     } else {
       $('#main').innerHTML =
-        `<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar"><div class="left"><span class="count" id="count"></span><button class="btn" data-action="favorites" id="fav-filter">${icon('star')} 我的收藏</button></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="notice" class="notice"></div><div id="grid"></div>`;
+        `<section class="page-head"><div><div class="eyebrow"><span class="dot"></span> ${en}</div><h1>${title}</h1><p>${sub}</p></div></section><div class="page-filterbar"><div class="tabs" id="tabs"></div><label class="search page-search-box" for="page-search">${icon('search')}<input type="text" id="page-search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词搜索…" aria-label="搜索${title}" value="${esc(query)}"></label></div><div class="toolbar catalog-normal-toolbar"><div class="left"><span class="count" id="count"></span><button class="btn" data-action="favorites" id="fav-filter">${icon('star')} 我的收藏</button></div><div class="right" id="admin-tools"></div></div><div id="move-toolbar" hidden></div><div id="notice" class="notice"></div><div id="grid"></div>`;
     }
     const field = $('#page-search');
     let pendingFrame = 0;
@@ -1713,7 +1712,7 @@
     const version = items.find((x) => x.kind === 'preference' && x.id === 'categories_' + k)?.version || 0;
     dialog(
       '分类管理',
-      `<form id="category-form" class="category-editor"><p class="notice">${canRename ? '点击编辑图标修改名称，保存后分类内的内容同步更新。移除分类不会删除内容。' : '只显示自己创建的分类。移除分类不会删除其中的内容，仍可在“全部”查看。'}</p><div class="row"><input type="text" id="category-name" maxlength="40" placeholder="输入分类名称" aria-label="分类名称"><button type="button" class="btn" id="category-add">${icon('plus')} 添加</button></div><div id="category-list"></div><p id="category-error" class="notice" role="alert"></p><div class="row link-editor-actions"><button type="button" class="btn" data-action="close">取消</button><button class="btn primary" type="submit">保存分类</button></div></form>`,
+      `<form id="category-form" class="category-editor"><p class="notice">${canRename ? '拖动名称或使用上下箭头调整显示顺序。修改名称会同步更新分类内的内容；移除分类不会删除内容。' : '只显示自己创建的分类。移除分类不会删除其中的内容，仍可在“全部”查看。'}</p><div class="row"><input type="text" id="category-name" maxlength="40" placeholder="输入分类名称" aria-label="分类名称"><button type="button" class="btn" id="category-add">${icon('plus')} 添加</button></div><div id="category-list"></div><p id="category-error" class="notice" role="alert"></p><div class="row link-editor-actions"><button type="button" class="btn" data-action="close">取消</button><button class="btn primary" type="submit">保存分类</button></div></form>`,
       'link-editor'
     );
     const form = $('#category-form'),
@@ -1743,10 +1742,27 @@
         ? list
             .map(
               (c, i) =>
-                `<div class="category-row${editing === i ? ' is-editing' : ''}">${editing === i ? `<input type="text" id="category-rename" maxlength="40" aria-label="修改分类名称" value="${esc(c.name)}">` : `<span class="category-row-name">${esc(c.name)}</span>`}<div class="category-row-actions">${canRename ? (editing === i ? `<button type="button" class="iconbtn category-apply" data-cat-apply aria-label="确认修改">${icon('check')}</button><button type="button" class="iconbtn" data-cat-cancel aria-label="取消修改">${icon('close')}</button>` : `<button type="button" class="iconbtn" data-cat-edit="${i}" aria-label="编辑 ${esc(c.name)}">${icon('edit')}</button>`) : ''}<button type="button" class="iconbtn" data-cat-remove="${i}" aria-label="移除 ${esc(c.name)}">${icon('trash')}</button></div></div>`
+                `<div class="category-row${editing === i ? ' is-editing' : ''}" data-cat-row="${i}">${editing === i ? `<input type="text" id="category-rename" maxlength="40" aria-label="修改分类名称" value="${esc(c.name)}">` : `<span class="category-row-name" draggable="true" data-cat-drag="${i}" title="拖动调整分类顺序">${esc(c.name)}</span>`}<div class="category-row-actions"><button type="button" class="iconbtn cat-order" data-cat-up="${i}" aria-label="上移 ${esc(c.name)}" ${i===0 ? 'disabled' : ''}>↑</button><button type="button" class="iconbtn cat-order" data-cat-down="${i}" aria-label="下移 ${esc(c.name)}" ${i===list.length-1 ? 'disabled' : ''}>↓</button>${canRename ? (editing === i ? `<button type="button" class="iconbtn category-apply" data-cat-apply aria-label="确认修改">${icon('check')}</button><button type="button" class="iconbtn" data-cat-cancel aria-label="取消修改">${icon('close')}</button>` : `<button type="button" class="iconbtn" data-cat-edit="${i}" aria-label="编辑 ${esc(c.name)}">${icon('edit')}</button>`) : ''}<button type="button" class="iconbtn" data-cat-remove="${i}" aria-label="移除 ${esc(c.name)}">${icon('trash')}</button></div></div>`
             )
             .join('')
         : '<div class="empty">还没有自定义分类</div>';
+      function reorder(from, to) {
+        if (from === to || to < 0 || to >= list.length || !apply()) return;
+        list.splice(to, 0, list.splice(from, 1)[0]);
+        render();
+      }
+      $$('[data-cat-up]', form).forEach(b=>b.onclick=()=>reorder(+b.dataset.catUp,+b.dataset.catUp-1));
+      $$('[data-cat-down]', form).forEach(b=>b.onclick=()=>reorder(+b.dataset.catDown,+b.dataset.catDown+1));
+      let dragging = -1;
+      $$('[data-cat-drag]', form).forEach(el=>{
+        el.ondragstart=e=>{dragging=+el.dataset.catDrag; e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',el.dataset.catDrag);};
+        el.ondragend=()=>{dragging=-1; $$('.cat-drop',form).forEach(x=>x.classList.remove('cat-drop'));};
+      });
+      $$('[data-cat-row]',form).forEach(row=>{
+        row.ondragover=e=>{if(dragging>=0){e.preventDefault(); row.classList.add('cat-drop');}};
+        row.ondragleave=()=>row.classList.remove('cat-drop');
+        row.ondrop=e=>{if(dragging>=0){e.preventDefault(); const from=dragging; dragging=-1; reorder(from,+row.dataset.catRow);}};
+      });
       $$('[data-cat-edit]', form).forEach(
         (b) =>
           (b.onclick = () => {
@@ -1841,22 +1857,76 @@
     };
     render();
   }
+  // One adaptive category strip for all three library pages. Original indices remain stable.
+  let categoryObserver;
+  function layoutCategoryTabs() {
+    const strip = $('#tabs .category-strip'), more = $('#tabs .category-more');
+    if (!strip || !more) return;
+    const buttons = $$('.category-inline', strip), panel = $('.category-overflow', more), trigger = $('.category-more-trigger', more);
+    const wasOpen = more.open, focused = document.activeElement;
+    buttons.forEach(b => b.hidden = false);
+    more.hidden = false;
+    trigger.textContent = '更多 ' + buttons.length;
+    const gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
+    const available = strip.clientWidth;
+    const widths = buttons.map(b => b.getBoundingClientRect().width);
+    const total = widths.reduce((a,b)=>a+b,0) + Math.max(0, buttons.length-1)*gap;
+    if (total <= available + .25) {
+      more.open = false; more.hidden = true; panel.replaceChildren(); delete panel.dataset.signature; return;
+    }
+    const budget = Math.max(0, available - trigger.getBoundingClientRect().width - gap - 1);
+    let used = 0;
+    const shown = new Set();
+    const active = buttons.findIndex(b => b.classList.contains('active'));
+    const priority = [...new Set([0, active, ...buttons.map((_,i)=>i)])].filter(i=>i>=0);
+    for (const i of priority) {
+      const need = widths[i] + (shown.size ? gap : 0);
+      if (used + need <= budget) { shown.add(i); used += need; }
+    }
+    const hidden = buttons.filter((b,i)=>{ b.hidden = !shown.has(i); return b.hidden; });
+    trigger.textContent = '更多 ' + hidden.length;
+    trigger.setAttribute('aria-label', '更多分类，' + hidden.length + ' 项');
+    const hiddenActive = hidden.find(b=>b.classList.contains('active'));
+    trigger.classList.toggle('has-active', !!hiddenActive);
+    trigger.title = hiddenActive ? '当前分类：' + hiddenActive.textContent : '展开更多分类';
+    const stripRect = strip.getBoundingClientRect();
+    const panelWidth = Math.min(innerWidth - 32, innerWidth <= 760 ? 260 : 320);
+    panel.style.left = Math.max(0, Math.min(trigger.getBoundingClientRect().right - stripRect.left - panelWidth, innerWidth - stripRect.left - panelWidth - 8)) + 'px';
+    const signature = hidden.map(b=>b.dataset.tab).join(',');
+    if (panel.dataset.signature !== signature) {
+      panel.dataset.signature = signature;
+      panel.replaceChildren(...hidden.map(b=>{const clone=b.cloneNode(true); clone.classList.remove('category-inline'); clone.hidden=false; return clone;}));
+    }
+    more.open = wasOpen;
+    if (focused?.classList.contains('category-inline') && focused.hidden) trigger.focus({preventScroll:true});
+  }
   function renderTabs() {
-    if (!kind || !$('#tabs')) return;
+    const host = $('#tabs');
+    if (!kind || !host) return;
     cats[kind] = ['全部', ...customCategories()];
     if (!cats[kind].includes(tab)) tab = '全部';
-    $('#tabs').innerHTML =
-      cats[kind]
-        .map(
-          (c, i) =>
-            `<button class="tab ${tab === c ? 'active' : ''}" data-tab="${i}" aria-pressed="${tab === c}">${esc(c)}</button>`
-        )
-        .join('') +
-      (admin
-        ? `<button class="btn category-manage" data-action="categories" ${cloud ? '' : 'disabled'}>${icon('plus')} 分类管理</button>`
-        : '') +
-      (page === 'resource' ? '<a class="btn archive-link" href="/time/">探索记录线 ↗</a>' : '');
+    host.innerHTML = `<div class="category-strip">${cats[kind].map((c,i)=>
+      `<button type="button" class="tab category-inline ${tab === c ? 'active' : ''}" data-tab="${i}" aria-pressed="${tab === c}" title="${esc(c)}">${esc(c)}</button>`).join('')}<details class="category-more" hidden><summary class="btn category-more-trigger">更多</summary><div class="category-overflow" role="group" aria-label="更多分类"></div></details></div>` +
+      (admin ? `<button type="button" class="btn category-manage" data-action="categories" ${cloud ? '' : 'disabled'}>${icon('plus')} 分类管理</button>` : '');
+    categoryObserver?.disconnect();
+    layoutCategoryTabs();
+    if (typeof ResizeObserver !== 'undefined') {
+      let width = host.querySelector('.category-strip').clientWidth;
+      categoryObserver = new ResizeObserver(()=>{
+        const next = host.querySelector('.category-strip')?.clientWidth;
+        if (next !== undefined && next !== width) { width = next; layoutCategoryTabs(); }
+      });
+      categoryObserver.observe(host.querySelector('.category-strip'));
+    }
   }
+  document.addEventListener('click', e => {
+    const more = $('#tabs .category-more[open]');
+    if (more && !more.contains(e.target)) more.open = false;
+  });
+  document.addEventListener('keydown', e => {
+    const more = $('#tabs .category-more[open]');
+    if (more && e.key === 'Escape') { more.open = false; $('summary', more).focus({preventScroll:true}); }
+  });
   function changeTab(c) {
     promptPage = 1;
     moveSelection.clear();
@@ -2160,7 +2230,7 @@
     $('#admin-tools').innerHTML = admin
       ? `<button class="btn" data-action="order-mode" ${cloud ? '' : 'disabled'} aria-haspopup="dialog">${icon('reorder')} 调整顺序</button><button class="btn" data-action="move-mode" ${cloud ? '' : 'disabled'} aria-pressed="${moveMode}">${icon('check')} ${moveMode ? '退出批量' : '批量移动'}</button><button class="btn" data-action="refresh">${icon('refresh')} 刷新</button><button class="btn primary" data-action="new" ${cloud ? '' : 'disabled'}>${icon('plus')} 新增链接</button>`
       : `<button class="btn" data-action="account">${icon('lock')} 管理员登录</button>`;
-    $('#notice').textContent = '点击封面或名称打开网站。';
+    $('#notice').textContent = moveMode ? '点击卡片选择，支持跨页选择。' : '点击封面或名称打开网站。';
     grid.className = kind + '-grid';
     renderMoveToolbar();
     if (!data.length) {
@@ -2186,11 +2256,12 @@
     const el = $('#move-toolbar');
     if (!el) return;
     el.hidden = !moveMode;
+    $('.catalog-normal-toolbar').hidden = moveMode;
     if (!moveMode) {
       el.innerHTML = '';
       return;
     }
-    el.innerHTML = `<div class="move-controls"><button type="button" class="btn" data-action="move-all" ${visibleRows.length ? '' : 'disabled'}>${icon('check')} <span id="move-all-label">全选当前结果</span></button><span class="move-count" aria-live="polite" id="move-count"></span><button type="button" class="btn move-clear" data-action="move-clear">清空选择</button><button type="button" class="btn primary" data-action="move-batch">${icon('move')} 移动到分类</button></div>`;
+    el.innerHTML = `<div class="move-controls"><button type="button" class="btn" data-action="move-all" ${visibleRows.length ? '' : 'disabled'}>${icon('check')} <span id="move-all-label">全选当前结果</span></button><span class="move-count" aria-live="polite" id="move-count"></span><button type="button" class="btn move-clear" data-action="move-clear">清空</button><button type="button" class="btn primary" data-action="move-batch">${icon('move')} 移动到分类</button><button type="button" class="btn move-exit" data-action="move-mode" aria-label="退出批量移动" title="退出批量移动">${icon('close')} 退出</button></div>`;
     syncMoveSelection();
   }
   function syncMoveSelection() {
@@ -3107,7 +3178,10 @@
       return;
     }
     if (target.dataset.tab !== undefined) {
-      changeTab(cats[kind][+target.dataset.tab]);
+      const index = target.dataset.tab;
+      changeTab(cats[kind][+index]);
+      const next = $(`#tabs .category-inline[data-tab="${index}"]:not([hidden])`) || $('#tabs .category-more-trigger');
+      next?.focus({preventScroll:true});
       return;
     }
     const a = target.dataset.action,
@@ -3223,6 +3297,7 @@
         moveMode = !moveMode;
         moveSelection.clear();
         renderGrid();
+        $(moveMode ? '[data-action="move-all"]' : '.catalog-normal-toolbar [data-action="move-mode"]')?.focus({preventScroll:true});
         break;
       case 'move-select':
         toggleMove(id);

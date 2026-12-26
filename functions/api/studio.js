@@ -222,7 +222,7 @@ export function releaseTrimStatement(db, owner) {
   return db.prepare(`DELETE FROM studio_items_v2100 WHERE owner=? AND kind='release' AND id IN (
     SELECT id FROM studio_items_v2100 WHERE owner=? AND kind='release'
     ORDER BY CASE WHEN deleted=0 THEN 0 ELSE 1 END,
-      CASE WHEN json_extract(body,'$.releaseVersion')='V22.44' THEN 0 ELSE 1 END,
+      CASE WHEN json_extract(body,'$.releaseVersion')='V22.45' THEN 0 ELSE 1 END,
       COALESCE(json_extract(body,'$.releaseDate'),updated_at) DESC,
       CAST(substr(json_extract(body,'$.releaseVersion'),2,instr(json_extract(body,'$.releaseVersion'),'.')-2) AS INTEGER) DESC,
       CAST(substr(json_extract(body,'$.releaseVersion'),instr(json_extract(body,'$.releaseVersion'),'.')+1) AS INTEGER) DESC,

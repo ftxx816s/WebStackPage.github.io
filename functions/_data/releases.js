@@ -1,14 +1,5 @@
 export const RELEASE_SEED_ROWS = [
   {
-    "id": "release_2238",
-    "data": {
-      "releaseVersion": "V22.38",
-      "releaseDate": "2026-12-21",
-      "changes": "精简旧资源和重复代码，优化导航同步与管理面板，修复网址查重和记录初始化\n修复三个模块拖拽卡片位置偏移\n进入私人导航合并重复 LOGO 过渡，统一品牌动画",
-      "note": ""
-    }
-  },
-  {
     "id": "release_2241",
     "data": {
       "releaseVersion": "V22.41",
@@ -41,6 +32,15 @@ export const RELEASE_SEED_ROWS = [
       "releaseVersion": "V22.44",
       "releaseDate": "2026-12-23",
       "changes": "恢复直接访问和刷新首页时的原有分段入场动画\n解除本地目录缓存与动画触发的绑定，保留本地优先和后台同步\n保留私人导航返回工作台的原有过渡",
+      "note": ""
+    }
+  },
+  {
+    "id": "release_2245",
+    "data": {
+      "releaseVersion": "V22.45",
+      "releaseDate": "2026-12-26",
+      "changes": "三个模块分类栏单行自适应收纳，分类管理独立固定并支持排序\n移除创意资源重复的探索记录线入口，首页入口保留\n设计工具与创意资源批量移动工具栏合并、圆形勾选和等宽细描边",
       "note": ""
     }
   }

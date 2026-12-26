@@ -11611,7 +11611,7 @@ updateAccessUIV178();
         return;
       }
       const script = document.createElement('script');
-      script.src = '/assets/runtime/manager-ui-v1998.js?v=2244c1';
+      script.src = '/assets/runtime/manager-ui-v1998.js?v=2245c1';
       script.async = true;
       script.dataset.fxnavManagerRuntime = 'v1998';
       script.onload = () => {

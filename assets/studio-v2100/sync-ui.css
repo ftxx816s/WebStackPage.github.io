@@ -1,4 +1,4 @@
-/* V22.44 · text capsule stage fill; compact dot and circular loading. */
+/* V22.45 · text capsule stage fill; compact dot and circular loading. */
 .fxsync27{--sync-tone:#626774;--sync-panel:#f9f9fb;--sync-border:#d9dce4;--sync-fill:#6555bd24;position:relative!important;isolation:isolate;overflow:hidden!important;cursor:default!important}
 html:is([data-studio-theme=dark],[data-theme=dark],[data-theme=frosted],[data-theme=neon],[data-theme=liquid]) .fxsync27{--sync-panel:#21232b;--sync-border:#414451;--sync-tone:#a8abb5;--sync-fill:#b2a4fa29}
 .fxsync27[data-sync-visual=synced],.fxsync27[data-sync-visual=guest]{--sync-tone:#168363}
